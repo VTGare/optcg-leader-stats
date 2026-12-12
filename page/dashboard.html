@@ -1,0 +1,952 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+.op{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:clamp(28px,4vw,44px);min-width:0;max-width:1240px}
+.op>*,.op-more>*{min-width:0;max-width:100%}
+.op-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(30px,4.4vw,46px);line-height:1.08;margin:0;max-width:22ch}
+.op-lede{margin:12px 0 0;max-width:68ch;font-size:17px;line-height:1.55}
+.op-filters{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end;margin-top:20px}
+.op-filters label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--color-fg-muted)}
+.op-h{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(22px,2.6vw,28px);line-height:1.15;margin:0 0 6px}
+.op-sub{color:var(--color-fg-muted);font-size:14px;margin:0 0 16px;max-width:72ch;line-height:1.5}
+.op-tw{overflow-x:auto}
+.op-t{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.op-t th,.op-t td{padding:6px 8px;border-bottom:1px solid var(--color-border-line);text-align:right;white-space:nowrap;vertical-align:middle}
+.op-t th{font-size:13px;color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium);vertical-align:bottom}
+.op-t .l{text-align:left}
+.op-t td.w{white-space:normal;min-width:18ch}
+.op-t td.big{font-weight:700}
+.op-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:2px;box-shadow:0 0 0 1px var(--color-border-line)}
+.op-id{color:var(--color-fg-muted);font-size:13px;margin-left:6px}
+.op-muted{color:var(--color-fg-muted)}
+.op-lead{display:flex;align-items:center;gap:10px}
+.op-thumb{flex:none;width:38px;height:38px;border-radius:50%;background-repeat:no-repeat;box-shadow:0 0 0 2px var(--ring,#888)}
+.op-chart{position:relative;min-height:200px}
+.op-jw td{vertical-align:top;padding-block:10px}
+.op-jw td.side{white-space:normal;width:46%}
+.op-jw .top{display:flex;align-items:center;gap:10px}
+.op-jw .pct{font-weight:700;font-variant-numeric:tabular-nums;margin-left:auto;padding-left:8px}
+.op-jw .next{color:var(--color-fg-muted);font-size:13px;margin-top:4px;line-height:1.4}
+.op-chart svg{display:block;width:100%}
+.op-chart text{font-family:var(--font-anthropic-sans)}
+.op-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 9px;font-size:13px;z-index:3;max-width:260px;line-height:1.4}
+.op-btn{font:inherit;font-size:14px;background:var(--color-panel);color:var(--color-fg);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:8px 14px;min-height:40px;cursor:pointer;margin-top:12px}
+.op-btn:focus-visible,.op select:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+.op details{border-top:1px solid var(--color-border-line);padding-top:14px}
+.op details>summary{cursor:pointer;font-weight:var(--cds-font-weight-medium);font-size:17px;padding:6px 0}
+.op details[open]>summary{margin-bottom:12px}
+.op details li,.op details p{line-height:1.55;max-width:80ch}
+.op-more{display:flex;flex-direction:column;gap:32px}
+.op a{color:inherit}
+
+.cg{background:#111216;border-radius:14px;padding:clamp(8px,1.4vw,14px);display:grid;gap:clamp(8px,1.2vw,12px);color:#f3f3f5}
+.cg-row{display:grid;grid-template-columns:minmax(150px,210px) minmax(0,1fr);gap:clamp(8px,1.2vw,12px);background:#1a1b21;border-radius:10px;padding:clamp(6px,1vw,10px)}
+.cg-head{position:relative;overflow:hidden;border-radius:8px;background:linear-gradient(160deg,var(--c2),var(--c));color:var(--t);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:14px 10px;text-align:center}
+.cg-rank{position:absolute;right:-4px;bottom:-34px;font:800 170px/1 var(--font-anthropic-serif);opacity:.14;pointer-events:none}
+.cg-name{font-weight:700;font-size:17px;position:relative}
+.cg-pct{font-size:clamp(34px,4.4vw,48px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1;position:relative}
+.cg-led{font-size:13px;background:rgba(0,0,0,.28);border-radius:999px;padding:3px 11px;position:relative}
+.cg-fmts{font-size:12px;opacity:.85;position:relative;max-width:20ch;line-height:1.35}
+.cg-cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(6px,1vw,10px);align-content:center}
+.cg-card{display:flex;flex-direction:column;gap:5px;min-width:0}
+.cg-img{aspect-ratio:180/251;border-radius:6px;background-size:1200% 1000%;background-color:#000;box-shadow:0 0 0 2px rgba(255,255,255,.16),0 4px 12px rgba(0,0,0,.5)}
+.cg-cut{background:var(--c);color:var(--t);border-radius:6px;text-align:center;font-weight:700;font-size:14px;padding:3px 2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cg-card:first-child .cg-cut{box-shadow:0 0 0 2px #fff inset}
+.cg-who{font-size:12px;color:#b9bac4;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.cg-who b{color:#f3f3f5;font-weight:600}
+.cg-who span{color:#8d8e99}
+.cg-empty{color:#b9bac4;font-size:14px;padding:20px}
+@media(max-width:720px){
+  .cg-row{grid-template-columns:minmax(0,1fr)}
+  .cg-head{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;gap:6px 12px;padding:10px 14px;text-align:left}
+  .cg-pct{font-size:30px}
+  .cg-fmts{max-width:none}
+  .cg-rank{font-size:110px;bottom:-22px}
+  .cg-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .cg-cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+  .cg-card{flex:0 0 104px;scroll-snap-align:start}
+  .cg-cut{font-size:13px}
+}
+@media(max-width:600px){
+  .op-t{font-size:13px}
+  .op-hide-s{display:none}
+}
+@media print{.op-btn,.op-filters{display:none}}
+</style>
+
+<div class="op">
+  <header id="top">
+    <h1 class="op-title" data-draw="headline" data-source="colors" data-field="name">Who wins One Piece TCG regionals and CS events</h1>
+    <p class="op-lede" id="takeaway"><span data-draw="t-events" data-source="summary" data-field="events" data-row="0">…</span> events from 2022 to 2026, with <span data-draw="t-decks" data-source="summary" data-field="decks" data-row="0">…</span> top-cut decks from <span data-draw="t-leaders" data-source="summary" data-field="leaders" data-row="0">…</span> leaders. <b data-draw="t-winner" data-source="board" data-field="leader_name" data-row="0">…</b> won the most: <span data-draw="t-wins" data-source="board" data-field="wins" data-row="0">…</span>.</p>
+
+    <div class="op-filters" id="filters">
+      <label>Where
+        <select class="dash-select" id="f-scene" aria-label="Scene">
+          <option value="all">Everywhere</option>
+          <option value="JP">Japan</option>
+          <option value="ASIA">Asia outside Japan</option>
+          <option value="WEST">The West</option>
+          <option value="NA">North America</option>
+          <option value="EU">Europe</option>
+          <option value="LATAM">Latin America</option>
+          <option value="OCE">Oceania</option>
+          <option value="WORLD">World Championships</option>
+        </select>
+      </label>
+      <label>Events
+        <select class="dash-select" id="f-tiers" aria-label="Event level">
+          <option value="main">Regionals, CS and finals</option>
+          <option value="tc" selected>Add Treasure Cups</option>
+          <option value="finals">Finals and Worlds</option>
+          <option value="tconly">Treasure Cups only</option>
+        </select>
+      </label>
+      <label>Format
+        <select class="dash-select" data-draw="f-format" aria-label="Format" data-source="events"></select>
+      </label>
+    </div>
+  </header>
+
+  <section id="colors" data-embeddable>
+    <h2 class="op-h">Top cuts by color</h2>
+    <p class="op-sub">A two-color leader counts half for each color. A color leads a format when it holds the biggest share of that format's top cuts. The cards are each color's six leaders with the most top-cut decks.</p>
+    <div class="cg" data-draw="colorboard" data-source="colorLeaders" data-row-key="key" role="list" aria-label="Share of top cuts and top leaders for each color"></div>
+  </section>
+
+  <section id="leaderboard" data-embeddable>
+    <h2 class="op-h">Every leader that made a top cut</h2>
+    <p class="op-sub">Top cuts counts every deck in a reported cut. Share is a leader's average slice of each cut, over events with at least 4 known decks, so a top 8 and a top 64 weigh the same.</p>
+    <div class="op-filters">
+      <label>Sort by
+        <select class="dash-select" id="f-sort" aria-label="Sort leaderboard">
+          <option value="wins">Wins</option>
+          <option value="decks">Top cuts</option>
+          <option value="share">Share</option>
+          <option value="top4">Top 4</option>
+        </select>
+      </label>
+    </div>
+    <div class="op-tw">
+      <table class="op-t" data-source="board" data-row-key="leader" aria-label="Leader leaderboard">
+        <thead><tr>
+          <th class="l">#</th>
+          <th class="l" data-field="leader_name">Leader</th>
+          <th data-field="wins">Wins</th>
+          <th data-field="top4">Top 4</th>
+          <th class="op-hide-s" data-field="top8">Top 8</th>
+          <th data-field="decks">Top cuts</th>
+          <th data-field="share">Share</th>
+          <th class="l op-hide-s" data-field="first">Played</th>
+        </tr></thead>
+        <tbody data-draw="board"></tbody>
+      </table>
+    </div>
+    <button class="op-btn" id="board-more" type="button">Show all leaders</button>
+  </section>
+
+  <section id="formats" data-embeddable>
+    <h2 class="op-h">The leaders of each format</h2>
+    <p class="op-sub">Each bar is one format, named after the newest booster that was legal. The five leaders with the biggest share of its top cuts are shown, and the dashed rest is everyone else. Formats with fewer than 2 full events are left out.</p>
+    <div class="op-chart" data-draw="formatchart" data-source="formatMeta" role="img" aria-label="Stacked bars of the top five leaders' top-cut share in each format"></div>
+  </section>
+
+  <section id="jpwest" data-embeddable>
+    <h2 class="op-h">Japan and the West, format by format</h2>
+    <p class="op-sub">The leader with the biggest share of top cuts on each side, then the next two. The "Where" filter doesn't apply here. Japan's 2022 results are thin, and Japan held few CS events between seasons, so a blank there means missing data. Ban lists also differed at times.</p>
+    <div class="op-tw">
+      <table class="op-t op-jw" data-source="jpWest" data-row-key="format" aria-label="Top leaders per format in Japan and the West">
+        <thead><tr>
+          <th class="l" data-field="format">Format</th>
+          <th class="l" data-field="jp_lead">Japan</th>
+          <th class="l" data-field="west_lead">The West</th>
+        </tr></thead>
+        <tbody data-draw="jpwest"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details id="more">
+    <summary>More tables: single-format peaks, Japan and West gaps, every event</summary>
+    <div class="op-more">
+      <section id="runs" data-embeddable>
+        <h3 class="op-h">The biggest single-format peaks</h3>
+        <p class="op-sub">Leaders with the largest share of one format's top cuts, in formats with at least 3 full events.</p>
+        <div class="op-tw">
+          <table class="op-t" data-source="runs" data-row-key="key" aria-label="Most dominant leader and format pairs">
+            <thead><tr>
+              <th class="l" data-field="format">Format</th>
+              <th class="l" data-field="leader_name">Leader</th>
+              <th data-field="share">Share</th>
+              <th data-field="wins">Wins</th>
+              <th data-field="events">Events</th>
+            </tr></thead>
+            <tbody data-draw="runs"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="gaps" data-embeddable>
+        <h3 class="op-h">Where Japan and the West disagreed most</h3>
+        <p class="op-sub">Formats where each side has at least 3 full events. A positive gap means the leader did better in Japan.</p>
+        <div class="op-tw">
+          <table class="op-t" data-source="gaps" data-row-key="key" aria-label="Largest differences in top-cut share between Japan and the West">
+            <thead><tr>
+              <th class="l" data-field="format">Format</th>
+              <th class="l" data-field="leader_name">Leader</th>
+              <th data-field="jp_share">Japan</th>
+              <th data-field="west_share">West</th>
+              <th data-field="diff">Gap</th>
+            </tr></thead>
+            <tbody data-draw="gaps"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="events" data-embeddable>
+        <h3 class="op-h">Events</h3>
+        <p class="op-sub">Newest first. Decks is how many top-cut decks the sources name.</p>
+        <div class="op-tw">
+          <table class="op-t" data-source="events" data-row-key="event" aria-label="Events in the current view">
+            <thead><tr>
+              <th class="l" data-field="date">Date</th>
+              <th class="l" data-field="region">Region</th>
+              <th class="l" data-field="tier">Level</th>
+              <th class="l" data-field="format">Format</th>
+              <th class="l" data-field="name">Event</th>
+              <th data-field="players">Players</th>
+              <th data-field="decks_known">Decks</th>
+              <th class="l" data-field="winner_name">Winner</th>
+              <th class="l">Source</th>
+            </tr></thead>
+            <tbody data-draw="eventlist"></tbody>
+          </table>
+        </div>
+        <button class="op-btn" id="events-more" type="button">Show all events</button>
+      </section>
+    </div>
+  </details>
+
+  <details id="method">
+    <summary>Where the data comes from and what's missing</summary>
+    <p>Five sites were merged so each event counts once. When two list the same event, the one naming more decks wins, and placings it lacks are filled in from the other.</p>
+    <ul>
+      <li><a href="https://deckbuilder.egmanevents.com/optcg/tournaments">Egman Events</a>: Western events from February 2023, plus some Asian ones from mid-2026.</li>
+      <li><a href="https://onepiece.limitlesstcg.com/tournaments">Limitless TCG</a>: Western regionals, Treasure Cups and finals from February 2023 to July 2026, and Worlds. The card images come from Limitless too.</li>
+      <li><a href="https://gumgum.gg/one-piece/events">gumgum.gg</a>: Japanese CS, Asian championships and Western events from November 2024.</li>
+      <li><a href="https://tier-one-onepiece.jp/blog/category/summary/tournament-results/">Tier One</a>: the top 16 or top 8 of every Japanese area tournament (エリア大会) from 2024 Wave 1 to the 26-27 Season 2.</li>
+      <li>Japan 2022 to early 2024, from archived write-ups: <a href="https://web.archive.org/web/2023/https://game-baka.com/onepiece-cardgame/cs2022-matome/">game-baka</a>, <a href="https://web.archive.org/web/2023/https://second-storage.com/media/op/37447/">second-storage</a>, <a href="https://laughtale-pirates.com/askerbert/championship-winner1">LaughTale</a> and <a href="https://onepiece.saikyo-cardgame.online/deck/search/championship">saikyo-cardgame</a>.</li>
+    </ul>
+    <p><b>In</b>: official regionals, Japan's Championship area tournaments, national, continental and Asian finals, Card Games Fest championships, the Coliseum, and Worlds. Treasure Cups are included by default. Pick "Regionals, CS and finals" in the Events filter to leave them out.</p>
+    <p><b>Out</b>: ChinoizeCup and other unofficial events, store events, Flagship Battles, win-a-box and case events, last chance qualifiers, 3on3, and Extra regulation events. Japanese fan-run CS events aren't covered.</p>
+    <p><b>Gaps</b>: Japan's 2022 qualifiers list only the decks the write-ups name, and two 2023 area tournaments (Aichi and Osaka, round 1) are missing a few top 16 decks. Western coverage thins after July 2026, when Limitless stops. Miyagi on 15 Nov 2025 has two winners on record: Tier One, quoting the official account, says Imu, and gumgum says Ace. This page uses Imu.</p>
+    <p><b>Formats</b> are named after the newest main booster legal in that scene. Extra and premium boosters count with the booster they came out next to. Japan ran a set ahead of the West until OP17, so Japanese formats come from Japan's own release dates. A CS held on a release day counts under the set before, since none of the new leaders show up there. Japan held only one CS during OP15, because the 26-27 season didn't start until 30 May 2026. Collected on 12 December 2026.</p>
+  </details>
+</div>
+
+<script>
+window.OP = (() => {
+  const TIERS = {main: ['regional', 'cs', 'finals', 'worlds'], tc: ['regional', 'cs', 'finals', 'worlds', 'tc'], finals: ['finals', 'worlds'], tconly: ['tc']};
+  const SCENES = {all: null, JP: ['JP'], ASIA: ['ASIA'], WEST: ['NA', 'EU', 'LATAM', 'OCE'], NA: ['NA'], EU: ['EU'], LATAM: ['LATAM'], OCE: ['OCE'], WORLD: ['WORLD']};
+  const COLORS = {R: 'Red', G: 'Green', U: 'Blue', P: 'Purple', B: 'Black', Y: 'Yellow'};
+  const fmtNum = (f) => Number(String(f).replace(/\D/g, '')) || 0;
+  function pick(events, p, opts = {}) {
+    const tiers = TIERS[p.tiers] || TIERS.tc;
+    const regions = opts.ignoreScene ? null : SCENES[p.scene] || null;
+    const fmt = opts.ignoreFormat ? '' : (p.format || '');
+    const m = new Map();
+    for (const e of events) {
+      if (!tiers.includes(e.tier)) continue;
+      if (regions && !regions.includes(e.region)) continue;
+      if (fmt && e.format !== fmt) continue;
+      m.set(e.event, e);
+    }
+    return m;
+  }
+  function tally(evs, entries) {
+    const shareEvents = [...evs.values()].filter((e) => Number(e.decks_known) >= 4).length;
+    const st = new Map();
+    for (const r of entries) {
+      if (!evs.has(r.event)) continue;
+      let s = st.get(r.leader);
+      if (!s) {
+        s = {leader: r.leader, leader_name: r.leader_name, colors: r.colors || '', wins: 0, top2: 0, top4: 0, top8: 0, decks: 0, shareSum: 0, formats: new Set(), first: r.date, last: r.date};
+        st.set(r.leader, s);
+      }
+      const place = r.place ? Number(r.place) : null;
+      s.decks += 1;
+      if (place === 1) { s.wins += 1; s.formats.add(r.format); }
+      if (place && place <= 2) s.top2 += 1;
+      if (place && place <= 4) s.top4 += 1;
+      if (place && place <= 8) s.top8 += 1;
+      const known = Number(r.decks_known);
+      if (known >= 4) s.shareSum += 1 / known;
+      if (r.date < s.first) s.first = r.date;
+      if (r.date > s.last) s.last = r.date;
+    }
+    return {st, shareEvents};
+  }
+  function colorTally(events, entries) {
+    const evs = pick(events, dash.params());
+    const share = {};
+    const byFmt = new Map();
+    const lead = new Map();
+    let total = 0;
+    for (const r of entries) {
+      if (!evs.has(r.event)) continue;
+      const cs = String(r.colors || '').split('/').filter((c) => COLORS[c]);
+      if (!cs.length) continue;
+      total += 1;
+      let f = byFmt.get(r.format);
+      if (!f) { f = {n: 0, c: {}}; byFmt.set(r.format, f); }
+      f.n += 1;
+      for (const c of cs) {
+        share[c] = (share[c] || 0) + 1 / cs.length;
+        f.c[c] = (f.c[c] || 0) + 1 / cs.length;
+        const k = c + '|' + r.leader;
+        let s = lead.get(k);
+        if (!s) { s = {key: k, color: c, leader: r.leader, leader_name: r.leader_name, colors: r.colors, decks: 0, wins: 0}; lead.set(k, s); }
+        s.decks += 1;
+        if (Number(r.place) === 1) s.wins += 1;
+      }
+    }
+    const led = {};
+    for (const [format, f] of byFmt) {
+      if (!format || f.n < 20) continue;
+      const best = Object.entries(f.c).sort((a, b) => b[1] - a[1])[0];
+      (led[best[0]] = led[best[0]] || []).push(format);
+    }
+    return {share, total, led, lead};
+  }
+  const short = (name) => {
+    const n = String(name).replace(/"Captain"/, ' ').trim();
+    if (/&/.test(n)) return n.split('&').map((x) => x.trim().split(/[ .]/).pop()).join(' & ');
+    if (/^Ms\. All Sunday$/.test(n)) return 'Miss All Sunday';
+    if (/^Saint /.test(n)) return n.replace(/^Saint /, '');
+    return n.split(/[ .]/).filter(Boolean).pop();
+  };
+  return {TIERS, SCENES, COLORS, fmtNum, pick, tally, colorTally, short};
+})();
+
+dash.calc('summary', {
+  inputs: ['events', 'entries'],
+  title: 'Totals for the current view',
+  description: 'Counts events, top-cut decks, leaders and winning leaders among the events the filters keep.',
+  fn: (events, entries) => {
+    const evs = OP.pick(events, dash.params());
+    const {st} = OP.tally(evs, entries);
+    let decks = 0;
+    for (const s of st.values()) decks += s.decks;
+    return [{events: evs.size, decks, leaders: st.size, winners: [...st.values()].filter((s) => s.wins > 0).length}];
+  },
+});
+
+dash.calc('colors', {
+  inputs: ['events', 'entries'],
+  title: 'Top-cut share by color',
+  description: 'Each color\'s share of top-cut decks in the current view, with two-color leaders split half and half, and the formats where that color had the biggest share (formats with 20+ known decks).',
+  fn: (events, entries) => {
+    const {share, total, led} = OP.colorTally(events, entries);
+    return Object.keys(OP.COLORS).map((c) => ({
+      color: c, name: OP.COLORS[c], share: total ? Math.round(1000 * (share[c] || 0) / total) / 10 : 0,
+      decks: Math.round(share[c] || 0), formats_led: (led[c] || []).length,
+      led: (led[c] || []).sort((a, b) => OP.fmtNum(a) - OP.fmtNum(b)).join(', '),
+    })).sort((a, b) => b.share - a.share).map((r, i) => ({...r, rank: i + 1}));
+  },
+});
+
+dash.calc('colorLeaders', {
+  inputs: ['events', 'entries'],
+  title: 'Top six leaders per color',
+  description: 'For each color, the six leaders of that color with the most top-cut decks in the current view. Two-color leaders appear under both colors.',
+  fn: (events, entries) => {
+    const {lead} = OP.colorTally(events, entries);
+    const rows = [];
+    for (const c of Object.keys(OP.COLORS)) {
+      [...lead.values()].filter((s) => s.color === c).sort((a, b) => b.decks - a.decks || b.wins - a.wins).slice(0, 6)
+        .forEach((s, i) => rows.push({...s, rank: i + 1}));
+    }
+    return rows;
+  },
+});
+
+dash.calc('board', {
+  inputs: ['events', 'entries'],
+  title: 'Leader leaderboard',
+  description: 'Per leader in the current view: wins, top 2, top 4 and top 8 placings, top-cut decks, average share of top cuts (events with 4+ known decks), formats won, first and latest top cut. Sorted by wins, then share.',
+  fn: (events, entries) => {
+    const evs = OP.pick(events, dash.params());
+    const {st, shareEvents} = OP.tally(evs, entries);
+    return [...st.values()].map((s) => ({
+      leader: s.leader, leader_name: s.leader_name, colors: s.colors, wins: s.wins, top2: s.top2, top4: s.top4, top8: s.top8,
+      decks: s.decks, share: shareEvents ? Math.round(1000 * s.shareSum / shareEvents) / 10 : 0,
+      formats_won: s.formats.size, first: s.first, last: s.last,
+    })).sort((a, b) => b.wins - a.wins || b.share - a.share || b.decks - a.decks);
+  },
+});
+
+dash.calc('formatMeta', {
+  inputs: ['events', 'entries'],
+  title: 'Top five leaders per format',
+  description: 'For each format in the current scene and event level, the five leaders with the largest average top-cut share (events with 4+ known decks), plus everyone else as Other.',
+  fn: (events, entries) => {
+    const evs = OP.pick(events, dash.params(), {ignoreFormat: true});
+    const byFmt = new Map();
+    for (const e of evs.values()) {
+      if (Number(e.decks_known) < 4 || !e.format) continue;
+      if (!byFmt.has(e.format)) byFmt.set(e.format, new Map());
+      byFmt.get(e.format).set(e.event, e);
+    }
+    const rows = [];
+    for (const [format, fe] of byFmt) {
+      if (fe.size < 2) continue;
+      const {st, shareEvents} = OP.tally(fe, entries);
+      const ranked = [...st.values()].map((s) => ({s, share: s.shareSum / shareEvents})).sort((a, b) => b.share - a.share);
+      let rest = 1;
+      ranked.slice(0, 5).forEach(({s, share}, i) => {
+        rest -= share;
+        rows.push({key: format + '|' + s.leader, format, rank: i + 1, leader: s.leader, leader_name: s.leader_name, colors: s.colors, share: Math.round(1000 * share) / 10, wins: s.wins, events: fe.size});
+      });
+      rows.push({key: format + '|other', format, rank: 6, leader: 'other', leader_name: 'Everyone else', colors: '', share: Math.max(0, Math.round(1000 * rest) / 10), wins: null, events: fe.size});
+    }
+    return rows.sort((a, b) => OP.fmtNum(a.format) - OP.fmtNum(b.format) || a.rank - b.rank);
+  },
+});
+
+dash.calc('jpWest', {
+  inputs: ['events', 'entries'],
+  title: 'Japan and the West per format',
+  description: "Per format, each scene's event count and its three leaders with the largest average top-cut share (events with 4+ known decks), at the current event level.",
+  fn: (events, entries) => {
+    const all = OP.pick(events, dash.params(), {ignoreScene: true, ignoreFormat: true});
+    const side = (fmt, regions) => {
+      const evs = new Map([...all].filter(([, e]) => e.format === fmt && regions.includes(e.region)));
+      const share = new Map([...evs].filter(([, e]) => Number(e.decks_known) >= 4));
+      const {st, shareEvents} = OP.tally(share, entries);
+      const won = OP.tally(evs, entries).st;
+      const ranked = [...st.values()].map((s) => ({s, share: s.shareSum / shareEvents})).sort((a, b) => b.share - a.share);
+      const label = (x) => `${x.s.leader_name} (${x.s.colors})`;
+      const pct = (x) => Math.round(1000 * x.share) / 10;
+      let lead = '', lshare = null, rest = '', id = '', colors = '';
+      if (ranked.length) {
+        lead = label(ranked[0]); lshare = pct(ranked[0]);
+        id = ranked[0].s.leader; colors = ranked[0].s.colors;
+        rest = ranked.slice(1, 3).map((x) => `${label(x)} ${pct(x)}%`).join(', ');
+      } else if (evs.size) {
+        const winners = [...won.values()].filter((s) => s.wins).sort((a, b) => b.wins - a.wins);
+        rest = winners.length ? 'Only winners known: ' + winners.map((s) => `${s.leader_name} (${s.colors}) ×${s.wins}`).join(', ') : '';
+      }
+      return {n: evs.size, lead, lshare, rest, id, colors, name: ranked.length ? ranked[0].s.leader_name : ''};
+    };
+    const formats = [...new Set([...all.values()].map((e) => e.format).filter(Boolean))].sort((a, b) => OP.fmtNum(a) - OP.fmtNum(b));
+    return formats.map((format) => {
+      const jp = side(format, ['JP']);
+      const we = side(format, ['NA', 'EU', 'LATAM', 'OCE']);
+      return {format, jp_events: jp.n, jp_lead: jp.lead, jp_id: jp.id, jp_name: jp.name, jp_colors: jp.colors, jp_share: jp.lshare, jp_rest: jp.rest,
+        west_events: we.n, west_lead: we.lead, west_id: we.id, west_name: we.name, west_colors: we.colors, west_share: we.lshare, west_rest: we.rest};
+    });
+  },
+});
+
+dash.calc('gaps', {
+  inputs: ['events', 'entries'],
+  title: 'Biggest Japan and West differences',
+  description: 'Leader and format pairs with the largest difference in average top-cut share between Japan and the West, in formats where each side has 3+ events with 4+ known decks, at the current event level.',
+  fn: (events, entries) => {
+    const all = OP.pick(events, dash.params(), {ignoreScene: true, ignoreFormat: true});
+    const rows = [];
+    const formats = [...new Set([...all.values()].map((e) => e.format).filter(Boolean))];
+    for (const format of formats) {
+      const side = (regions) => new Map([...all].filter(([, e]) => e.format === format && regions.includes(e.region) && Number(e.decks_known) >= 4));
+      const jpE = side(['JP']), weE = side(['NA', 'EU', 'LATAM', 'OCE']);
+      if (jpE.size < 3 || weE.size < 3) continue;
+      const jp = OP.tally(jpE, entries), we = OP.tally(weE, entries);
+      const ids = new Set([...jp.st.keys(), ...we.st.keys()]);
+      for (const id of ids) {
+        const a = jp.st.get(id), b = we.st.get(id);
+        const js = a ? a.shareSum / jp.shareEvents : 0, ws = b ? b.shareSum / we.shareEvents : 0;
+        if (Math.max(js, ws) < 0.08) continue;
+        const s = a || b;
+        rows.push({key: format + '|' + id, format, leader: id, leader_name: s.leader_name, colors: s.colors,
+          jp_share: Math.round(1000 * js) / 10, west_share: Math.round(1000 * ws) / 10, diff: Math.round(1000 * (js - ws)) / 10});
+      }
+    }
+    return rows.sort((x, y) => Math.abs(y.diff) - Math.abs(x.diff)).slice(0, 14);
+  },
+});
+
+dash.calc('runs', {
+  inputs: ['events', 'entries'],
+  title: 'Most dominant leader and format pairs',
+  description: 'Leader and format pairs with the largest average top-cut share in the current scene and event level, in formats with 3+ events with 4+ known decks.',
+  fn: (events, entries) => {
+    const evs = OP.pick(events, dash.params(), {ignoreFormat: true});
+    const byFmt = new Map();
+    for (const e of evs.values()) {
+      if (Number(e.decks_known) < 4 || !e.format) continue;
+      if (!byFmt.has(e.format)) byFmt.set(e.format, new Map());
+      byFmt.get(e.format).set(e.event, e);
+    }
+    const rows = [];
+    for (const [format, fe] of byFmt) {
+      if (fe.size < 3) continue;
+      const {st, shareEvents} = OP.tally(fe, entries);
+      for (const s of st.values()) {
+        rows.push({key: format + '|' + s.leader, format, leader: s.leader, leader_name: s.leader_name, colors: s.colors,
+          share: Math.round(1000 * s.shareSum / shareEvents) / 10, wins: s.wins, events: fe.size});
+      }
+    }
+    return rows.sort((a, b) => b.share - a.share).slice(0, 15);
+  },
+});
+</script>
+
+<script>
+{
+  const SPRITE = '/_blob/a297762b2b874543b71ff4744305d83d';
+  const SPRITE_IDS = ["EB01-001","EB02-010","EB03-001","EB04-001","EB05-010","OP01-001","OP01-002","OP01-003","OP01-031","OP01-060","OP01-061","OP02-001","OP02-002","OP02-025","OP02-049","OP02-071","OP02-072","OP02-093","OP03-001","OP03-021","OP03-022","OP03-040","OP03-076","OP03-077","OP03-099","OP04-001","OP04-019","OP04-039","OP04-040","OP04-058","OP05-001","OP05-002","OP05-022","OP05-041","OP05-060","OP05-098","OP06-021","OP06-022","OP06-042","OP06-080","OP07-019","OP07-038","OP07-059","OP07-079","OP07-097","OP08-002","OP08-021","OP08-058","OP08-098","OP09-001","OP09-022","OP09-042","OP09-061","OP09-062","OP09-081","OP10-001","OP10-003","OP10-022","OP10-042","OP10-099","OP11-001","OP11-040","OP11-041","OP11-062","OP12-001","OP12-020","OP12-040","OP12-041","OP12-061","OP12-081","OP13-001","OP13-002","OP13-003","OP13-004","OP13-079","OP13-100","OP14-001","OP14-020","OP14-040","OP14-041","OP14-060","OP14-079","OP14-080","OP15-002","OP15-058","OP15-098","OP16-001","OP16-022","OP16-041","OP16-060","OP16-079","OP16-080","OP17-001","OP17-039","OP17-058","OP17-079","OP17-099","OP18-021","OP18-060","OP18-079","P-117","PRB01-001","ST01-001","ST02-001","ST03-001","ST04-001","ST07-001","ST08-001","ST09-001","ST10-001","ST10-002","ST11-001","ST12-001","ST13-001","ST13-003","ST14-001","ST21-001","ST22-001","ST29-001","ST30-001"];
+  const SPRITE_COLS = 12, SPRITE_ROWS = 10;
+  const spriteAt = new Map(SPRITE_IDS.map((id, i) => [id, i]));
+  const CARD = {R: '#d64545', G: '#2f9e5b', U: '#3a78d1', P: '#8a4fc4', B: '#1e1e22', Y: '#d9ad21'};
+  const DOT = {...CARD, B: '#6b6c75'};
+  const PANEL = {
+    R: {c: '#b3262f', c2: '#e0474f', t: '#fff'},
+    B: {c: '#24252b', c2: '#45464f', t: '#fff'},
+    U: {c: '#1f5fae', c2: '#3f86d6', t: '#fff'},
+    G: {c: '#1d7a4c', c2: '#36a46a', t: '#fff'},
+    P: {c: '#6a2f97', c2: '#9353c4', t: '#fff'},
+    Y: {c: '#d4a11b', c2: '#f0c94a', t: '#1b1607'},
+  };
+  let boardAll = false;
+  let eventsAll = false;
+  let sortKey = 'wins';
+  const pct = (v) => (v == null || v === '' ? '' : `${Number(v).toFixed(1)}%`);
+  const nf = d3.format(',');
+  const year = (s) => String(s || '').slice(0, 4);
+  const fmtDate = d3.utcFormat('%-d %b %Y');
+  const date = (s) => (s ? fmtDate(new Date(s + 'T00:00:00Z')) : '');
+  const notOk = (d) => d.status !== 'ok';
+  const statusText = (d) => (d.status === 'error' ? 'This part failed to load.' : 'Loading…');
+
+  function cardArt(el, id) {
+    const i = spriteAt.get(id);
+    if (i == null) return;
+    el.style.backgroundImage = `url(${SPRITE})`;
+    el.style.backgroundPosition = `${(100 * (i % SPRITE_COLS)) / (SPRITE_COLS - 1)}% ${(100 * Math.floor(i / SPRITE_COLS)) / (SPRITE_ROWS - 1)}%`;
+  }
+  function faceArt(el, id, size) {
+    const i = spriteAt.get(id);
+    if (i == null) return;
+    const w = size * 2.1, h = w * 251 / 180;
+    el.style.backgroundImage = `url(${SPRITE})`;
+    el.style.backgroundSize = `${w * SPRITE_COLS}px ${h * SPRITE_ROWS}px`;
+    el.style.backgroundPosition = `${-((i % SPRITE_COLS) * w + (w - size) / 2)}px ${-(Math.floor(i / SPRITE_COLS) * h + h * 0.1)}px`;
+  }
+  function dots(td, colors) {
+    for (const c of String(colors || '').split('/')) {
+      if (!DOT[c]) continue;
+      const s = document.createElement('span');
+      s.className = 'op-dot';
+      s.style.background = DOT[c];
+      td.append(s);
+    }
+  }
+  function leaderCell(tr, r, thumb) {
+    const td = tr.insertCell();
+    td.className = 'l';
+    if (thumb) {
+      const wrap = document.createElement('div');
+      wrap.className = 'op-lead';
+      const t = document.createElement('span');
+      t.className = 'op-thumb';
+      t.style.setProperty('--ring', DOT[String(r.colors).split('/')[0]] || '#888');
+      faceArt(t, r.leader, 38);
+      const txt = document.createElement('div');
+      txt.append(r.leader_name);
+      const id = document.createElement('div');
+      id.className = 'op-muted';
+      id.style.fontSize = '13px';
+      dots(id, r.colors);
+      id.append(' ' + r.leader);
+      txt.append(id);
+      wrap.append(t, txt);
+      td.append(wrap);
+      return td;
+    }
+    dots(td, r.colors);
+    td.append(' ' + r.leader_name);
+    const id = document.createElement('span');
+    id.className = 'op-id';
+    id.textContent = r.leader;
+    td.append(id);
+    return td;
+  }
+  function cell(tr, text, cls) {
+    const td = tr.insertCell();
+    if (cls) td.className = cls;
+    td.textContent = text == null ? '' : String(text);
+    return td;
+  }
+  function message(tbody, cols, text) {
+    tbody.replaceChildren();
+    const td = tbody.insertRow().insertCell();
+    td.colSpan = cols;
+    td.className = 'l op-muted';
+    td.textContent = text;
+  }
+
+  for (const [id, key] of [['f-scene', 'scene'], ['f-tiers', 'tiers']]) {
+    document.querySelectorAll('#' + id).forEach((sel) => {
+      sel.addEventListener('change', () => dash.setParams({[key]: sel.value}));
+    });
+  }
+  document.querySelectorAll('#f-sort').forEach((sel) => {
+    sel.addEventListener('change', () => { sortKey = sel.value; dash.draw('board'); });
+  });
+  document.querySelectorAll('#board-more').forEach((b) => {
+    b.addEventListener('click', () => {
+      boardAll = !boardAll;
+      b.textContent = boardAll ? 'Show the top 20' : 'Show all leaders';
+      dash.draw('board');
+    });
+  });
+  document.querySelectorAll('#events-more').forEach((b) => {
+    b.addEventListener('click', () => {
+      eventsAll = !eventsAll;
+      b.textContent = eventsAll ? 'Show the latest 60' : 'Show all events';
+      dash.draw('eventlist');
+    });
+  });
+  dash.onData(() => {
+    const p = dash.params();
+    document.querySelectorAll('#f-scene').forEach((s) => { if (document.activeElement !== s) s.value = p.scene || 'all'; });
+    document.querySelectorAll('#f-tiers').forEach((s) => { if (document.activeElement !== s) s.value = p.tiers || 'tc'; });
+  });
+
+  dash.draw('f-format', (sel) => {
+    const d = dash.data('events');
+    const fmts = d.status === 'ok' ? [...new Set(d.data.map((e) => e.format).filter(Boolean))].sort((a, b) => OP.fmtNum(a) - OP.fmtNum(b)) : [];
+    sel.replaceChildren(new Option('Every format', ''), ...fmts.map((f) => new Option(f, f)));
+    sel.value = dash.params().format || '';
+    sel.onchange = () => dash.setParams({format: sel.value || null});
+  });
+
+  dash.draw('headline', (el) => {
+    const d = dash.data('colors');
+    if (notOk(d) || !d.data.length || !d.data[0].share) return;
+    const [a, b] = d.data;
+    const lower = (s) => s.toLowerCase();
+    if (b && a.share - b.share < 1.5) {
+      el.textContent = `${a.name} and ${lower(b.name)} leaders took the most top cuts, about ${Math.round((a.share + b.share) / 2)}% each`;
+    } else {
+      el.textContent = `${a.name} leaders took the most top cuts, ${Math.round(a.share)}%`;
+    }
+  });
+
+  const one = (id, field, f) => (el) => {
+    const d = dash.data(id);
+    if (notOk(d) || !d.data.length) { el.textContent = '…'; return; }
+    el.textContent = f(d.data[0][field], d.data);
+  };
+  dash.draw('t-events', one('summary', 'events', nf));
+  dash.draw('t-decks', one('summary', 'decks', nf));
+  dash.draw('t-leaders', one('summary', 'leaders', nf));
+  dash.draw('t-winner', one('board', 'leader_name', (v, rows) => `${v} (${rows[0].leader})`));
+  dash.draw('t-wins', one('board', 'wins', nf));
+
+  dash.draw('colorboard', (el) => {
+    const c = dash.data('colors');
+    const l = dash.data('colorLeaders');
+    el.replaceChildren();
+    if (notOk(c) || notOk(l)) {
+      const p = document.createElement('p');
+      p.className = 'cg-empty';
+      p.textContent = statusText(notOk(c) ? c : l);
+      el.append(p);
+      return;
+    }
+    if (!c.data.some((r) => r.share > 0)) {
+      const p = document.createElement('p');
+      p.className = 'cg-empty';
+      p.textContent = 'No events match these filters.';
+      el.append(p);
+      return;
+    }
+    for (const r of c.data) {
+      const pal = PANEL[r.color];
+      const row = document.createElement('div');
+      row.className = 'cg-row';
+      row.setAttribute('role', 'listitem');
+      row.style.setProperty('--c', pal.c);
+      row.style.setProperty('--c2', pal.c2);
+      row.style.setProperty('--t', pal.t);
+
+      const head = document.createElement('div');
+      head.className = 'cg-head';
+      const rank = document.createElement('span');
+      rank.className = 'cg-rank';
+      rank.setAttribute('aria-hidden', 'true');
+      rank.textContent = r.rank;
+      const name = document.createElement('span');
+      name.className = 'cg-name';
+      name.textContent = r.name;
+      const big = document.createElement('span');
+      big.className = 'cg-pct';
+      big.textContent = pct(r.share);
+      const led = document.createElement('span');
+      led.className = 'cg-led';
+      led.textContent = r.formats_led === 1 ? 'Led 1 format' : `Led ${r.formats_led} formats`;
+      head.append(rank, name, big, led);
+      if (r.led) {
+        const f = document.createElement('span');
+        f.className = 'cg-fmts';
+        f.textContent = r.led;
+        head.append(f);
+      }
+
+      const cards = document.createElement('div');
+      cards.className = 'cg-cards';
+      for (const s of l.data.filter((x) => x.color === r.color)) {
+        const card = document.createElement('div');
+        card.className = 'cg-card';
+        card.dataset.key = s.key;
+        card.title = `${s.leader_name} ${s.leader}: ${s.decks} top cuts, ${s.wins} wins`;
+        const img = document.createElement('div');
+        img.className = 'cg-img';
+        img.setAttribute('role', 'img');
+        img.setAttribute('aria-label', `${s.leader_name} ${s.leader}`);
+        cardArt(img, s.leader);
+        const cut = document.createElement('div');
+        cut.className = 'cg-cut';
+        cut.textContent = `${nf(s.decks)} top cuts`;
+        const who = document.createElement('div');
+        who.className = 'cg-who';
+        const b = document.createElement('b');
+        b.textContent = OP.short(s.leader_name);
+        const id = document.createElement('span');
+        id.textContent = ' ' + s.leader;
+        who.append(b, id);
+        const won = document.createElement('div');
+        won.className = 'cg-who';
+        won.textContent = s.wins === 1 ? '1 win' : `${s.wins} wins`;
+        card.append(img, cut, who, won);
+        cards.append(card);
+      }
+      row.append(head, cards);
+      el.append(row);
+    }
+  });
+
+  dash.draw('board', (tbody) => {
+    const d = dash.data('board');
+    if (notOk(d)) return message(tbody, 8, statusText(d));
+    if (!d.data.length) return message(tbody, 8, 'No events match these filters.');
+    const rows = [...d.data].sort((a, b) => (b[sortKey] - a[sortKey]) || (b.wins - a.wins) || (b.share - a.share));
+    tbody.replaceChildren();
+    rows.slice(0, boardAll ? rows.length : 20).forEach((r, i) => {
+      const tr = tbody.insertRow();
+      tr.dataset.key = r.leader;
+      cell(tr, i + 1, 'l op-muted');
+      leaderCell(tr, r, true);
+      cell(tr, r.wins, sortKey === 'wins' ? 'big' : '');
+      cell(tr, r.top4, sortKey === 'top4' ? 'big' : '');
+      cell(tr, r.top8, 'op-hide-s');
+      cell(tr, nf(r.decks), sortKey === 'decks' ? 'big' : '');
+      cell(tr, pct(r.share), sortKey === 'share' ? 'big' : '');
+      const a = year(r.first), b = year(r.last);
+      cell(tr, a === b ? a : `${a}–${b}`, 'l op-hide-s op-muted');
+    });
+  });
+
+  dash.draw('jpwest', (tbody) => {
+    const d = dash.data('jpWest');
+    if (notOk(d)) return message(tbody, 3, statusText(d));
+    tbody.replaceChildren();
+    for (const r of d.data) {
+      const tr = tbody.insertRow();
+      tr.dataset.key = r.format;
+      const f = cell(tr, r.format, 'l big');
+      f.style.paddingTop = '18px';
+      for (const k of ['jp', 'west']) {
+        const td = tr.insertCell();
+        td.className = 'l side';
+        const n = r[k + '_events'];
+        if (!n) { td.className += ' op-muted'; td.textContent = 'No events'; continue; }
+        if (r[k + '_id']) {
+          const top = document.createElement('div');
+          top.className = 'top';
+          const t = document.createElement('span');
+          t.className = 'op-thumb';
+          t.style.setProperty('--ring', DOT[String(r[k + '_colors']).split('/')[0]] || '#888');
+          faceArt(t, r[k + '_id'], 38);
+          const nm = document.createElement('div');
+          nm.append(r[k + '_name']);
+          const sub = document.createElement('div');
+          sub.className = 'op-muted';
+          sub.style.fontSize = '13px';
+          dots(sub, r[k + '_colors']);
+          sub.append(` ${r[k + '_id']} · ${n} ${n === 1 ? 'event' : 'events'}`);
+          nm.append(sub);
+          const pc = document.createElement('span');
+          pc.className = 'pct';
+          pc.textContent = pct(r[k + '_share']);
+          top.append(t, nm, pc);
+          td.append(top);
+        }
+        if (r[k + '_rest']) {
+          const nx = document.createElement('div');
+          nx.className = 'next';
+          nx.textContent = (r[k + '_id'] ? 'Then ' : `${n} ${n === 1 ? 'event' : 'events'}. `) + r[k + '_rest'];
+          td.append(nx);
+        }
+      }
+    }
+  });
+
+  dash.draw('gaps', (tbody) => {
+    const d = dash.data('gaps');
+    if (notOk(d)) return message(tbody, 5, statusText(d));
+    if (!d.data.length) return message(tbody, 5, 'No format has enough events on both sides at this event level.');
+    tbody.replaceChildren();
+    for (const r of d.data) {
+      const tr = tbody.insertRow();
+      tr.dataset.key = r.key;
+      cell(tr, r.format, 'l');
+      leaderCell(tr, r);
+      cell(tr, pct(r.jp_share)); cell(tr, pct(r.west_share));
+      cell(tr, (r.diff > 0 ? '+' : '') + Number(r.diff).toFixed(1));
+    }
+  });
+
+  dash.draw('runs', (tbody) => {
+    const d = dash.data('runs');
+    if (notOk(d)) return message(tbody, 5, statusText(d));
+    if (!d.data.length) return message(tbody, 5, 'No format has 3 or more full events in this view.');
+    tbody.replaceChildren();
+    for (const r of d.data) {
+      const tr = tbody.insertRow();
+      tr.dataset.key = r.key;
+      cell(tr, r.format, 'l');
+      leaderCell(tr, r);
+      cell(tr, pct(r.share)); cell(tr, r.wins); cell(tr, r.events);
+    }
+  });
+
+  dash.draw('eventlist', (tbody) => {
+    const d = dash.data('events');
+    if (notOk(d)) return message(tbody, 9, statusText(d));
+    const evs = [...OP.pick(d.data, dash.params()).values()].sort((a, b) => (a.date < b.date ? 1 : -1));
+    if (!evs.length) return message(tbody, 9, 'No events match these filters.');
+    tbody.replaceChildren();
+    const LEVEL = {regional: 'Regional', cs: 'CS', finals: 'Finals', worlds: 'Worlds', tc: 'Treasure Cup'};
+    for (const e of evs.slice(0, eventsAll ? evs.length : 60)) {
+      const tr = tbody.insertRow();
+      tr.dataset.key = e.event;
+      cell(tr, date(e.date), 'l');
+      cell(tr, e.region, 'l');
+      cell(tr, LEVEL[e.tier] || e.tier, 'l');
+      cell(tr, e.format, 'l');
+      cell(tr, e.name + (e.conflict === 'yes' ? ' (sources disagree on the winner)' : ''), 'l w');
+      cell(tr, e.players ? nf(Number(e.players)) : '');
+      cell(tr, e.decks_known);
+      cell(tr, e.winner_name, 'l');
+      const td = tr.insertCell();
+      td.className = 'l';
+      if (/^https?:\/\//.test(e.link || '')) {
+        const a = document.createElement('a');
+        a.href = e.link; a.target = '_blank'; a.rel = 'noopener';
+        a.textContent = (e.sources || '').split(';')[0] || 'link';
+        td.append(a);
+      } else {
+        td.textContent = e.sources || '';
+      }
+    }
+  });
+
+  dash.draw('formatchart', {
+    mount(el) {
+      const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', 'Top five leaders by top-cut share in each format');
+      const tip = d3.select(el).append('div').attr('class', 'op-tip').style('display', 'none');
+      const empty = d3.select(el).append('p').attr('class', 'op-sub').style('display', 'none');
+      return {svg, tip, empty};
+    },
+    update(el, {svg, tip, empty}) {
+      const d = dash.data('formatMeta');
+      if (notOk(d) || !d.data.length) {
+        svg.selectAll('*').remove();
+        svg.attr('height', 0);
+        empty.style('display', null).text(notOk(d) ? statusText(d) : 'No format has 2 or more full events in this view.');
+        return;
+      }
+      empty.style('display', 'none');
+      const W = el.clientWidth || 600;
+      const formats = [...new Set(d.data.map((r) => r.format))];
+      const rowH = 34, gap = 8, top = 24, left = 78;
+      const H = top + formats.length * (rowH + gap);
+      svg.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+      svg.selectAll('*').remove();
+      const x = d3.scaleLinear().domain([0, 100]).range([left, W - 4]);
+      const defs = svg.append('defs');
+      const grid = svg.append('g');
+      for (const t of [0, 25, 50, 75, 100]) {
+        grid.append('line').attr('x1', x(t)).attr('x2', x(t)).attr('y1', top - 6).attr('y2', H).style('stroke', 'var(--cds-chart-grid)');
+        grid.append('text').attr('x', x(t)).attr('y', top - 10).attr('text-anchor', t === 0 ? 'start' : t === 100 ? 'end' : 'middle')
+          .style('fill', 'var(--cds-text-secondary)').style('font-size', '13px').text(t + '%');
+      }
+      const fill = (r) => {
+        const cs = String(r.colors || '').split('/').filter((c) => CARD[c]);
+        if (!cs.length) return 'var(--cds-chart-muted)';
+        if (cs.length === 1) return CARD[cs[0]];
+        const gid = 'opg-' + cs.join('');
+        if (defs.select('#' + gid).empty()) {
+          const g = defs.append('linearGradient').attr('id', gid).attr('x1', 0).attr('x2', 0).attr('y1', 0).attr('y2', 1);
+          cs.forEach((c, k) => {
+            g.append('stop').attr('offset', `${(100 * k) / cs.length}%`).attr('stop-color', CARD[c]);
+            g.append('stop').attr('offset', `${(100 * (k + 1)) / cs.length}%`).attr('stop-color', CARD[c]);
+          });
+        }
+        return `url(#${gid})`;
+      };
+      formats.forEach((f, i) => {
+        const y = top + i * (rowH + gap);
+        const rows = d.data.filter((r) => r.format === f);
+        const g = svg.append('g');
+        g.append('text').attr('x', 0).attr('y', y + rowH / 2 - 3).attr('dominant-baseline', 'middle')
+          .style('fill', 'var(--color-fg)').style('font-size', '14px').style('font-weight', 600).text(f);
+        g.append('text').attr('x', 0).attr('y', y + rowH / 2 + 12).attr('dominant-baseline', 'middle')
+          .style('fill', 'var(--cds-text-secondary)').style('font-size', '12px').text(`${rows[0].events} events`);
+        let acc = 0;
+        for (const r of rows) {
+          const x0 = x(acc), x1 = x(Math.min(100, acc + r.share));
+          acc += r.share;
+          const seg = g.append('g').style('cursor', 'default');
+          seg.append('rect').attr('x', x0).attr('y', y).attr('width', Math.max(0, x1 - x0 - 1)).attr('height', rowH)
+            .attr('rx', 3).style('fill', r.leader === 'other' ? 'transparent' : fill(r)).style('pointer-events', 'all').style('stroke', r.leader === 'other' ? 'var(--cds-chart-grid)' : 'rgba(255,255,255,.18)').style('stroke-dasharray', r.leader === 'other' ? '4 3' : null);
+          if (r.leader !== 'other') {
+            const t = seg.append('text').attr('x', x0 + 6).attr('y', y + rowH / 2).attr('dominant-baseline', 'middle')
+              .style('fill', '#fff').style('font-size', '12px').style('font-weight', 600).style('paint-order', 'stroke').style('stroke', 'rgba(0,0,0,.45)').style('stroke-width', '2px').text(`${OP.short(r.leader_name)} ${Math.round(r.share)}%`);
+            if (t.node().getComputedTextLength() > x1 - x0 - 10) t.text(OP.short(r.leader_name));
+            if (t.node().getComputedTextLength() > x1 - x0 - 10) t.remove();
+          }
+          const show = (ev) => {
+            const [mx, my] = d3.pointer(ev, el);
+            tip.style('display', null);
+            const tn = tip.node();
+            tn.replaceChildren();
+            const b = document.createElement('b');
+            b.textContent = r.leader === 'other' ? 'Everyone else' : `${r.leader_name} (${r.colors})`;
+            tn.append(b, document.createElement('br'));
+            tn.append(`${r.format}${r.leader === 'other' ? '' : ' · ' + r.leader}`, document.createElement('br'));
+            tn.append(`Share of top cuts ${pct(r.share)}`);
+            if (r.wins != null) tn.append(document.createElement('br'), `Won ${r.wins} of ${r.events} events`);
+            const tw = tn.offsetWidth;
+            tip.style('left', Math.max(0, Math.min(mx + 12, W - tw - 4)) + 'px').style('top', (my + 14) + 'px');
+          };
+          seg.on('pointerenter', show).on('pointermove', show).on('pointerleave', () => tip.style('display', 'none'));
+        }
+      });
+    },
+  });
+}
+</script>
