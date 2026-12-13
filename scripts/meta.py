@@ -16,24 +16,24 @@ SUBSETS = [
     ("ST10", "ST10", "2023-07-29", "2023-11-10"), ("ST11", "ST11", "2023-10-07", "2024-02-02"),
     ("ST13", "ST13", "2023-12-23", "2024-04-19"), ("EB01", "EB01", "2024-01-27", "2024-05-03"),
     ("ST14", "ST14", "2024-04-27", "2024-08-16"), ("EB02", "EB02", "2025-01-25", "2025-05-09"),
-    ("EB03", "EB03", "2025-10-25", "2026-02-20"), ("EB04a", "EB04 part 1", "2026-01-31", "2026-01-16"),
-    ("EB04b", "EB04 part 2", "2026-01-31", "2026-04-03"), ("ST30", "ST30", "2026-04-11", "2026-06-12"),
+    ("EB03", "EB03", "2025-10-25", "2026-02-20"), ("EB04a", "EB04's first half", "2026-01-31", "2026-01-16"),
+    ("EB04b", "EB04's second half", "2026-01-31", "2026-04-03"), ("ST30", "ST30", "2026-04-11", "2026-06-12"),
     ("EB05", "EB05", "2026-10-31", "2026-10-30"),
 ]
 
-# Effective dates. None means the change never applied on that side.
+# Effective dates. None means the change never applied on that side. The English-only lists of 2023 ended on 8 Dec.
 BANS = [
-    ("B2304", "Apr 23 bans", "2023-04-01", "2023-12-08", None),
-    ("EN2307", "EN Jul 23 list", None, "2023-07-28", "2023-12-08"),
-    ("EN2311", "EN Nov 23 list", None, "2023-11-10", "2023-12-08"),
-    ("B2404", "Apr 24 bans", "2024-04-01", "2024-06-21", None),
-    ("B2409", "Sep 24 bans", "2024-09-01", "2024-09-06", None),
-    ("B2504", "Apr 25 bans", "2025-04-01", "2025-04-01", None),
-    ("B2508", "Aug 25 bans", "2025-08-30", "2025-08-30", None),
-    ("B2604", "Apr 26 bans", "2026-04-01", "2026-04-01", None),
-    ("B2605", "Quasar pair", "2026-05-01", "2026-04-10", None),
-    ("B2610", "Mihawk ban", "2026-10-12", "2026-10-12", None),
-    ("B2611", "Bonney pairs", "2026-11-28", "2026-11-27", None),
+    ("B2304", "the Moby Dick and Cabaji ban", "2023-04-01", "2023-12-08", None),
+    ("EN2307", "the English red restrictions", None, "2023-07-28", "2023-12-08"),
+    ("EN2311", "the English Nami, Newgate and Dadan ban", None, "2023-11-10", "2023-12-08"),
+    ("B2404", "the Sakazuki, Reject and Great Eruption ban", "2024-04-01", "2024-06-21", None),
+    ("B2409", "the Law and Enies Lobby ban", "2024-09-01", "2024-09-06", None),
+    ("B2504", "the Moria, Jinbe, Ice Age and Kingdom Come ban", "2025-04-01", "2025-04-01", None),
+    ("B2508", "the Nami ban and Luffy pair bans", "2025-08-30", "2025-08-30", None),
+    ("B2604", "the Pudding ban and six unbans", "2026-04-01", "2026-04-01", None),
+    ("B2605", "the Borsalino + Quasar pair ban", "2026-05-01", "2026-04-10", None),
+    ("B2610", "the Mihawk ban", "2026-10-12", "2026-10-12", None),
+    ("B2611", "the Bonney pair ban", "2026-11-28", "2026-11-27", None),
 ]
 
 
@@ -67,12 +67,93 @@ def booster(st):
 
 
 def base(fmt):
-    # A phase is named against Japan's card pool on the day the format's booster counted there.
+    # Phases match across sides by their card pool, keyed against Japan's pool when the format's booster counted there.
     return state(next(c["JP"] for c in CHANGES if c["id"] == fmt), "JP")
 
 
 def starts(fmt, region):
     return next(c[side(region)] for c in CHANGES if c["id"] == fmt)
+
+
+def key(st):
+    fmt = booster(st)
+    b = base(fmt)
+    extra = sorted((x for x in st - b if not x.startswith("OP")), key=ORDER.get)
+    missing = sorted((x for x in b - st if not x.startswith("OP")), key=ORDER.get)
+    return fmt + "".join("+" + x for x in extra) + "".join("-" + x for x in missing)
+
+
+def names(ids):
+    labs = [LABEL[x] for x in sorted(ids, key=ORDER.get)]
+    if {"EB04a", "EB04b"} <= set(ids):
+        labs = [x for x in labs if not x.startswith("EB04")] + ["EB04"]
+    return labs[0] if len(labs) == 1 else ", ".join(labs[:-1]) + " and " + labs[-1]
+
+
+def _day(d):
+    d = datetime.date.fromisoformat(d)
+    return f"{d.day} {d:%b}"
+
+
+def _segments(s):
+    out = []
+    d, stop = datetime.date(2022, 7, 1), datetime.date(2027, 12, 31)
+    while d <= stop:
+        ds = d.isoformat()
+        st = state(ds, s)
+        k = key(st) if booster(st) else None
+        if k and (not out or out[-1]["key"] != k):
+            fmt = booster(st)
+            if ds == starts(fmt, "JP" if s == "JP" else "NA"):
+                b = base(fmt)
+                extra = [x for x in st - b if not x.startswith("OP")]
+                miss = [x for x in b - st if not x.startswith("OP")]
+                name = "At release" + (", with " + names(extra) if extra else "") \
+                    + (", before " + names(miss) if miss else "")
+            else:
+                new = [c["id"] for c in CHANGES if c[s] == ds and c["kind"] != "booster"]
+                gone = [c["id"] for c in CHANGES if c["end"] == ds and c[s]]
+                name = "After " + names(new) if new else out[-1]["name"]
+                if gone and all(x.startswith("EN") for x in gone):
+                    name += ", English-only lists lifted"
+                elif gone:
+                    name += " and the end of " + names(gone)
+            out.append(dict(fmt=fmt, key=k, name=name, start=ds, end=None, pool=st))
+        if out and out[-1]["key"] == k:
+            out[-1]["end"] = ds
+        d += datetime.timedelta(days=1)
+    for g in out:
+        a, b = g["start"], g["end"]
+        if b == stop.isoformat():
+            g["dates"] = "from " + _day(a)
+        elif a == b:
+            g["dates"] = _day(a)
+        elif a[:7] == b[:7]:
+            g["dates"] = f"{int(a[8:])}–{_day(b)}"
+        else:
+            g["dates"] = f"{_day(a)} – {_day(b)}"
+    return out
+
+
+SEGMENTS = {s: _segments(s) for s in ("JP", "WEST")}
+
+
+SUBSET_IDS = {x[0] for x in SUBSETS}
+
+
+def _subsets(segs, fmt):
+    return {x for g in segs if g["fmt"] == fmt for x in g["pool"] & SUBSET_IDS}
+
+
+# Two phases can share a name and still differ when one side never got a subset in that format. The West got ST30 only
+# at OP16, so its OP15 phases say so. EB04's first half already tells the West's EB04 apart.
+for s, o in (("JP", "WEST"), ("WEST", "JP")):
+    for g in SEGMENTS[s]:
+        never = _subsets(SEGMENTS[o], g["fmt"]) - _subsets(SEGMENTS[s], g["fmt"])
+        if "EB04a" in _subsets(SEGMENTS[s], g["fmt"]):
+            never.discard("EB04b")
+        if never:
+            g["name"] += ", without " + names(never)
 
 
 def phase(date, region, label=None):
@@ -82,26 +163,12 @@ def phase(date, region, label=None):
         start = datetime.date.fromisoformat(starts(fmt, region))
         if (datetime.date.fromisoformat(date) - start).days < 7:
             date = (start - datetime.timedelta(days=1)).isoformat()
-    st = state(date, side(region))
-    fmt = booster(st)
-    if not fmt:
-        return None, None
-    b = base(fmt)
-    extra = [x for x in st - b if not x.startswith("OP")]
-    missing = [x for x in b - st if not x.startswith("OP")]
-    toks = sorted([(ORDER[x], LABEL[x]) for x in extra] + [(ORDER[x], "no " + LABEL[x]) for x in missing])
-    return fmt, " · ".join([fmt] + [t for _, t in toks])
+    g = next((g for g in SEGMENTS[side(region)] if g["start"] <= date <= g["end"]), None)
+    return g and dict(format=g["fmt"], phase=g["key"], phase_name=g["name"], phase_dates=g["dates"])
 
 
 if __name__ == "__main__":
-    import sys
     for s in ("JP", "WEST"):
         print(s)
-        last = None
-        d = datetime.date(2022, 7, 1)
-        while d <= datetime.date.fromisoformat(sys.argv[1] if len(sys.argv) > 1 else "2026-12-31"):
-            p = phase(d.isoformat(), "JP" if s == "JP" else "NA")[1]
-            if p != last:
-                print(" ", d, p)
-                last = p
-            d += datetime.timedelta(days=1)
+        for g in SEGMENTS[s]:
+            print(f"  {g['fmt']}  {g['name']:62s} {g['dates']:18s} {g['key']}")

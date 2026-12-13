@@ -433,9 +433,9 @@ for g in groups.values():
     cut = base.get("cut") or len(base["entries"])
     wins = {winner(e) for e in g if winner(e)}
     date = min(e["date"] for e in g)
-    fmt, ph = meta.phase(date, region, label)
+    ph = meta.phase(date, region, label) or dict(format=None, phase=None, phase_name=None, phase_dates=None)
     merged.append(dict(conflict=len(wins) > 1, name=nm, date=date, region=region, tier=tier, players=players,
-                       format=fmt, phase=ph, label=label, online=base["online"],
+                       **ph, label=label, online=base["online"],
                        cut=cut, entries=entries, partial=base.get("partial", False),
                        sources=sorted({(e["source"], e["url"], e["name"]) for e in g})))
 

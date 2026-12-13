@@ -283,7 +283,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 40px;color:var(--c
     <p><b>Out</b>: ChinoizeCup and other unofficial events, store events, Flagship Battles, win-a-box and case events, last chance qualifiers, 3on3, and Extra regulation events. Japanese fan-run CS events aren't covered.</p>
     <p><b>Gaps</b>: Japan's 2022 qualifiers list only the decks the write-ups name, and two 2023 area tournaments (Aichi and Osaka, round 1) are missing a few top 16 decks. Western coverage thins after July 2026, when Limitless stops. Miyagi on 15 Nov 2025 has two winners on record: Tier One, quoting the official account, says Imu, and gumgum says Ace. This page uses Imu.</p>
     <p><b>Formats</b> are named after the newest main booster legal in that scene. Japan ran a set ahead of the West until OP17, so each side's formats come from its own release dates, and Asia's from Japan's. A set counts from the day after its release, since a CS held on release day shows none of the new leaders. Western events in a set's first week often still played the set before, and their listed format decides.</p>
-    <p><b>Phases</b> split a format where the card pool or ban list changed: extra boosters, the starter decks whose cards made top cuts (ST10, ST11, ST13, ST14, ST30), and every ban list change, which counts from its effective date. A phase is named against Japan's pool when the format's booster came out there. "OP14 · no EB03 · EB04 part 1" is the West's start of OP14: EB03 hadn't come out there yet, and only half of EB04 had. "EN Jul 23 list" and "EN Nov 23 list" are the English-only ban lists of 2023.</p>
+    <p><b>Phases</b> split a format where the card pool or ban list changed: extra boosters, the starter decks whose cards made top cuts (ST10, ST11, ST13, ST14, ST30), and every ban list change, which counts from its effective date. Each phase is named after the last change, such as "After the Mihawk ban". A side's first phase is "At release", with any ban or set it had that Japan didn't at its own release, or any it was still missing. The West started OP14 with half of EB04 and without EB03, for example. Phases both sides played with the same cards and ban list are listed under Both.</p>
     <p>Japan held only one CS during OP15, because the 26-27 season didn't start until 30 May 2026. Collected on 12 December 2026.</p>
   </details>
 </div>
@@ -501,7 +501,9 @@ dash.calc('jpWest', {
     return formats.map((format) => {
       const jp = side(format, ['JP']);
       const we = side(format, OP.WEST);
-      const phases = [...both].filter((x) => x.split(' · ')[0] === format);
+      const names = new Map();
+      for (const e of all.values()) if (e.format === format && both.has(e.phase) && e.region === 'JP') names.set(e.phase, e.phase_name);
+      const phases = [...names.values()];
       return {format, phases: phases.join('; '), jp_total: jp.total, west_total: we.total, jp_events: jp.n, jp_lead: jp.lead, jp_id: jp.id, jp_name: jp.name, jp_colors: jp.colors, jp_share: jp.lshare, jp_rest: jp.rest,
         west_events: we.n, west_lead: we.lead, west_id: we.id, west_name: we.name, west_colors: we.colors, west_share: we.lshare, west_rest: we.rest};
     });
@@ -699,15 +701,30 @@ dash.calc('runs', {
     const p = dash.params();
     const sel = label.querySelector('select');
     const evs = d.status === 'ok' && p.format ? [...OP.pick(d.data, {...p, phase: ''}).values()] : [];
-    const n = new Map(), first = new Map();
+    const ph = new Map();
     for (const e of evs) {
-      n.set(e.phase, (n.get(e.phase) || 0) + 1);
-      if (!first.has(e.phase) || e.date < first.get(e.phase)) first.set(e.phase, e.date);
+      const side = ['JP', 'ASIA'].includes(e.region) ? 'jp' : 'west';
+      if (!ph.has(e.phase)) ph.set(e.phase, {n: 0, first: e.date, jp: null, west: null});
+      const x = ph.get(e.phase);
+      x.n += 1;
+      if (e.date < x.first) x.first = e.date;
+      x[side] = x[side] || {name: e.phase_name, dates: e.phase_dates};
     }
-    const phases = [...n.keys()].sort((a, b) => first.get(a).localeCompare(first.get(b)));
-    label.hidden = phases.length < 2 && !p.phase;
-    const name = (x) => x.split(' · ').slice(1).join(' · ') || 'Base';
-    sel.replaceChildren(new Option('Whole format', ''), ...phases.map((x) => new Option(`${name(x)} (${n.get(x)})`, x)));
+    // A phase both sides played goes under Both, named as Japan named it.
+    const groups = [['Both', (x) => x.jp && x.west, (x) => x.jp.name],
+      ['Japan and Asia', (x) => x.jp && !x.west, (x) => `${x.jp.name} · ${x.jp.dates}`],
+      ['The West', (x) => x.west && !x.jp, (x) => `${x.west.name} · ${x.west.dates}`]];
+    const keys = [...ph.keys()].sort((a, b) => ph.get(a).first.localeCompare(ph.get(b).first));
+    const used = groups.filter(([, f]) => keys.some((k) => f(ph.get(k))));
+    const opts = (f, nm) => keys.filter((k) => f(ph.get(k))).map((k) => new Option(`${nm(ph.get(k))} (${ph.get(k).n})`, k));
+    sel.replaceChildren(new Option('Whole format', ''), ...used.flatMap(([g, f, nm]) => {
+      if (used.length === 1) return opts(f, nm);
+      const og = document.createElement('optgroup');
+      og.label = g;
+      og.append(...opts(f, nm));
+      return [og];
+    }));
+    label.hidden = keys.length < 2 && !p.phase;
     sel.value = p.phase || '';
     sel.onchange = () => dash.setParams({phase: sel.value || null});
   });
@@ -933,7 +950,7 @@ dash.calc('runs', {
       cell(tr, date(e.date), 'l');
       cell(tr, e.region, 'l');
       cell(tr, LEVEL[e.tier] || e.tier, 'l');
-      cell(tr, e.format, 'l').title = e.phase;
+      cell(tr, e.format, 'l').title = `${e.phase_name}, ${e.phase_dates}`;
       cell(tr, e.name + (e.conflict === 'yes' ? ' (sources disagree on the winner)' : ''), 'l w');
       cell(tr, e.players ? nf(Number(e.players)) : '');
       cell(tr, e.decks_known);

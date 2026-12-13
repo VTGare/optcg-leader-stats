@@ -23,7 +23,8 @@ for i, e in enumerate(sorted(E, key=lambda e: e["date"])):
     win = next((x["leader"] for x in known if x["place"] == 1), "")
     eid = f"e{i:04d}"
     ev_rows.append(dict(event=eid, date=e["date"], region=e["region"], scene=scene(e["region"]), tier=e["tier"],
-                        format=e["format"] or "", phase=e["phase"] or "", name=e["name"].replace("​", "").strip(),
+                        format=e["format"] or "", phase=e["phase"] or "", phase_name=e["phase_name"] or "",
+                        phase_dates=e["phase_dates"] or "", name=e["name"].replace("​", "").strip(),
                         players=e["players"] or "", cut=e["cut"], decks_known=len(known), winner=win,
                         winner_name=(L.get(win, {}).get("name") or NAME.get(win, "")) if win else "",
                         online="yes" if e["online"] else "no",
