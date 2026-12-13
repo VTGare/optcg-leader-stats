@@ -120,7 +120,7 @@ def add(**e):
     events.append(e)
 
 
-for t in json.load(open(f"{SRC}/../egman/tournaments.json")):
+for t in json.load(open(f"{SRC}/egman/tournaments.json")):
     name = t["tournament_name"].strip()
     if t["event_type"] in ("Unofficial Event", "Small Official Event", "Total Leader Data"):
         continue
