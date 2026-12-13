@@ -8,36 +8,6 @@ NAME = {"WT100-001": "Monkey D. Luffy"}
 def scene(r):
     return "JP" if r == "JP" else ("ASIA" if r == "ASIA" else ("WORLD" if r == "WORLD" else "WEST"))
 
-sys.path.insert(0, __import__("os").path.dirname(__file__))
-from jpdata import JP_RELEASES
-
-# Source labels for Japanese events follow the English set names, so Japan's own release dates decide.
-# CS events held on a release day show none of the new leaders, so a set counts from the day after.
-def jp_booster(date):
-    f = None
-    for d, s in JP_RELEASES:
-        if s.startswith("OP") and date > d:
-            f = s
-    return f
-
-for e in E:
-    if e["region"] == "JP":
-        e["format"] = jp_booster(e["date"])
-
-# EB and PRB sets are played next to a main booster, so they take the booster label of their scene at that date
-last = {}
-for e in sorted(E, key=lambda e: e["date"]):
-    f = e["format"] or ""
-    sc = scene(e["region"])
-    if f.startswith("OP"):
-        last[sc] = f
-    elif f:
-        e["format"] = last.get(sc, last.get("WEST", f))
-    elif sc in last:
-        e["format"] = last[sc]
-    if e["region"] in ("ASIA", "WORLD") and f.startswith("OP"):
-        pass
-
 def urlpick(srcs):
     for pref in ("limitless", "gumgum", "tier-one", "egman", "jp-archive"):
         for s in srcs:
@@ -53,7 +23,7 @@ for i, e in enumerate(sorted(E, key=lambda e: e["date"])):
     win = next((x["leader"] for x in known if x["place"] == 1), "")
     eid = f"e{i:04d}"
     ev_rows.append(dict(event=eid, date=e["date"], region=e["region"], scene=scene(e["region"]), tier=e["tier"],
-                        format=e["format"] or "", name=e["name"].replace("​", "").strip(),
+                        format=e["format"] or "", phase=e["phase"] or "", name=e["name"].replace("​", "").strip(),
                         players=e["players"] or "", cut=e["cut"], decks_known=len(known), winner=win,
                         winner_name=(L.get(win, {}).get("name") or NAME.get(win, "")) if win else "",
                         online="yes" if e["online"] else "no",
@@ -64,7 +34,7 @@ for i, e in enumerate(sorted(E, key=lambda e: e["date"])):
         info = L.get(lid, {"name": NAME.get(lid, lid), "color": ""})
         cols = info["color"].split("/") if info["color"] else []
         en_rows.append(dict(event=eid, date=e["date"], scene=scene(e["region"]), region=e["region"], tier=e["tier"],
-                            format=e["format"] or "", leader=lid, leader_name=info["name"],
+                            format=e["format"] or "", phase=e["phase"] or "", leader=lid, leader_name=info["name"],
                             colors="/".join(SHORT.get(c, c) for c in cols), place=x["place"] or "",
                             decks_known=len(known)))
 for name, rows in (("events.csv", ev_rows), ("entries.csv", en_rows)):

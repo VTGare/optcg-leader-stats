@@ -1,7 +1,7 @@
 // The dash API the page calls: filters, calcs, draw callbacks and CSV loading.
 // Filters live in the URL query, so any view can be linked.
 {
-  const DEFAULTS = {scene: 'all', tiers: 'tc', format: ''};
+  const DEFAULTS = {scene: 'all', tiers: 'tc', format: '', phase: '', pool: 'same'};
   const SOURCES = {events: 'data/events.csv', entries: 'data/entries.csv'};
   const raw = {};
   const status = {};

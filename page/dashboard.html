@@ -6,6 +6,7 @@
 .op-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(30px,4.4vw,46px);line-height:1.08;margin:0;max-width:22ch}
 .op-lede{margin:12px 0 0;max-width:68ch;font-size:17px;line-height:1.55}
 .op-filters{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end;margin-top:20px}
+.op-filters label[hidden]{display:none}
 .op-filters label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--color-fg-muted)}
 .op-h{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(22px,2.6vw,28px);line-height:1.15;margin:0 0 6px}
 .op-sub{color:var(--color-fg-muted);font-size:14px;margin:0 0 16px;max-width:72ch;line-height:1.5}
@@ -106,6 +107,9 @@
       <label>Format
         <select class="dash-select" data-draw="f-format" aria-label="Format" data-source="events"></select>
       </label>
+      <label data-draw="f-phase" data-source="events" hidden>Phase
+        <select class="dash-select" aria-label="Phase within the format"></select>
+      </label>
     </div>
   </header>
 
@@ -154,7 +158,15 @@
 
   <section id="jpwest" data-embeddable>
     <h2 class="op-h">Japan and the West, format by format</h2>
-    <p class="op-sub">The leader with the biggest share of top cuts on each side, then the next two. The "Where" filter doesn't apply here. Japan's 2022 results are thin, and Japan held few CS events between seasons, so a blank there means missing data. Ban lists also differed at times.</p>
+    <p class="op-sub">The leader with the biggest share of top cuts on each side, then the next two. By default only phases both sides played count, so a ban or a set that reached one side later doesn't show up as a gap. "3 of 5 events" means 2 were played on a card pool the other side never had. The "Where" filter doesn't apply here. Japan's 2022 results are thin, and Japan held few CS events between seasons, so a blank there means missing data.</p>
+    <div class="op-filters">
+      <label>Compare
+        <select class="dash-select" id="f-pool" aria-label="Which events to compare">
+          <option value="same">Same card pool only</option>
+          <option value="all">The whole format</option>
+        </select>
+      </label>
+    </div>
     <div class="op-tw">
       <table class="op-t op-jw" data-source="jpWest" data-row-key="format" aria-label="Top leaders per format in Japan and the West">
         <thead><tr>
@@ -241,7 +253,9 @@
     <p><b>In</b>: official regionals, Japan's Championship area tournaments, national, continental and Asian finals, Card Games Fest championships, the Coliseum, and Worlds. Treasure Cups are included by default. Pick "Regionals, CS and finals" in the Events filter to leave them out.</p>
     <p><b>Out</b>: ChinoizeCup and other unofficial events, store events, Flagship Battles, win-a-box and case events, last chance qualifiers, 3on3, and Extra regulation events. Japanese fan-run CS events aren't covered.</p>
     <p><b>Gaps</b>: Japan's 2022 qualifiers list only the decks the write-ups name, and two 2023 area tournaments (Aichi and Osaka, round 1) are missing a few top 16 decks. Western coverage thins after July 2026, when Limitless stops. Miyagi on 15 Nov 2025 has two winners on record: Tier One, quoting the official account, says Imu, and gumgum says Ace. This page uses Imu.</p>
-    <p><b>Formats</b> are named after the newest main booster legal in that scene. Extra and premium boosters count with the booster they came out next to. Japan ran a set ahead of the West until OP17, so Japanese formats come from Japan's own release dates. A CS held on a release day counts under the set before, since none of the new leaders show up there. Japan held only one CS during OP15, because the 26-27 season didn't start until 30 May 2026. Collected on 12 December 2026.</p>
+    <p><b>Formats</b> are named after the newest main booster legal in that scene. Japan ran a set ahead of the West until OP17, so each side's formats come from its own release dates, and Asia's from Japan's. A set counts from the day after its release, since a CS held on release day shows none of the new leaders. Western events in a set's first week often still played the set before, and their listed format decides.</p>
+    <p><b>Phases</b> split a format where the card pool or ban list changed: extra boosters, the starter decks whose cards made top cuts (ST10, ST11, ST13, ST14, ST30), and every ban list change, which counts from its effective date. A phase is named against Japan's pool when the format's booster came out there. "OP14 · no EB03 · EB04 part 1" is the West's start of OP14: EB03 hadn't come out there yet, and only half of EB04 had. "EN Jul 23 list" and "EN Nov 23 list" are the English-only ban lists of 2023.</p>
+    <p>Japan held only one CS during OP15, because the 26-27 season didn't start until 30 May 2026. Collected on 12 December 2026.</p>
   </details>
 </div>
 
@@ -251,15 +265,28 @@ window.OP = (() => {
   const SCENES = {all: null, JP: ['JP'], ASIA: ['ASIA'], WEST: ['NA', 'EU', 'LATAM', 'OCE'], NA: ['NA'], EU: ['EU'], LATAM: ['LATAM'], OCE: ['OCE'], WORLD: ['WORLD']};
   const COLORS = {R: 'Red', G: 'Green', U: 'Blue', P: 'Purple', B: 'Black', Y: 'Yellow'};
   const fmtNum = (f) => Number(String(f).replace(/\D/g, '')) || 0;
+  const WEST = ['NA', 'EU', 'LATAM', 'OCE'];
+  // Japan and the West are compared only on phases both played, so a ban or a set one side got later doesn't count as a meta gap.
+  function shared(evs) {
+    if (dash.params().pool === 'all') return new Set([...evs.values()].map((e) => e.phase));
+    const jp = new Set(), we = new Set();
+    for (const e of evs.values()) {
+      if (e.region === 'JP') jp.add(e.phase);
+      else if (WEST.includes(e.region)) we.add(e.phase);
+    }
+    return new Set([...jp].filter((x) => we.has(x)));
+  }
   function pick(events, p, opts = {}) {
     const tiers = TIERS[p.tiers] || TIERS.tc;
     const regions = opts.ignoreScene ? null : SCENES[p.scene] || null;
     const fmt = opts.ignoreFormat ? '' : (p.format || '');
+    const phase = fmt ? (p.phase || '') : '';
     const m = new Map();
     for (const e of events) {
       if (!tiers.includes(e.tier)) continue;
       if (regions && !regions.includes(e.region)) continue;
       if (fmt && e.format !== fmt) continue;
+      if (phase && e.phase !== phase) continue;
       m.set(e.event, e);
     }
     return m;
@@ -326,7 +353,7 @@ window.OP = (() => {
     if (/^Saint /.test(n)) return n.replace(/^Saint /, '');
     return n.split(/[ .]/).filter(Boolean).pop();
   };
-  return {TIERS, SCENES, COLORS, fmtNum, pick, tally, colorTally, short};
+  return {TIERS, SCENES, COLORS, WEST, fmtNum, pick, shared, tally, colorTally, short};
 })();
 
 dash.calc('summary', {
@@ -417,11 +444,13 @@ dash.calc('formatMeta', {
 dash.calc('jpWest', {
   inputs: ['events', 'entries'],
   title: 'Japan and the West per format',
-  description: "Per format, each scene's event count and its three leaders with the largest average top-cut share (events with 4+ known decks), at the current event level.",
+  description: "Per format, each scene's event count and its three leaders with the largest average top-cut share (events with 4+ known decks), at the current event level. Only phases with events on both sides count: phases are parts of a format split by subset releases and ban list changes.",
   fn: (events, entries) => {
     const all = OP.pick(events, dash.params(), {ignoreScene: true, ignoreFormat: true});
+    const both = OP.shared(all);
     const side = (fmt, regions) => {
-      const evs = new Map([...all].filter(([, e]) => e.format === fmt && regions.includes(e.region)));
+      const total = [...all.values()].filter((e) => e.format === fmt && regions.includes(e.region)).length;
+      const evs = new Map([...all].filter(([, e]) => e.format === fmt && regions.includes(e.region) && both.has(e.phase)));
       const share = new Map([...evs].filter(([, e]) => Number(e.decks_known) >= 4));
       const {st, shareEvents} = OP.tally(share, entries);
       const won = OP.tally(evs, entries).st;
@@ -437,13 +466,14 @@ dash.calc('jpWest', {
         const winners = [...won.values()].filter((s) => s.wins).sort((a, b) => b.wins - a.wins);
         rest = winners.length ? 'Only winners known: ' + winners.map((s) => `${s.leader_name} (${s.colors}) ×${s.wins}`).join(', ') : '';
       }
-      return {n: evs.size, lead, lshare, rest, id, colors, name: ranked.length ? ranked[0].s.leader_name : ''};
+      return {n: evs.size, total, lead, lshare, rest, id, colors, name: ranked.length ? ranked[0].s.leader_name : ''};
     };
     const formats = [...new Set([...all.values()].map((e) => e.format).filter(Boolean))].sort((a, b) => OP.fmtNum(a) - OP.fmtNum(b));
     return formats.map((format) => {
       const jp = side(format, ['JP']);
-      const we = side(format, ['NA', 'EU', 'LATAM', 'OCE']);
-      return {format, jp_events: jp.n, jp_lead: jp.lead, jp_id: jp.id, jp_name: jp.name, jp_colors: jp.colors, jp_share: jp.lshare, jp_rest: jp.rest,
+      const we = side(format, OP.WEST);
+      const phases = [...both].filter((x) => x.split(' · ')[0] === format);
+      return {format, phases: phases.join('; '), jp_total: jp.total, west_total: we.total, jp_events: jp.n, jp_lead: jp.lead, jp_id: jp.id, jp_name: jp.name, jp_colors: jp.colors, jp_share: jp.lshare, jp_rest: jp.rest,
         west_events: we.n, west_lead: we.lead, west_id: we.id, west_name: we.name, west_colors: we.colors, west_share: we.lshare, west_rest: we.rest};
     });
   },
@@ -452,14 +482,16 @@ dash.calc('jpWest', {
 dash.calc('gaps', {
   inputs: ['events', 'entries'],
   title: 'Biggest Japan and West differences',
-  description: 'Leader and format pairs with the largest difference in average top-cut share between Japan and the West, in formats where each side has 3+ events with 4+ known decks, at the current event level.',
+  description: 'Leader and format pairs with the largest difference in average top-cut share between Japan and the West, in formats where each side has 3+ events with 4+ known decks in phases both sides played, at the current event level.',
   fn: (events, entries) => {
-    const all = OP.pick(events, dash.params(), {ignoreScene: true, ignoreFormat: true});
+    const all0 = OP.pick(events, dash.params(), {ignoreScene: true, ignoreFormat: true});
+    const both = OP.shared(all0);
+    const all = new Map([...all0].filter(([, e]) => both.has(e.phase)));
     const rows = [];
     const formats = [...new Set([...all.values()].map((e) => e.format).filter(Boolean))];
     for (const format of formats) {
       const side = (regions) => new Map([...all].filter(([, e]) => e.format === format && regions.includes(e.region) && Number(e.decks_known) >= 4));
-      const jpE = side(['JP']), weE = side(['NA', 'EU', 'LATAM', 'OCE']);
+      const jpE = side(['JP']), weE = side(OP.WEST);
       if (jpE.size < 3 || weE.size < 3) continue;
       const jp = OP.tally(jpE, entries), we = OP.tally(weE, entries);
       const ids = new Set([...jp.st.keys(), ...we.st.keys()]);
@@ -596,7 +628,7 @@ dash.calc('runs', {
     td.textContent = text;
   }
 
-  for (const [id, key] of [['f-scene', 'scene'], ['f-tiers', 'tiers']]) {
+  for (const [id, key] of [['f-scene', 'scene'], ['f-tiers', 'tiers'], ['f-pool', 'pool']]) {
     document.querySelectorAll('#' + id).forEach((sel) => {
       sel.addEventListener('change', () => dash.setParams({[key]: sel.value}));
     });
@@ -622,6 +654,7 @@ dash.calc('runs', {
     const p = dash.params();
     document.querySelectorAll('#f-scene').forEach((s) => { if (document.activeElement !== s) s.value = p.scene || 'all'; });
     document.querySelectorAll('#f-tiers').forEach((s) => { if (document.activeElement !== s) s.value = p.tiers || 'tc'; });
+    document.querySelectorAll('#f-pool').forEach((s) => { if (document.activeElement !== s) s.value = p.pool || 'same'; });
   });
 
   dash.draw('f-format', (sel) => {
@@ -629,7 +662,25 @@ dash.calc('runs', {
     const fmts = d.status === 'ok' ? [...new Set(d.data.map((e) => e.format).filter(Boolean))].sort((a, b) => OP.fmtNum(a) - OP.fmtNum(b)) : [];
     sel.replaceChildren(new Option('Every format', ''), ...fmts.map((f) => new Option(f, f)));
     sel.value = dash.params().format || '';
-    sel.onchange = () => dash.setParams({format: sel.value || null});
+    sel.onchange = () => dash.setParams({format: sel.value || null, phase: null});
+  });
+
+  dash.draw('f-phase', (label) => {
+    const d = dash.data('events');
+    const p = dash.params();
+    const sel = label.querySelector('select');
+    const evs = d.status === 'ok' && p.format ? [...OP.pick(d.data, {...p, phase: ''}).values()] : [];
+    const n = new Map(), first = new Map();
+    for (const e of evs) {
+      n.set(e.phase, (n.get(e.phase) || 0) + 1);
+      if (!first.has(e.phase) || e.date < first.get(e.phase)) first.set(e.phase, e.date);
+    }
+    const phases = [...n.keys()].sort((a, b) => first.get(a).localeCompare(first.get(b)));
+    label.hidden = phases.length < 2 && !p.phase;
+    const name = (x) => x.split(' · ').slice(1).join(' · ') || 'Base';
+    sel.replaceChildren(new Option('Whole format', ''), ...phases.map((x) => new Option(`${name(x)} (${n.get(x)})`, x)));
+    sel.value = p.phase || '';
+    sel.onchange = () => dash.setParams({phase: sel.value || null});
   });
 
   dash.draw('headline', (el) => {
@@ -768,11 +819,18 @@ dash.calc('runs', {
       tr.dataset.key = r.format;
       const f = cell(tr, r.format, 'l big');
       f.style.paddingTop = '18px';
+      if (r.phases) f.title = 'Shared phases: ' + r.phases;
       for (const k of ['jp', 'west']) {
         const td = tr.insertCell();
         td.className = 'l side';
-        const n = r[k + '_events'];
-        if (!n) { td.className += ' op-muted'; td.textContent = 'No events'; continue; }
+        const n = r[k + '_events'], total = r[k + '_total'];
+        const count = n === total ? `${n} ${n === 1 ? 'event' : 'events'}` : `${n} of ${total} events`;
+        if (!total) { td.className += ' op-muted'; td.textContent = 'No events'; continue; }
+        if (!n) {
+          td.className += ' op-muted';
+          td.textContent = `${total} ${total === 1 ? 'event' : 'events'}, none with the other side's card pool and ban list`;
+          continue;
+        }
         if (r[k + '_id']) {
           const top = document.createElement('div');
           top.className = 'top';
@@ -786,7 +844,7 @@ dash.calc('runs', {
           sub.className = 'op-muted';
           sub.style.fontSize = '13px';
           dots(sub, r[k + '_colors']);
-          sub.append(` ${r[k + '_id']} · ${n} ${n === 1 ? 'event' : 'events'}`);
+          sub.append(` ${r[k + '_id']} · ${count}`);
           nm.append(sub);
           const pc = document.createElement('span');
           pc.className = 'pct';
@@ -797,7 +855,7 @@ dash.calc('runs', {
         if (r[k + '_rest']) {
           const nx = document.createElement('div');
           nx.className = 'next';
-          nx.textContent = (r[k + '_id'] ? 'Then ' : `${n} ${n === 1 ? 'event' : 'events'}. `) + r[k + '_rest'];
+          nx.textContent = (r[k + '_id'] ? 'Then ' : `${count}. `) + r[k + '_rest'];
           td.append(nx);
         }
       }
@@ -846,7 +904,7 @@ dash.calc('runs', {
       cell(tr, date(e.date), 'l');
       cell(tr, e.region, 'l');
       cell(tr, LEVEL[e.tier] || e.tier, 'l');
-      cell(tr, e.format, 'l');
+      cell(tr, e.format, 'l').title = e.phase;
       cell(tr, e.name + (e.conflict === 'yes' ? ' (sources disagree on the winner)' : ''), 'l w');
       cell(tr, e.players ? nf(Number(e.players)) : '');
       cell(tr, e.decks_known);

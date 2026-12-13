@@ -1,6 +1,7 @@
 import json, re, sys, os, html, glob, collections, datetime
 sys.path.insert(0, os.path.dirname(__file__))
-from jpdata import jp_leader, JP_MANUAL, GB_PLACE, jp_format
+from jpdata import jp_leader, JP_MANUAL, GB_PLACE
+import meta
 import ssparse
 
 SRC = sys.argv[1]
@@ -101,13 +102,11 @@ def tier_of(name, hint=None):
     return None
 
 
-def fmt_norm(f, date=None, region=None):
+def fmt_norm(f):
     if f:
         m = re.search(r"(OP|EB|PRB|ST)\s*-?\s*(\d+)", f.upper())
         if m:
             return f"{m.group(1)}{int(m.group(2)):02d}"
-    if region == "JP" and date:
-        return jp_format(date)
     return None
 
 
@@ -187,7 +186,7 @@ for t in json.load(open(f"{SRC}/t1/events.json")):
     pl += [(None, lid) for lid in rest]
     venue = t["venue"].replace("会場", "").replace("大会", "")
     add(source="tier-one", url="https://" + t["source"] + "/", name=f"{t['title']} {venue}", date=t["date"],
-        region="JP", tier="cs", cut=t["cut"], format=jp_format(t["date"]), online=False, places=pl, venue=venue)
+        region="JP", tier="cs", cut=t["cut"], format=None, online=False, places=pl, venue=venue)
 
 for m in JP_MANUAL:
     pl = m.get("places")
@@ -221,7 +220,7 @@ for m in JP_MANUAL:
                 unmapped[b] += 1
             pl.append((GB_PLACE[a], lid))
     add(source="jp-archive", url=src, name=m["name"], date=m["date"], region="JP",
-        tier=m.get("tier", "cs"), cut=m.get("cut"), players=m.get("players"), format=jp_format(m["date"]),
+        tier=m.get("tier", "cs"), cut=m.get("cut"), players=m.get("players"), format=None,
         online=False, places=pl, partial=not (m.get("cut") and sum(1 for _, l in pl if l) >= m["cut"]))
 
 print("unmapped JP names:", dict(unmapped))
@@ -423,7 +422,7 @@ for g in groups.values():
                     y["place"] = x["place"]
                     break
     players = next((e["players"] for e in g if e.get("players")), None)
-    fmt = next((e["format"] for e in sorted(g, key=lambda e: PRI[e["source"]], reverse=True) if e.get("format")), None)
+    label = next((e["format"] for e in sorted(g, key=lambda e: PRI[e["source"]], reverse=True) if e.get("format")), None)
     tier = base["tier"]
     if any(e["tier"] == "worlds" for e in g):
         tier = "worlds"
@@ -433,8 +432,10 @@ for g in groups.values():
     nm = next((e["name"] for e in g if e["source"] in ("limitless", "gumgum")), base["name"])
     cut = base.get("cut") or len(base["entries"])
     wins = {winner(e) for e in g if winner(e)}
-    merged.append(dict(conflict=len(wins) > 1, name=nm, date=min(e["date"] for e in g), region=region, tier=tier, players=players,
-                       format=fmt or (jp_format(base["date"]) if region == "JP" else None), online=base["online"],
+    date = min(e["date"] for e in g)
+    fmt, ph = meta.phase(date, region, label)
+    merged.append(dict(conflict=len(wins) > 1, name=nm, date=date, region=region, tier=tier, players=players,
+                       format=fmt, phase=ph, label=label, online=base["online"],
                        cut=cut, entries=entries, partial=base.get("partial", False),
                        sources=sorted({(e["source"], e["url"], e["name"]) for e in g})))
 
@@ -446,3 +447,10 @@ for k, v in sorted(c.items(), key=lambda x: str(x)):
     print(k, v)
 print("multi-source groups:", sum(1 for e in merged if len(e["sources"]) > 1))
 print("no region:", [e["name"] for e in merged if not e["region"]])
+
+# Formats come from release dates. Source labels only serve as a check.
+print("format labels that disagree with the release dates:")
+for e in merged:
+    lab = e["label"]
+    if lab and lab.startswith("OP") and lab != e["format"]:
+        print(" ", e["date"], e["region"], lab, "->", e["phase"], "|", e["name"])
