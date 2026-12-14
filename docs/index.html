@@ -323,8 +323,8 @@ th[aria-sort] .op-sort::after{content:"";border:4px solid transparent;border-top
           <th scope="col" data-sort="wins"><button class="op-sort" type="button">Wins</button></th>
           <th scope="col" data-sort="top4"><button class="op-sort" type="button">Top 4</button></th>
           <th class="op-hide-s" scope="col" data-sort="top8"><button class="op-sort" type="button">Top 8</button></th>
-          <th scope="col" data-sort="decks"><button class="op-sort" type="button">Top cuts</button></th>
-          <th class="l op-hide-s" scope="col">Played</th>
+          <th scope="col" data-sort="decks"><button class="op-sort" type="button">Tops</button></th>
+          <th class="l op-hide-s" scope="col">Topped</th>
         </tr></thead>
         <tbody data-draw="board"></tbody>
       </table>
@@ -414,7 +414,7 @@ th[aria-sort] .op-sort::after{content:"";border:4px solid transparent;border-top
       <section id="events" aria-labelledby="events-h">
         <h3 class="op-h" id="events-h">Events</h3>
         <p class="op-scope" data-draw="scope" data-ignore=""></p>
-        <p class="op-note" style="margin:6px 0 14px">Decks is how many top-cut decks the sources name.</p>
+        <p class="op-note" style="margin:6px 0 14px">Known decks is how many decks the sources name.</p>
         <div class="op-panel op-tw" tabindex="0" role="region" aria-label="Events table, scrolls sideways">
           <table class="op-t">
             <thead><tr>
@@ -424,7 +424,7 @@ th[aria-sort] .op-sort::after{content:"";border:4px solid transparent;border-top
               <th class="l" scope="col">Format</th>
               <th class="l" scope="col">Event</th>
               <th scope="col">Players</th>
-              <th scope="col">Decks</th>
+              <th scope="col">Known decks</th>
               <th class="l" scope="col">Winner</th>
               <th class="l" scope="col">Source</th>
             </tr></thead>
@@ -450,8 +450,8 @@ th[aria-sort] .op-sort::after{content:"";border:4px solid transparent;border-top
     <p><b>Out</b>: ChinoizeCup and other unofficial events, store events, Flagship Battles, win-a-box and case events, last chance qualifiers, 3on3, and Extra regulation events. Japanese fan-run CS events aren't covered.</p>
     <p><b>Gaps</b>: Japan's 2022 qualifiers list only the decks the write-ups name, and two 2023 area tournaments (Aichi and Osaka, round 1) are missing a few top 16 decks. Western coverage thins after July 2026, when Limitless stops. Miyagi on 15 Nov 2025 has two winners on record: Tier One, quoting the official account, says Imu, and gumgum says Ace. This page uses Imu.</p>
     <p><b>Formats</b> are named after the newest main booster legal in that scene. Japan ran a set ahead of the West until OP17, so each side's formats come from its own release dates, and Asia's from Japan's. A set counts from the day after its release, since a CS held on release day shows none of the new leaders. Western events in a set's first week often still played the set before, and their listed format decides.</p>
-    <p><b>Phases</b> split a format where the card pool or ban list changed: extra boosters, the starter decks whose cards made top cuts (ST10, ST11, ST13, ST14, ST30), and every ban list change, which counts from its effective date. Each phase takes its name from the last change, such as "After the Mihawk ban". A side's first phase is "At release", with any ban or set it had that Japan didn't at its own release, or any it was still missing. The West started OP14 with half of EB04 and without EB03, for example. Phases both sides played with the same cards and ban list are listed under Both.</p>
-    <p><b>Share</b> is a leader's average slice of each cut, over events with at least 4 known decks, so a top 8 and a top 64 weigh the same. Top cuts counts every deck in a reported cut.</p>
+    <p><b>Phases</b> split a format where the card pool or ban list changed: extra boosters, the starter decks whose cards made tops (ST10, ST11, ST13, ST14, ST30), and every ban list change, which counts from its effective date. Each phase takes its name from the last change, such as "After the Mihawk ban". A side's first phase is "At release", with any ban or set it had that Japan didn't at its own release, or any it was still missing. The West started OP14 with half of EB04 and without EB03, for example. Phases both sides played with the same cards and ban list are listed under Both.</p>
+    <p><b>Share</b> is a leader's average slice of each cut, over events with at least 4 known decks, so a top 8 and a top 64 weigh the same. Tops counts every deck in a reported cut.</p>
     <p>Japan held only one CS during OP15, because the 26-27 season didn't start until 30 May 2026. Collected on <span id="collected">12 December 2026</span>.</p>
   </details>
 
@@ -1244,19 +1244,19 @@ dash.calc('leader', {
       const mine = l.data.filter((x) => x.color === r.color);
       for (const s of mine) {
         const a = leaderLink(s.leader, 'tr-tile');
-        a.setAttribute('aria-label', `${s.leader_name} ${s.leader}: ${s.decks} top cuts, ${s.wins} wins`);
+        a.setAttribute('aria-label', `${s.leader_name} ${s.leader}: ${s.decks} tops, ${s.wins} wins`);
         const f = el('span', 'tr-face');
         const px = size(s.decks);
         f.style.width = f.style.height = px + 'px';
         faceArt(f, s.leader, px);
         const nums = el('span', 'tr-num');
         const cuts = el('span');
-        cuts.append(el('b', null, nf(s.decks)), ` ${s.decks === 1 ? 'cut' : 'cuts'}`);
+        cuts.append(el('b', null, nf(s.decks)), ` ${s.decks === 1 ? 'top' : 'tops'}`);
         nums.append(cuts, ' · ', el('span', null, plural(s.wins, 'win')));
         a.append(f, el('span', 'tr-who', OP.short(s.leader_name)), el('span', 'tr-id', s.leader), nums);
         strip.append(a);
       }
-      if (!mine.length) strip.append(el('span', 'op-muted', 'No top cuts in this view.'));
+      if (!mine.length) strip.append(el('span', 'op-muted', 'No tops in this view.'));
       row.append(lab, strip);
       list.append(row);
     }
@@ -1549,14 +1549,14 @@ dash.calc('leader', {
     const figs = el('p', 'lv-figs');
     figs.append(el('span', 'big', pct(L.share) || '–'), 'share of top cuts', document.createElement('br'),
       el('b', null, nf(L.wins)), ` ${L.wins === 1 ? 'win' : 'wins'} · `, el('b', null, nf(L.top4)), ' top 4 · ',
-      el('b', null, nf(L.decks)), ' top cuts · ', el('b', null, nf(L.events)), ` ${L.events === 1 ? 'event' : 'events'}`);
+      el('b', null, nf(L.decks)), ' tops · ', el('b', null, nf(L.events)), ` ${L.events === 1 ? 'event' : 'events'}`);
     const sc = el('p', 'op-scope', `${scopeText(['format'])}`.replace(/, for comparison with .*/, ''));
     sc.style.padding = '8px 0 0';
     id.append(h, meta, figs, sc);
     top.append(card, id, close);
     box.append(top);
 
-    if (!L.rows.length) { box.append(el('p', 'op-muted', 'No top cuts with these filters. Try Everywhere or all event levels.')); return; }
+    if (!L.rows.length) { box.append(el('p', 'op-muted', 'No tops with these filters. Try Everywhere or all event levels.')); return; }
     const sec = el('section');
     sec.append(el('h3', null, 'By format'));
     sec.append(el('p', 'op-note', 'Striped bars come from fewer than 3 events with 4 or more known decks.'));
@@ -1565,7 +1565,7 @@ dash.calc('leader', {
     wrap.style.marginTop = '10px';
     const t = el('table', 'op-t');
     const hr = t.createTHead().insertRow();
-    for (const [txt, cls] of [['Format', 'l'], ['Share', 'l'], ['Wins', ''], ['Top cuts', ''], ['Japan', 'op-hide-s'], ['West', 'op-hide-s']]) {
+    for (const [txt, cls] of [['Format', 'l'], ['Share', 'l'], ['Wins', ''], ['Tops', ''], ['Japan', 'op-hide-s'], ['West', 'op-hide-s']]) {
       const th = el('th', cls, txt);
       th.scope = 'col';
       hr.append(th);
@@ -1583,7 +1583,7 @@ dash.calc('leader', {
         tr.className = 'op-muted';
         const a = run.rows[0].format, b = run.rows[run.rows.length - 1].format;
         cell(tr, a === b ? a : `${a}–${b}`, 'l big');
-        const c = cell(tr, 'No top cuts', 'l');
+        const c = cell(tr, 'No tops', 'l');
         c.colSpan = 5;
         continue;
       }
@@ -1611,12 +1611,12 @@ dash.calc('leader', {
     box.append(sec);
 
     const rec = el('section');
-    rec.append(el('h3', null, 'Latest top cuts'));
+    rec.append(el('h3', null, 'Latest tops'));
     const w2 = el('div', 'op-panel op-tw');
     w2.style.marginTop = '10px';
     const t2 = el('table', 'op-t');
     const h2 = t2.createTHead().insertRow();
-    for (const [txt, cls] of [['Date', 'l'], ['Event', 'l'], ['Region', 'l op-hide-s'], ['Best place', ''], ['Decks', 'op-hide-s']]) {
+    for (const [txt, cls] of [['Date', 'l'], ['Event', 'l'], ['Region', 'l op-hide-s'], ['Placing', ''], ['Known decks', 'op-hide-s']]) {
       const th = el('th', cls, txt);
       th.scope = 'col';
       h2.append(th);
@@ -1633,7 +1633,7 @@ dash.calc('leader', {
         ec.append(a);
       } else ec.textContent = r.ev ? r.ev.name : r.event;
       cell(tr, r.region, 'l op-hide-s');
-      cell(tr, r.best ? ordinal(r.best) : 'Top cut', r.best === 1 ? 'big' : '');
+      cell(tr, r.best ? ordinal(r.best) : 'Top', r.best === 1 ? 'big' : '');
       cell(tr, r.n, 'op-hide-s');
     }
     w2.append(t2);

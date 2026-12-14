@@ -59,7 +59,7 @@ def build(key):
         cards = ''.join(
             f'<div class="card"><div class="img" style="background-position:{100 * (AT[s["id"]] % SP["cols"]) / (SP["cols"] - 1):.4f}% '
             f'{100 * (AT[s["id"]] // SP["cols"]) / (SP["rows"] - 1):.4f}%"></div>'
-            f'<div class="cut">{s["decks"]:,} top cuts</div>'
+            f'<div class="cut">{s["decks"]:,} tops</div>'
             f'<div class="who"><b>{html.escape(short(s["name"]))}</b> <span>{s["id"]}</span></div>'
             f'<div class="who">{s["wins"]} {"win" if s["wins"] == 1 else "wins"}</div></div>'
             for s in top)
