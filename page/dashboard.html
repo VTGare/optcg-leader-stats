@@ -356,7 +356,7 @@ th[aria-sort] .op-sort::after{content:"";border:4px solid transparent;border-top
       </div>
       <label class="op-check"><input type="checkbox" id="f-conv-thin"> Include small samples</label>
     </div>
-    <p class="op-note" style="margin:0 0 14px">2.00× means a leader took twice as many top cuts as its Day-1 share predicted; 0.50× means half; 1.00× is the room average (the center line on each bar). Built from events where Egman lists the full Day-1 room breakdown. Only events where a leader is named (not grouped in Other) count. Leaders with fewer than 50 Day-1 pilots or fewer than 3 full-field events are shown in grey. Hover a rate for expected tops and raw conversion.</p>
+    <p class="op-note" style="margin:0 0 14px">2.00× means a leader took twice as many top cuts as its Day-1 share predicted; 0.50× means half; 1.00× is the room average (the center line on each bar). Built from events with a full Day-1 room breakdown (Egman Events or BANDAI TCG+ D). Only events where a leader is named (not grouped in Other) count. Leaders with fewer than 50 Day-1 pilots or fewer than 3 full-field events are shown in grey. Hover a rate for expected tops and raw conversion.</p>
     <div class="op-panel op-tw" id="conv-wrap" tabindex="0" role="region" aria-label="Day-1 conversion table, scrolls sideways">
       <table class="op-t" id="conv-t">
         <thead><tr>
@@ -481,22 +481,24 @@ th[aria-sort] .op-sort::after{content:"";border:4px solid transparent;border-top
 
   <details id="method">
     <summary>Data sources, rules and gaps</summary>
-    <p>The page merges five sites so each event counts once. When two list the same event, the one naming more decks wins, and the other fills in the placings it lacks.</p>
+    <p>The page merges seven sources so each event counts once. When two list the same event, the one naming more decks wins, and the other fills in the placings it lacks.</p>
     <ul>
       <li><a href="https://deckbuilder.egmanevents.com/optcg/tournaments">Egman Events</a>: Western events from February 2023, plus some Asian ones from mid-2026.</li>
       <li><a href="https://onepiece.limitlesstcg.com/tournaments">Limitless TCG</a>: Western regionals, Treasure Cups and finals from February 2023 to July 2026, and Worlds. The card images come from Limitless too.</li>
       <li><a href="https://gumgum.gg/one-piece/events">gumgum.gg</a>: Japanese CS, Asian championships and Western events from November 2024.</li>
+      <li><a href="https://d.bandai-tcg-plus.com/open/tournament">BANDAI TCG+ D</a>: official Top 8 results and Day-1 leader usage breakdowns for Western, Japanese and Asian events from September 2026.</li>
+      <li><a href="https://www.ppgeventmanagement.com/tournament-results/one-piece">PPG Event Management</a>: North American regional standings sheets.</li>
       <li><a href="https://tier-one-onepiece.jp/blog/category/summary/tournament-results/">Tier One</a>: the top 16 or top 8 of every Japanese area tournament (<span lang="ja">エリア大会</span>) from 2024 Wave 1 to the 26-27 Season 2.</li>
       <li>Japan 2022 to early 2024, from archived write-ups: <a href="https://web.archive.org/web/2023/https://game-baka.com/onepiece-cardgame/cs2022-matome/">game-baka</a>, <a href="https://web.archive.org/web/2023/https://second-storage.com/media/op/37447/">second-storage</a>, <a href="https://laughtale-pirates.com/askerbert/championship-winner1">LaughTale</a> and <a href="https://onepiece.saikyo-cardgame.online/deck/search/championship">saikyo-cardgame</a>.</li>
     </ul>
     <p><b>In</b>: official regionals, Japan's Championship area tournaments, national, continental and Asian finals, Card Games Fest championships, the Coliseum, and Worlds. Treasure Cups are included by default. Pick "Regionals, CS and finals" in the Events filter to leave them out.</p>
     <p><b>Out</b>: ChinoizeCup and other unofficial events, store events, Flagship Battles, win-a-box and case events, last chance qualifiers, 3on3, and Extra regulation events. Japanese fan-run CS events aren't covered.</p>
-    <p><b>Gaps</b>: Japan's 2022 qualifiers list only the decks the write-ups name, and two 2023 area tournaments (Aichi and Osaka, round 1) are missing a few top 16 decks. Western coverage thins after July 2026, when Limitless stops. Miyagi on 15 Nov 2025 has two winners on record: Tier One, quoting the official account, says Imu, and gumgum says Ace. This page uses Imu.</p>
+    <p><b>Gaps</b>: Japan's 2022 qualifiers list only the decks the write-ups name, and two 2023 area tournaments (Aichi and Osaka, round 1) are missing a few top 16 decks. After July 2026, Limitless stops and Bandai ends online Treasure Cups; most North American, European and Oceanic regionals are still covered (some Top 8 only via BANDAI TCG+ D), while Latin America and offline side-event Treasure Cups are thin. Miyagi on 15 Nov 2025 has two winners on record: Tier One, quoting the official account, says Imu, and gumgum says Ace. This page uses Imu.</p>
     <p><b>Formats</b> are named after the newest main booster legal in that scene. Japan ran a set ahead of the West until OP17, so each side's formats come from its own release dates, and Asia's from Japan's. A set counts from the day after its release, since a CS held on release day shows none of the new leaders. Western events in a set's first week often still played the set before, and their listed format decides.</p>
     <p><b>Phases</b> split a format where the card pool or ban list changed: extra boosters, the starter decks whose cards moved the meta (ST10, ST13), and every ban list change, which counts from its effective date. Phases are keyed by card pool and ban list so Japan and the West match only when both sides played the same pool, and given short labels for the change or ban that defined them.</p>
     <p><b>Share</b> is a leader's average slice of each cut, over events with at least 4 known decks, so a top 8 and a top 64 weigh the same. Tops counts every deck in a reported cut.</p>
     <p><b>Top 4×</b> compares a leader's Top 4 finishes to the number expected from its top cuts in events with at least 8 known decks and Top 4 placings recorded (each appearance adds 4 / cut size to expected Top 4s). 1.00× is average.</p>
-    <p><b>Day-1 conversion</b> uses the 73 events where Egman publishes a full Day-1 leader breakdown (69 Western and 4 Japanese events, OP02 to OP18). Each named leader's expected tops in an event is its Day-1 room share times the cut size, and Rate is actual tops divided by expected tops. Leaders grouped under "Other" in an event's breakdown aren't scored for that event.</p>
+    <p><b>Day-1 conversion</b> uses the 95 events with a full Day-1 leader breakdown from Egman Events or BANDAI TCG+ D (83 Western, 9 Japanese and 3 Asian events, OP02 to OP18). Each named leader's expected tops in an event is its Day-1 room share times the cut size, and Rate is actual tops divided by expected tops. Leaders grouped under "Other" in an event's breakdown aren't scored for that event.</p>
     <p>Japan held only one CS during OP15, because the 26-27 season didn't start until 30 May 2026. Collected on <span id="collected">14 December 2026</span>.</p>
   </details>
 
@@ -735,7 +737,7 @@ dash.calc('board', {
 dash.calc('conversion', {
   inputs: ['events', 'entries', 'field'],
   title: 'Day-1 to top-cut conversion',
-  description: 'For leaders named in Egman full-field breakdowns, actual tops divided by expected tops from Day-1 room share.',
+  description: 'For leaders named in full-field Day-1 breakdowns, actual tops divided by expected tops from Day-1 room share.',
   fn: (events, entries, field) => {
     const evs = OP.pick(events, dash.params());
     return [OP.conversion(evs, entries, field)];
@@ -932,7 +934,7 @@ dash.calc('leader', {
 {
   const SPRITE = 'img/leaders.webp';
   const FACES = 'img/faces.webp';
-  const SPRITE_IDS = ["EB01-001","EB02-010","EB03-001","EB04-001","EB05-010","OP01-001","OP01-002","OP01-003","OP01-031","OP01-060","OP01-061","OP02-001","OP02-002","OP02-025","OP02-049","OP02-071","OP02-072","OP02-093","OP03-001","OP03-021","OP03-022","OP03-040","OP03-076","OP03-077","OP03-099","OP04-001","OP04-019","OP04-039","OP04-040","OP04-058","OP05-001","OP05-002","OP05-022","OP05-041","OP05-060","OP05-098","OP06-021","OP06-022","OP06-042","OP06-080","OP07-019","OP07-038","OP07-059","OP07-079","OP07-097","OP08-002","OP08-021","OP08-058","OP08-098","OP09-001","OP09-022","OP09-042","OP09-061","OP09-062","OP09-081","OP10-001","OP10-003","OP10-022","OP10-042","OP10-099","OP11-001","OP11-040","OP11-041","OP11-062","OP12-001","OP12-020","OP12-040","OP12-041","OP12-061","OP12-081","OP13-001","OP13-002","OP13-003","OP13-004","OP13-079","OP13-100","OP14-001","OP14-020","OP14-040","OP14-041","OP14-060","OP14-079","OP14-080","OP15-002","OP15-058","OP15-098","OP16-001","OP16-022","OP16-041","OP16-060","OP16-079","OP16-080","OP17-001","OP17-039","OP17-058","OP17-079","OP17-099","OP18-021","OP18-022","OP18-060","OP18-079","P-117","PRB01-001","ST01-001","ST02-001","ST03-001","ST04-001","ST06-001","ST07-001","ST08-001","ST09-001","ST10-001","ST10-002","ST11-001","ST12-001","ST13-001","ST13-003","ST14-001","ST21-001","ST22-001","ST29-001","ST30-001"];
+  const SPRITE_IDS = ["EB01-001","EB02-010","EB03-001","EB04-001","EB05-010","OP01-001","OP01-002","OP01-003","OP01-031","OP01-060","OP01-061","OP02-001","OP02-002","OP02-025","OP02-049","OP02-071","OP02-072","OP02-093","OP03-001","OP03-021","OP03-022","OP03-040","OP03-076","OP03-077","OP03-099","OP04-001","OP04-019","OP04-039","OP04-040","OP04-058","OP05-001","OP05-002","OP05-022","OP05-041","OP05-060","OP05-098","OP06-021","OP06-022","OP06-042","OP06-080","OP07-019","OP07-038","OP07-059","OP07-079","OP07-097","OP08-002","OP08-021","OP08-058","OP08-098","OP09-001","OP09-022","OP09-042","OP09-061","OP09-062","OP09-081","OP10-001","OP10-003","OP10-022","OP10-042","OP10-099","OP11-001","OP11-040","OP11-041","OP11-062","OP12-001","OP12-020","OP12-040","OP12-041","OP12-061","OP12-081","OP13-001","OP13-002","OP13-003","OP13-004","OP13-079","OP13-100","OP14-001","OP14-020","OP14-040","OP14-041","OP14-060","OP14-079","OP14-080","OP15-002","OP15-058","OP15-098","OP16-001","OP16-022","OP16-041","OP16-060","OP16-079","OP16-080","OP17-001","OP17-020","OP17-039","OP17-058","OP17-079","OP17-099","OP18-021","OP18-022","OP18-060","OP18-079","P-117","PRB01-001","ST01-001","ST02-001","ST03-001","ST04-001","ST06-001","ST07-001","ST08-001","ST09-001","ST10-001","ST10-002","ST11-001","ST12-001","ST13-001","ST13-003","ST14-001","ST21-001","ST22-001","ST29-001","ST30-001"];
   const COLS = 12, ROWS = 11;
   const spriteAt = new Map(SPRITE_IDS.map((id, i) => [id, i]));
   const DOT = {R: '#d64545', G: '#2f9e5b', U: '#3a78d1', P: '#8a4fc4', B: '#6b6c75', Y: '#d9ad21'};

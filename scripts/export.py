@@ -9,7 +9,7 @@ def scene(r):
     return "JP" if r == "JP" else ("ASIA" if r == "ASIA" else ("WORLD" if r == "WORLD" else "WEST"))
 
 def urlpick(srcs):
-    for pref in ("limitless", "gumgum", "tier-one", "egman", "jp-archive"):
+    for pref in ("limitless", "gumgum", "tier-one", "bandai", "ppg", "egman", "jp-archive"):
         for s in srcs:
             if s[0] == pref and s[1].startswith("https://"):
                 return s[1]

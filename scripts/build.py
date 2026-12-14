@@ -1,4 +1,4 @@
-import json, re, sys, os, html, glob, collections, datetime
+import json, re, sys, os, html, glob, collections, datetime, unicodedata
 sys.path.insert(0, os.path.dirname(__file__))
 from jpdata import jp_leader, JP_MANUAL, GB_PLACE
 import meta
@@ -64,7 +64,7 @@ REGION_KW = [
                "sangsang", "sang sang", "the nest", "merida", "puebla", "santiago", "brazil", "coqui", "peru",
                "argentina", "colombia"]),
     ("OCE", ["australia", "melbourne", "brisbane", "sydney", "perth", "adelaide", "oceania", "tak games", "tak’s",
-             "tak's", "let’s play", "let's play", "lpg", "auckland", "new zealand"]),
+             "tak's", "let’s play", "let's play", "lpg", "auckland", "new zealand", "[oce]"]),
     ("EU", ["birmingham", "karlsruhe", "toulouse", "germany", "uk ", "barcelona", "alicante", "utrecht",
             "liverpool", "bologna", "cardcon", "hannover", "mühlheim", "mülheim", "london", "glasgow", "athens",
             "paris", "dublin", "oviedo", "amsterdam", "portugal", "manchester", "madrid", "seville", "milan", "lyon",
@@ -72,13 +72,15 @@ REGION_KW = [
             "zagreb", "prague", "porto", "bordeaux", "bristol", "europe", "raid", "noheroes", "organized play event",
             "ope ", "ope’s", "pec occitania", "peco", "ukge", "tcg expo uk", "dreamhack", "gametrade", "victory road",
             "olli", "alli baba", "cs-international", "eutc", "uktc", "magic omen", "lr event", "eu finals",
-            "sofia", "gamers’ world", "goupiya", "gameria", "mana vortex", "[eu]", "jomok", "france", "spain"]),
+            "sofia", "gamers’ world", "goupiya", "gameria", "mana vortex", "[eu]", "jomok", "france", "spain",
+            "munich", "malmö", "malmo"]),
     ("NA", ["long beach", "niagara", "miami", "dallas", "peoria", "montreal", "arlington", "columbus", "gen con",
             "tulsa", "orlando", "pasadena", "pasedena", "fort worth", "los angeles", "mesquite", "texas", "madison",
             "toronto", "virginia", "las vegas", "kissimmee", "new orleans", "san diego", "maryland", "pomona",
             "oklahoma", "calgary", "gatineau", "shreveport", "play!tcg", "playtcg", "core tcg", "coretcg", "top cut",
             "carta magica", "pro-play", "ppg", "401 games", "booster box", "unsung", "north america", "lvl up",
-            "houston", "zulu", "january 2025 card fest", "versus games", "nationals", "coliseum na", "usa"]),
+            "houston", "zulu", "january 2025 card fest", "versus games", "nationals", "coliseum na", "usa",
+            "knoxville", "monroeville", "[na]"]),
 ]
 CC_REGION = {"US": "NA", "CA": "NA", "MX": "LATAM", "CL": "LATAM", "BR": "LATAM", "PE": "LATAM", "AR": "LATAM",
              "CO": "LATAM", "PR": "LATAM", "AU": "OCE", "NZ": "OCE", "JP": "JP", "HK": "ASIA", "SG": "ASIA",
@@ -145,8 +147,25 @@ events = []
 
 def add(**e):
     e.setdefault("players", None)
+    e.setdefault("names", set())
     e["entries"] = [dict(place=p, leader=l) for p, l in e.pop("places")]
     events.append(e)
+
+
+def norm_players(rows, key="player"):
+    out = set()
+    for r in rows:
+        raw = unicodedata.normalize("NFKD", r.get(key) or "").encode("ascii", "ignore").decode()
+        p = re.sub(r"[^a-z0-9]+", "", raw.lower())
+        if len(p) >= 3:
+            out.add(p)
+    return out
+
+
+def players_overlap(na, nb):
+    if na & nb:
+        return True
+    return any(len(x) >= 6 and len(y) >= 6 and (x in y or y in x) for x in na for y in nb)
 
 
 for t in json.load(open(f"{SRC}/egman/tournaments.json")):
@@ -163,7 +182,7 @@ for t in json.load(open(f"{SRC}/egman/tournaments.json")):
     fld = parse_field(t.get("leader_breakdown"), t.get("player_count"), len(pl))
     add(source="egman", url="https://deckbuilder.egmanevents.com/optcg/tournaments", name=name, date=t["start_date"],
         region=reg, tier=tier, players=t.get("player_count"), format=fmt_norm(t["format"]), online="online" in name.lower(),
-        places=pl, field=fld)
+        places=pl, field=fld, names=norm_players(t["tournament_results"], "player_name"))
 
 for t in json.load(open(f"{SRC}/lt_events.json")):
     name = t["name"]
@@ -173,7 +192,7 @@ for t in json.load(open(f"{SRC}/lt_events.json")):
     reg = region_of(name, t["cc"])
     add(source="limitless", url=t["url"], name=name, date=t["date"], region=reg, tier=tier, players=t["players"],
         format=fmt_norm(t["format"]), online="online" in name.lower(),
-        places=[(p["place"], norm_id(p["leader"])) for p in t["places"]])
+        places=[(p["place"], norm_id(p["leader"])) for p in t["places"]], names=norm_players(t["places"]))
 
 GG_TYPE = {"Regional": "regional", "Online Regional": "regional", "Treasure Cup": "tc", "Online Treasure Cup": "tc",
            "CS": "cs", "Major": "finals", "Worlds": "worlds"}
@@ -195,7 +214,47 @@ for t in json.load(open(f"{SRC}/gg_events.json")):
         tier = tier_of(name)
     add(source="gumgum", url=t["url"], name=name, date=t["date"], region=reg, tier=tier, players=t["players"],
         format=fmt_norm(t["format"]), online="online" in (et + name).lower(),
-        places=[(p["place"], norm_id(p["leader"])) for p in t["places"]])
+        places=[(p["place"], norm_id(p["leader"])) for p in t["places"]], names=norm_players(t["places"]))
+
+if os.path.exists(f"{SRC}/bd_events.json"):
+    for t in json.load(open(f"{SRC}/bd_events.json")):
+        # Regulation type 2 is Bandai's Extra format.
+        if t.get("regulation") == 2:
+            continue
+        name = t["name"]
+        if EXCLUDE.search(name):
+            continue
+        reg = region_of(name)
+        tier = tier_of(name, "cs" if reg == "JP" else None)
+        if not tier:
+            continue
+        vm = re.search(r"エリア大会\s*([^\s会場]+)", name)
+        venue = vm.group(1) if vm else None
+        fld = t.get("field")
+        if fld:
+            counts = {}
+            for lid, rate in fld["counts"].items():
+                nid = norm_id(lid)
+                if nid:
+                    counts[nid] = counts.get(nid, 0.0) + rate
+            fld = dict(fld, counts=counts) if len(counts) >= 5 else None
+        add(source="bandai", url=t["url"], name=name, date=t["date"], region=reg, tier=tier, players=t.get("players"),
+            format=None, online="online" in name.lower(),
+            places=[(p["place"], norm_id(p["leader"])) for p in t["places"]], field=fld, venue=venue,
+            names=norm_players(t["places"]))
+
+if os.path.exists(f"{SRC}/ppg_events.json"):
+    for t in json.load(open(f"{SRC}/ppg_events.json")):
+        name = t["name"]
+        if EXCLUDE.search(name):
+            continue
+        tier = tier_of(name)
+        if not tier:
+            continue
+        reg = region_of(name) or "NA"
+        add(source="ppg", url=t["url"], name=name, date=t["date"], region=reg, tier=tier, players=None,
+            format=None, online="online" in name.lower(),
+            places=[(p["place"], norm_id(p["leader"])) for p in t["places"]], names=norm_players(t["places"]))
 
 unmapped = collections.Counter()
 for t in json.load(open(f"{SRC}/t1/events.json")):
@@ -309,7 +368,7 @@ def online_tag(e):
     n = e["name"].lower()
     if "online" in n or "webcam" in n:
         return True
-    if "offline" in n or e["source"] in ("limitless", "gumgum", "tier-one"):
+    if "offline" in n or e["source"] in ("limitless", "gumgum", "tier-one", "bandai", "ppg"):
         return False
     return None
 
@@ -319,6 +378,10 @@ def winner(e):
         if x["place"] == 1 and x["leader"]:
             return x["leader"]
     return None
+
+
+def swiss_top8(e):
+    return e["source"] in ("bandai", "gumgum") and [x["place"] for x in e["entries"]] == list(range(1, 9))
 
 
 def compatible(a, b):
@@ -333,7 +396,9 @@ def compatible(a, b):
         return False
     wa_, wb_ = winner(a), winner(b)
     if wa_ and wb_ and wa_ != wb_ and {a["source"], b["source"]} != {"tier-one", "gumgum"}:
-        return False
+        # Bandai TCG+ D records Swiss Top 8 on some events where Egman has the post-cut bracket.
+        if not ((swiss_top8(a) or swiss_top8(b)) and cut_overlap(a, b) >= 0.75):
+            return False
     da, db = tokyo_day(a), tokyo_day(b)
     if da and db and da != db:
         return False
@@ -401,6 +466,8 @@ for i, a in enumerate(events):
         big = a["tier"] == b["tier"] and a["tier"] in ("finals", "worlds") and a["region"] == b["region"] \
             and a["region"] not in ("JP", "ASIA", None) and gap <= 6
         same_cut = gap <= 3 and a["tier"] == b["tier"] and a["region"] == b["region"] and cut_overlap(a, b) >= 0.75
+        if same_cut and len(a["names"]) >= 4 and len(b["names"]) >= 4 and not players_overlap(a["names"], b["names"]):
+            same_cut = False
         if not common and not big and not same_cut:
             continue
         limit = 9 if a["source"] == "egman" or b["source"] == "egman" else 3
@@ -432,7 +499,8 @@ groups = collections.defaultdict(list)
 for k in range(len(events)):
     groups[find(k)].append(events[k])
 
-PRI = {"limitless": 4, "tier-one": 3, "egman": 2, "gumgum": 1, "jp-archive": 0}
+PRI = {"limitless": 5, "tier-one": 4, "egman": 3, "ppg": 2, "bandai": 1, "gumgum": 1, "jp-archive": 0}
+GENERIC_GG = {"eu regional s2", "oce regional s2"}
 merged = []
 for g in groups.values():
     def score(e):
@@ -452,7 +520,12 @@ for g in groups.values():
                 if y["leader"] == x["leader"] and y["place"] is None:
                     y["place"] = x["place"]
                     break
+    cut = base.get("cut") or len(base["entries"])
+    # Prefer Bandai's exact room count when Egman reports a placeholder smaller than 3x cut (e.g. NA Coliseum pods).
+    bd_pl = next((e["players"] for e in g if e["source"] == "bandai" and e.get("players")), None)
     players = next((e["players"] for e in g if e.get("players")), None)
+    if bd_pl and (not players or players <= cut * 2 < bd_pl):
+        players = bd_pl
     label = next((e["format"] for e in sorted(g, key=lambda e: PRI[e["source"]], reverse=True) if e.get("format")), None)
     tier = base["tier"]
     if any(e["tier"] == "worlds" for e in g):
@@ -460,12 +533,12 @@ for g in groups.values():
     elif any(e["tier"] == "finals" for e in g):
         tier = "finals"
     region = next((e["region"] for e in g if e["region"]), None)
-    nm = next((e["name"] for e in g if e["source"] in ("limitless", "gumgum")), base["name"])
-    cut = base.get("cut") or len(base["entries"])
-    wins = {winner(e) for e in g if winner(e)}
+    nm = next((e["name"] for e in g if e["source"] == "limitless" or (e["source"] == "gumgum" and e["name"].lower() not in GENERIC_GG)), base["name"])
+    wins = {winner(e) for e in g if winner(e) and not (swiss_top8(e) and base is not e)}
     date = min(e["date"] for e in g)
     ph = meta.phase(date, region, label) or dict(format=None, phase=None, phase_name=None, phase_dates=None)
-    fld = next((e["field"] for e in g if e.get("field")), None)
+    flds = [e["field"] for e in g if e.get("field")]
+    fld = max(flds, key=lambda f: (not f["pct"], len(f["counts"]))) if flds else None
     if not players and fld and not fld["pct"]:
         players = fld["total"]
     merged.append(dict(conflict=len(wins) > 1, name=nm, date=date, region=region, tier=tier, players=players,

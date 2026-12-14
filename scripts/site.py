@@ -1,8 +1,11 @@
-import os, re, shutil
+import json, os, re, shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'docs')
 page = open(os.path.join(ROOT, 'page/dashboard.html')).read()
+sp = json.load(open(os.path.join(ROOT, 'export/sprite.json')))
+page = re.sub(r'const SPRITE_IDS = \[.*?\];', f"const SPRITE_IDS = {json.dumps(sp['ids'], separators=(',', ':'))};", page)
+page = re.sub(r'const COLS = \d+, ROWS = \d+;', f"const COLS = {sp['cols']}, ROWS = {sp['rows']};", page)
 style, body = re.match(r'<style>([\s\S]*?)</style>([\s\S]*)', page).groups()
 
 HEAD = '''<!doctype html>

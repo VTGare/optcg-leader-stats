@@ -1,8 +1,8 @@
 """Refresh the live sources in src/. Event pages already on disk are kept, since results don't change.
 
-python3 scripts/fetch.py [limitless] [gumgum] [egman] [tierone] [all]
+python3 scripts/fetch.py [limitless] [gumgum] [egman] [tierone] [bandai] [ppg] [all]
 """
-import html, json, os, re, subprocess, sys, time, urllib.request
+import csv, html, json, os, re, subprocess, sys, time, urllib.request
 
 SRC = 'src'
 UA = {'User-Agent': 'Mozilla/5.0'}
@@ -88,14 +88,111 @@ def tierone():
     print('tier-one:', len(TIERONE), 'pages. Add the next season\'s area-result slug to TIERONE when it appears.')
 
 
+def bandai():
+    dec = json.JSONDecoder()
+    evs = {e['tournamentId']: e for e in json.load(open(f'{SRC}/bd_list.json'))} if os.path.exists(f'{SRC}/bd_list.json') else {}
+    for game in ('open', 'opja'):
+        s = get(f'https://d.bandai-tcg-plus.com/{game}/tournament', f'{SRC}/bd_{game}.html')
+        p = next_payload(s)
+        for m in re.finditer(r'\{"tournamentId":"', p):
+            try:
+                o, _ = dec.raw_decode(p, m.start())
+            except ValueError:
+                continue
+            if 'tournamentTitle' in o:
+                o['game'] = game
+                evs[o['tournamentId']] = o
+    json.dump(list(evs.values()), open(f'{SRC}/bd_list.json', 'w'), ensure_ascii=False)
+    new = 0
+    for tid, e in evs.items():
+        if e.get('tournamentType') != 'single':
+            continue
+        f = f'{SRC}/bdev/{tid}.html'
+        if not os.path.exists(f):
+            get(f'https://d.bandai-tcg-plus.com/{e["game"]}/tournament/single/{tid}', f)
+            new += 1
+    print('bandai:', len(evs), 'events,', new, 'new pages')
+
+
+def ppg():
+    sm = get('https://www.ppgeventmanagement.com/sitemap.xml', f'{SRC}/ppg/sitemap.xml')
+    sub = re.search(r'<loc>(https://www\.ppgeventmanagement\.com/dynamic-tournament-results[^<]+)</loc>', sm)
+    if not sub:
+        print('ppg: results sitemap not found')
+        return
+    rsm = get(sub.group(1), f'{SRC}/ppg/results-sitemap.xml')
+    urls = sorted({u for u in re.findall(r'<loc>(https://www\.ppgeventmanagement\.com/tournament-results/one-piece/[^<]+)</loc>', rsm)})
+    new_p, new_s = 0, 0
+    sheets = []
+    for u in urls:
+        slug = u.rstrip('/').split('/')[-1]
+        pf = f'{SRC}/ppg/pages/{slug}.html'
+        body = open(pf).read() if os.path.exists(pf) else None
+        if body is None:
+            body = get(u, pf)
+            new_p += 1
+        tm = re.search(r'<title[^>]*>(.*?)</title>', body, re.S | re.I)
+        title = html.unescape(re.sub(r'\s+', ' ', tm.group(1)).strip()) if tm else ''
+        if not re.search(r'regional|treasure cup|finals|championship', title, re.I) or re.search(r'case tournament|10,000|summit', title, re.I):
+            continue
+        sid = re.search(r'https://docs\.google\.com/spreadsheets/d/([A-Za-z0-9_-]+)', body)
+        if not sid:
+            continue
+        sf = f'{SRC}/ppg/sheets/{slug}.csv'
+        if not os.path.exists(sf):
+            get(f'https://docs.google.com/spreadsheets/d/{sid.group(1)}/export?format=csv', sf)
+            new_s += 1
+        sheets.append(sf)
+    # Resolve Bandai deck_code_recipe links for sheets that don't name leaders directly.
+    cf = f'{SRC}/ppg/deck_cache.json'
+    cache = json.load(open(cf)) if os.path.exists(cf) else {'decks': {}, 'tokens': {}}
+    resolved = 0
+    for sf in sheets:
+        rows = list(csv.reader(open(sf, encoding='utf-8-sig')))
+        hdr = next((i for i, r in enumerate(rows) if any(c.strip().lower() == 'ranking' for c in r)), None)
+        if hdr is None:
+            continue
+        cols = [c.strip().lower() for c in rows[hdr]]
+        if any('leader' in c for c in cols):
+            continue
+        url_col = next((i for i, c in enumerate(cols) if 'deck' in c or 'url' in c), None)
+        if url_col is None:
+            continue
+        for r in rows[hdr + 1:]:
+            if url_col >= len(r):
+                continue
+            m = re.search(r'deck_code_recipe/([A-Za-z0-9_-]+)', r[url_col])
+            if not m or m.group(1) in cache['decks']:
+                continue
+            code = m.group(1)
+            raw = get(f'https://api.bandai-tcg-plus.com/api/user/deck/url_code?deck_code={code}', wait=0.3)
+            uc = json.loads(raw).get('success', {}).get('url_code', '')
+            tm = re.search(r'!!([^!]+)!', uc)
+            if not tm:
+                cache['decks'][code] = None
+                continue
+            tok = tm.group(1)
+            if tok not in cache['tokens']:
+                rraw = get(f'https://api.bandai-tcg-plus.com/api/user/deck/recipe?url_code=!!{tok}!&game_title_id=4', wait=0.3)
+                ex = json.loads(rraw).get('success', {}).get('extra_deck') or []
+                cache['tokens'][tok] = ex[0].get('card_number') if ex else None
+            cache['decks'][code] = cache['tokens'][tok]
+            resolved += 1
+            json.dump(cache, open(cf, 'w'), ensure_ascii=False)
+    if resolved or not os.path.exists(cf):
+        os.makedirs(os.path.dirname(cf), exist_ok=True)
+        json.dump(cache, open(cf, 'w'), ensure_ascii=False)
+    print('ppg:', len(urls), 'pages,', len(sheets), 'official sheets,', new_p, 'new pages,', new_s, 'new sheets,', resolved, 'decks decoded')
+
+
 def parse():
-    for script in ('ltparse.py', 'ggparse.py', 't1parse.py'):
+    for script in ('ltparse.py', 'ggparse.py', 't1parse.py', 'bdparse.py', 'ppgparse.py'):
         subprocess.run([sys.executable, f'scripts/{script}', SRC], check=True)
 
 
 if __name__ == '__main__':
     want = set(sys.argv[1:]) or {'all'}
-    for name, f in (('limitless', limitless), ('gumgum', gumgum), ('egman', egman), ('tierone', tierone)):
+    for name, f in (('limitless', limitless), ('gumgum', gumgum), ('egman', egman), ('tierone', tierone), ('bandai', bandai), ('ppg', ppg)):
         if 'all' in want or name in want:
             f()
     parse()
