@@ -98,7 +98,7 @@ h1{{font:400 44px/1.05 Georgia,serif;letter-spacing:-.01em}}
 <h1>Top cuts by color</h1><p class="sub">{html.escape(sub)}</p>
 <div class="grid">{''.join(rows)}</div>
 <p class="foot">Two-color leaders count half for each color. A color leads a format when it has the biggest share of that format's top cuts (formats with 20+ known decks).<br>
-Data: Egman Events, Limitless TCG, gumgum.gg, Tier One and archived Japanese write-ups, collected 12 Dec 2026. Card images: Limitless TCG.</p>
+Data: Egman Events, Limitless TCG, gumgum.gg, Tier One and archived Japanese write-ups, collected 14 Dec 2026. Card images: Limitless TCG.</p>
 </div></body></html>'''
 
 
