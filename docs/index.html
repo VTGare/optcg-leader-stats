@@ -5,100 +5,229 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OPTCG leaders in regional and CS tops</title>
 <meta name="description" content="Which One Piece TCG leaders reach the top cut of regionals, Japanese CS events, finals and Worlds from 2022 to 2026, by color, format and region.">
+<link rel="preload" href="fonts/noto-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Noto Sans";font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/noto-sans-latin-var.woff2) format("woff2")}
 :root{color-scheme:light dark;
---font-anthropic-sans:system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;
---font-anthropic-serif:Georgia,"Times New Roman","Hiragino Mincho ProN",serif;
---color-fg:light-dark(#1d1d1b,#ecebe6);--color-fg-muted:light-dark(#66655f,#a3a29c);
---color-panel:light-dark(#f2f1ec,#262624);--color-border-line:light-dark(#dedcd5,#3a3936);
---bg:light-dark(#fbfaf7,#1a1a18);
---cds-radius:8px;--cds-font-weight-medium:600;--cds-chart-grid:light-dark(#e2e0d9,#3a3936);
---cds-text-secondary:light-dark(#66655f,#a3a29c);--cds-chart-muted:#999;
---cds-surface-popover:light-dark(#fff,#2a2a28);--cds-border:light-dark(#d5d3cc,#44433f);
---cds-shadow-popover:0 6px 24px rgba(0,0,0,.18)}
+--font-sans:"Noto Sans","Segoe UI",system-ui,-apple-system,Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;
+--fg:light-dark(#17181c,#ececee);--muted:light-dark(#5c5e68,#a4a5ae);
+--bg:light-dark(#f4f4f6,#141416);--panel:light-dark(#fff,#1e1f23);--panel-2:light-dark(#f8f8fa,#25262b);
+--line:light-dark(#dcdce2,#34353b);--line-soft:light-dark(#ececf0,#2a2b30);--control-line:light-dark(#8b8c96,#74757f);
+--popover:light-dark(#fff,#2a2b30);--shadow:0 8px 24px rgb(0 0 0 / .06);--radius:8px;
+--chart-grid:light-dark(#e2e2e8,#34353b);--card-b:light-dark(#1e1e22,#55565f);--label-b:light-dark(#24252b,#45464f);--chart-muted:light-dark(#8b8c96,#74757f)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--color-fg);font:16px/1.55 var(--font-anthropic-sans);overflow-x:clip}
-main{max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px) 64px}
-.dash-select{font:inherit;font-size:16px;color:var(--color-fg);background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:8px;padding:8px 32px 8px 12px;min-height:44px;appearance:none;
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--font-sans);overflow-x:clip}
+::selection{background:light-dark(#17181c,#ececee);color:light-dark(#fff,#17181c)}
+main{max-width:1360px;margin:0 auto;padding:0 max(3vw,16px) 64px}
+.dash-select{font:inherit;font-size:15px;font-weight:500;color:var(--fg);background-color:var(--panel);border:1px solid var(--control-line);border-radius:6px;padding:8px 32px 8px 12px;min-height:44px;appearance:none;max-width:100%;
 background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;background-size:5px 5px;background-repeat:no-repeat}
-footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 40px;color:var(--color-fg-muted);font-size:13px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+footer{max-width:1360px;margin:0 auto;padding:0 max(3vw,16px) 40px;color:var(--muted);font-size:13px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
-.op{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:clamp(28px,4vw,44px);min-width:0;max-width:1240px}
+.op{color:var(--fg);display:flex;flex-direction:column;gap:56px;min-width:0;font-variant-numeric:tabular-nums}
 .op>*,.op-more>*{min-width:0;max-width:100%}
-.op-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(30px,4.4vw,46px);line-height:1.08;margin:0;max-width:22ch}
-.op-lede{margin:12px 0 0;max-width:68ch;font-size:17px;line-height:1.55}
-.op-filters{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end;margin-top:20px}
+.op a{color:inherit;text-underline-offset:3px}
+.op :focus-visible{outline:2px solid var(--fg);outline-offset:2px;border-radius:4px}
+.op-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.op-head{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax);padding-top:16px;margin-bottom:-24px}
+.op-bar{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+.op-title{font-size:22px;font-weight:600;letter-spacing:-.01em;line-height:1.2;margin:0 0 8px}
+.op-filters{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-end}
+.op-filters label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--muted)}
 .op-filters label[hidden]{display:none}
-.op-filters label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--color-fg-muted)}
-.op-h{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(22px,2.6vw,28px);line-height:1.15;margin:0 0 6px}
-.op-sub{color:var(--color-fg-muted);font-size:14px;margin:0 0 16px;max-width:72ch;line-height:1.5}
+.op-reset{font:inherit;font-size:14px;font-weight:600;color:var(--fg);background:none;border:0;min-height:44px;padding:0 4px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.op-reset[hidden]{display:none}
+.op-ftoggle{display:none;font:inherit;font-size:14px;font-weight:600;color:var(--fg);background:var(--panel);border:1px solid var(--control-line);border-radius:6px;min-height:44px;padding:0 14px;cursor:pointer}
+.op-ftoggle[data-on]::after{content:" on";font-weight:400;color:var(--muted)}
+.op-sub{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:4px 24px;margin-top:10px}
+.op-nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-bottom:-1px}
+.op-nav a{flex:none;font-size:14px;font-weight:600;color:var(--muted);text-decoration:none;padding:10px 12px;border-bottom:3px solid transparent}
+.op-nav a:hover{color:var(--fg)}
+.op-nav a[aria-current="true"]{color:var(--fg);border-color:var(--fg)}
+.op-scope{font-size:13px;color:var(--muted);margin:0;padding-bottom:12px}
+.op-scope b{color:var(--fg);font-weight:600}
+
+.op section{scroll-margin-top:var(--head-h,160px)}
+.op-h{font-size:24px;font-weight:700;letter-spacing:-.01em;line-height:1.25;margin:0;text-wrap:balance}
+.op-h1{font-size:clamp(24px,2.6vw,30px);font-weight:600;letter-spacing:-.015em;line-height:1.2;margin:0;text-wrap:balance}
+.op-lede{margin:8px 0 0;max-width:72ch;color:var(--muted);font-size:15px}
+.op-sec-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px;margin-bottom:16px}
+.op-sec-top .op-scope{padding:0;margin-top:4px}
+.op-note{color:var(--muted);font-size:14px;margin:8px 0 0;max-width:76ch;line-height:1.5}
+
+.fv[hidden],.op-colors[hidden]{display:none}
+.fv{margin-top:16px}
+.fv-tabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.fv-tab{font:inherit;font-size:14px;font-weight:600;color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:10px 12px;min-height:44px;cursor:pointer}
+.fv-tab span{font-weight:400}
+.fv-tab:hover{color:var(--fg)}
+.fv-tab[aria-pressed="true"]{color:var(--fg);border-color:var(--fg)}
+.fv-strip{display:flex;height:8px;gap:2px;border-radius:4px;overflow:hidden;margin:4px 0 6px}
+.fv-strip i{display:block;min-width:2px}
+.fv-cols{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--muted);margin-bottom:16px}
+.fv-cols b{color:var(--fg);font-weight:600}
+.fv-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+.fv-pie{position:relative}
+.fv-pie svg{display:block;width:100%;overflow:visible}
+.fv-face{position:absolute;border-radius:50%;background-repeat:no-repeat;box-shadow:0 0 0 3px var(--ring);transform:translate(-50%,-50%);text-decoration:none}
+.fv-face span{position:absolute;top:50%;transform:translateY(-50%);font-size:14px;font-weight:700;white-space:nowrap;color:var(--fg)}
+.fv-list{list-style:none;margin:0;padding:4px 16px}
+.fv-list li{border-top:1px solid var(--line-soft)}
+.fv-list li:first-child{border-top:0}
+.fv-list a,.fv-list .fv-rest{display:grid;grid-template-columns:22px 40px minmax(0,1fr) 14px 64px 60px;align-items:center;gap:10px;padding:7px 0;text-decoration:none;min-height:50px}
+.fv-list .n{font-size:13px;color:var(--muted);text-align:right}
+.fv-list .f{width:40px;height:40px;border-radius:50%;background-repeat:no-repeat;box-shadow:0 0 0 2px var(--ring)}
+.fv-list .nm{font-weight:600;font-size:15px;line-height:1.25;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fv-list .nm .op-meta{font-weight:400}
+.fv-list a:hover .nm>span:first-child{text-decoration:underline}
+.fv-sw{width:14px;height:14px;border-radius:3px;background:var(--sw)}
+.fv-list .v{font-weight:700;text-align:right}
+.fv-list .w{font-size:13px;color:var(--muted);text-align:right}
+.op-colors{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px 24px;margin-top:20px;align-items:start}
+.tr{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.tr-row{display:grid;grid-template-columns:170px minmax(0,1fr);background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;min-height:162px}
+.tr-lab{background:var(--c);color:var(--t);padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.tr-lab.is-b{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.tr-name{font-size:15px;font-weight:700}
+.tr-pct{font-size:36px;font-weight:600;line-height:1.1;letter-spacing:-.02em}
+.tr-led{font-size:12px;line-height:1.4;margin-top:auto;padding-top:8px}
+.tr-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:end;gap:0 8px;padding:12px 14px}
+.tr-tile{display:flex;flex-direction:column;align-items:flex-start;min-width:0;text-decoration:none;border-radius:6px}
+.tr-face{display:block;border-radius:6px;background-color:#000;background-repeat:no-repeat;box-shadow:0 0 0 1px rgba(0,0,0,.1)}
+.tr-who{font-size:13px;font-weight:700;margin-top:6px;line-height:1.25;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tr-id{font-size:12px;color:var(--muted);line-height:1.3}
+.tr-num{font-size:12px;color:var(--muted);line-height:1.3;max-width:100%}
+.tr-num span{white-space:nowrap}
+.tr-num b{color:var(--fg);font-weight:600}
+.tr-empty{padding:24px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);margin:0}
+
+.op-side{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;position:sticky;top:calc(var(--head-h,160px) + 12px)}
+.op-side h3{font-size:15px;font-weight:700;margin:0 0 6px}
+.op-top5{list-style:none;margin:0;padding:0}
+.op-top5 li{border-top:1px solid var(--line-soft)}
+.op-top5 li:first-child{border-top:0}
+.op-top5 a{display:grid;grid-template-columns:18px 44px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 0;text-decoration:none}
+.op-top5 .n{font-size:13px;color:var(--muted);font-weight:600}
+.op-top5 .f{width:44px;height:44px;border-radius:4px;background-repeat:no-repeat;border-bottom:4px solid var(--ring)}
+.op-top5 .nm{font-weight:700;font-size:14px;line-height:1.2;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.op-top5 .nm span{display:block;font-weight:500;font-size:12px;color:var(--muted)}
+.op-top5 .v{font-weight:700;font-size:15px}
+.op-side p{font-size:13px;color:var(--muted);margin:10px 0 0;line-height:1.45}
+
+.op-panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
+.op-tools{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;margin-bottom:12px}
+.op-tools label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--muted)}
+.op-input{font:inherit;font-size:15px;color:var(--fg);background:var(--panel);border:1px solid var(--control-line);border-radius:6px;padding:8px 12px;min-height:44px;width:min(320px,100%)}
 .op-tw{overflow-x:auto}
-.op-t{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-.op-t th,.op-t td{padding:6px 8px;border-bottom:1px solid var(--color-border-line);text-align:right;white-space:nowrap;vertical-align:middle}
-.op-t th{font-size:13px;color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium);vertical-align:bottom}
+.op-t{border-collapse:collapse;width:100%}
+.op-t th,.op-t td{padding:8px 12px;border-bottom:1px solid var(--line-soft);text-align:right;white-space:nowrap;vertical-align:middle}
+.op-t thead th{font-size:13px;color:var(--muted);font-weight:600;vertical-align:middle;background:var(--panel-2);border-bottom-color:var(--line)}
+.op-t tbody tr:last-child td{border-bottom:0}
 .op-t .l{text-align:left}
 .op-t td.w{white-space:normal;min-width:18ch}
 .op-t td.big{font-weight:700}
-.op-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:2px;box-shadow:0 0 0 1px var(--color-border-line)}
-.op-id{color:var(--color-fg-muted);font-size:13px;margin-left:6px}
-.op-muted{color:var(--color-fg-muted)}
-.op-lead{display:flex;align-items:center;gap:10px}
+.op-sort{font:inherit;color:inherit;background:none;border:0;padding:4px 0;min-height:32px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.op-sort:hover{color:var(--fg)}
+th[aria-sort] .op-sort{color:var(--fg)}
+th[aria-sort] .op-sort::after{content:"";border:4px solid transparent;border-top:5px solid currentColor;margin-top:4px}
+.op-lead{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px}
+.op-lead:hover .op-ln{text-decoration:underline}
+.op-ln{font-weight:600}
 .op-thumb{flex:none;width:38px;height:38px;border-radius:50%;background-repeat:no-repeat;box-shadow:0 0 0 2px var(--ring,#888)}
-.op-chart{position:relative;min-height:200px}
-.op-jw td{vertical-align:top;padding-block:10px}
+.op-meta{color:var(--muted);font-size:13px;display:flex;align-items:center;gap:4px}
+.op-dot{display:inline-block;width:9px;height:9px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
+.op-muted{color:var(--muted)}
+.op-btn{font:inherit;font-size:14px;font-weight:600;background:var(--panel);color:var(--fg);border:1px solid var(--control-line);border-radius:6px;padding:8px 16px;min-height:44px;cursor:pointer;margin-top:12px}
+.op-btn:hover{background:var(--panel-2)}
+
+.op-jw td{vertical-align:top;padding-block:12px}
+.op-jw td.fmt{font-weight:700;padding-top:20px}
 .op-jw td.side{white-space:normal;width:46%}
 .op-jw .top{display:flex;align-items:center;gap:10px}
-.op-jw .pct{font-weight:700;font-variant-numeric:tabular-nums;margin-left:auto;padding-left:8px}
-.op-jw .next{color:var(--color-fg-muted);font-size:13px;margin-top:4px;line-height:1.4}
-.op-chart svg{display:block;width:100%}
-.op-chart text{font-family:var(--font-anthropic-sans)}
-.op-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 9px;font-size:13px;z-index:3;max-width:260px;line-height:1.4}
-.op-btn{font:inherit;font-size:14px;background:var(--color-panel);color:var(--color-fg);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:8px 14px;min-height:40px;cursor:pointer;margin-top:12px}
-.op-btn:focus-visible,.op select:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
-.op details{border-top:1px solid var(--color-border-line);padding-top:14px}
-.op details>summary{cursor:pointer;font-weight:var(--cds-font-weight-medium);font-size:17px;padding:6px 0}
-.op details[open]>summary{margin-bottom:12px}
-.op details li,.op details p{line-height:1.55;max-width:80ch}
-.op-more{display:flex;flex-direction:column;gap:32px}
-.op a{color:inherit}
+.op-jw .pct{font-weight:700;margin-left:auto;padding-left:8px;font-size:17px}
+.op-jw .thin .pct{font-weight:500;color:var(--muted)}
+.op-jw .thin .op-thumb{opacity:.7}
+.op-jw .next{color:var(--muted);font-size:13px;margin-top:6px;line-height:1.45}
+.op-jw .warn{color:var(--fg);font-weight:600}
+.op-jw .side-h{display:none}
+.op-folded{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:12px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+.op-folded .op-btn{margin:0}
 
-.cg{background:#111216;border-radius:14px;padding:clamp(8px,1.4vw,14px);display:grid;gap:clamp(8px,1.2vw,12px);color:#f3f3f5}
-.cg-row{display:grid;grid-template-columns:minmax(150px,210px) minmax(0,1fr);gap:clamp(8px,1.2vw,12px);background:#1a1b21;border-radius:10px;padding:clamp(6px,1vw,10px)}
-.cg-head{position:relative;overflow:hidden;border-radius:8px;background:linear-gradient(160deg,var(--c2),var(--c));color:var(--t);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:14px 10px;text-align:center}
-.cg-rank{position:absolute;right:-4px;bottom:-34px;font:800 170px/1 var(--font-anthropic-serif);opacity:.14;pointer-events:none}
-.cg-name{font-weight:700;font-size:17px;position:relative}
-.cg-pct{font-size:clamp(34px,4.4vw,48px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1;position:relative}
-.cg-led{font-size:13px;background:rgba(0,0,0,.28);border-radius:999px;padding:3px 11px;position:relative}
-.cg-fmts{font-size:12px;opacity:.85;position:relative;max-width:20ch;line-height:1.35}
-.cg-cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(6px,1vw,10px);align-content:center}
-.cg-card{display:flex;flex-direction:column;gap:5px;min-width:0}
-.cg-img{aspect-ratio:180/251;border-radius:6px;background-size:1200% 1000%;background-color:#000;box-shadow:0 0 0 2px rgba(255,255,255,.16),0 4px 12px rgba(0,0,0,.5)}
-.cg-cut{background:var(--c);color:var(--t);border-radius:6px;text-align:center;font-weight:700;font-size:14px;padding:3px 2px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.cg-card:first-child .cg-cut{box-shadow:0 0 0 2px #fff inset}
-.cg-who{font-size:12px;color:#b9bac4;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
-.cg-who b{color:#f3f3f5;font-weight:600}
-.cg-who span{color:#8d8e99}
-.cg-empty{color:#b9bac4;font-size:14px;padding:20px}
-@media(max-width:720px){
-  .cg-row{grid-template-columns:minmax(0,1fr)}
-  .cg-head{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;gap:6px 12px;padding:10px 14px;text-align:left}
-  .cg-pct{font-size:30px}
-  .cg-fmts{max-width:none}
-  .cg-rank{font-size:110px;bottom:-22px}
-  .cg-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.op-chart{position:relative;min-height:200px;padding:12px 14px}
+.op-chart svg{display:block;width:100%;overflow:visible}
+.op-chart text{font-family:var(--font-sans)}
+.op-chart .seg{cursor:pointer;outline:none}
+.op-chart .seg:focus-visible rect{stroke:var(--fg)!important;stroke-width:2px;stroke-dasharray:none!important}
+.op-tip{position:absolute;pointer-events:none;background:var(--popover);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:6px;padding:8px 10px;font-size:13px;z-index:3;max-width:260px;line-height:1.45}
+
+.op details{border-top:1px solid var(--line);padding-top:14px}
+.op details>summary{cursor:pointer;font-weight:700;font-size:18px;padding:10px 0;min-height:44px}
+.op details[open]>summary{margin-bottom:16px}
+.op details li,.op details p{line-height:1.6;max-width:80ch}
+.op-more{display:flex;flex-direction:column;gap:40px}
+
+.op-leader{width:min(760px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;margin:0 0 0 auto;padding:0;border:0;border-left:1px solid var(--line);background:var(--bg);color:var(--fg);box-shadow:var(--shadow)}
+.op-leader::backdrop{background:rgba(10,10,12,.45)}
+.op-leader[open]{animation:op-in .3s cubic-bezier(.22,1,.36,1)}
+@keyframes op-in{from{transform:translateX(32px);opacity:0}}
+.lv{display:flex;flex-direction:column;gap:24px;padding:20px 24px 40px;font-variant-numeric:tabular-nums}
+.lv-top{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:16px;align-items:start}
+.lv-card{width:120px;aspect-ratio:180/251;border-radius:6px;background-size:1200% 1000%;background-color:#000;box-shadow:0 0 0 1px rgba(0,0,0,.1)}
+.lv-name{font-size:26px;font-weight:600;letter-spacing:-.015em;line-height:1.15;margin:0}
+.lv-close{font:inherit;font-size:14px;font-weight:600;color:var(--fg);background:var(--panel);border:1px solid var(--control-line);border-radius:6px;min-height:44px;padding:0 14px;cursor:pointer}
+.lv-figs{margin:10px 0 0;font-size:15px;color:var(--muted);line-height:1.5}
+.lv-figs b{color:var(--fg);font-weight:700}
+.lv-figs .big{font-size:28px;font-weight:600;color:var(--fg);letter-spacing:-.015em;margin-right:4px}
+.lv h3{font-size:17px;font-weight:700;margin:0 0 4px}
+.lv{--bar-max:140px}
+.lv-bar{display:flex;align-items:center;gap:8px}
+.lv-bar i{display:block;height:10px;border-radius:2px;background:var(--c)}
+.lv-bar.thin i{background:repeating-linear-gradient(135deg,var(--c) 0 3px,transparent 3px 6px);box-shadow:inset 0 0 0 1px var(--c)}
+.lv .op-t td,.lv .op-t th{padding:6px 8px}
+
+@media(max-width:1080px){
+  .op-colors{grid-template-columns:minmax(0,1fr)}
+  .fv-body{grid-template-columns:minmax(0,1fr)}
+  .fv-list{padding:4px 12px}
+  .fv-list a,.fv-list .fv-rest{grid-template-columns:18px 36px minmax(0,1fr) 52px 50px;gap:8px}
+  .fv-list .f{width:36px;height:36px}
+  .fv-sw{display:none}
+  .op-side{position:static}
 }
-@media(max-width:600px){
-  .cg-cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
-  .cg-card{flex:0 0 104px;scroll-snap-align:start}
-  .cg-cut{font-size:13px}
-}
-@media(max-width:600px){
-  .op-t{font-size:13px}
+@media(max-width:760px){
+  .op{gap:44px}
+  .op-head{margin-bottom:-16px;padding-top:8px}
+  .op-bar{flex-wrap:nowrap;align-items:center}
+  .op-title{font-size:16px;margin:0}
+  .op-ftoggle{display:block;flex:none}
+  .op-filters{width:100%;display:none;padding-bottom:4px}
+  .op-head.is-open .op-filters{display:flex}
+  .op-bar{flex-wrap:wrap}
+  .op-sub{margin-top:4px}
+  .op-scope{padding-bottom:8px}
+  .op-filters label{flex:1 1 140px}
+  .op-filters .dash-select{width:100%}
+  .tr-row{grid-template-columns:minmax(0,1fr);min-height:0}
+  .tr-lab{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:10px 14px}
+  .tr-pct{font-size:26px}
+  .tr-led{margin:0;padding:0;flex-basis:100%}
+  .tr-strip{display:flex;align-items:flex-end;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:12px 14px}
+  .tr-tile{flex:0 0 96px;scroll-snap-align:start}
   .op-hide-s{display:none}
+  .op-jw thead{display:none}
+  .op-jw tr,.op-jw td{display:block;width:auto!important}
+  .op-jw td{border-bottom:0;padding:6px 12px}
+  .op-jw tr{border-bottom:1px solid var(--line-soft);padding-bottom:8px}
+  .op-jw td.fmt{padding-top:14px}
+  .op-jw .side-h{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}
+  .lv{padding:16px 16px 32px;--bar-max:64px}
+  .lv-top{grid-template-columns:84px minmax(0,1fr)}
+  .lv-card{width:84px}
+  .lv-close{grid-column:1/-1;grid-row:1;justify-self:end}
 }
-@media print{.op-btn,.op-filters{display:none}}
+@media print{.op-head{position:static}.op-filters,.op-btn,.op-reset{display:none}}
 </style>
 <script src="js/d3.v7.9.0.min.js"></script>
 <script src="js/dash.js"></script>
@@ -106,72 +235,96 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 40px;color:var(--c
 <body>
 <main>
 <div class="op">
-  <header id="top">
-    <h1 class="op-title" data-draw="headline" data-source="colors" data-field="name">Who wins One Piece TCG regionals and CS events</h1>
-    <p class="op-lede" id="takeaway"><span data-draw="t-events" data-source="summary" data-field="events" data-row="0">…</span> events from 2022 to 2026, with <span data-draw="t-decks" data-source="summary" data-field="decks" data-row="0">…</span> top-cut decks from <span data-draw="t-leaders" data-source="summary" data-field="leaders" data-row="0">…</span> leaders. <b data-draw="t-winner" data-source="board" data-field="leader_name" data-row="0">…</b> won the most: <span data-draw="t-wins" data-source="board" data-field="wins" data-row="0">…</span>.</p>
-
-    <div class="op-filters" id="filters">
-      <label>Where
-        <select class="dash-select" id="f-scene" aria-label="Scene">
-          <option value="all">Everywhere</option>
-          <option value="JP">Japan</option>
-          <option value="ASIA">Asia outside Japan</option>
-          <option value="WEST">The West</option>
-          <option value="NA">North America</option>
-          <option value="EU">Europe</option>
-          <option value="LATAM">Latin America</option>
-          <option value="OCE">Oceania</option>
-          <option value="WORLD">World Championships</option>
-        </select>
-      </label>
-      <label>Events
-        <select class="dash-select" id="f-tiers" aria-label="Event level">
-          <option value="main">Regionals, CS and finals</option>
-          <option value="tc" selected>Add Treasure Cups</option>
-          <option value="finals">Finals and Worlds</option>
-          <option value="tconly">Treasure Cups only</option>
-        </select>
-      </label>
-      <label>Format
-        <select class="dash-select" data-draw="f-format" aria-label="Format" data-source="events"></select>
-      </label>
-      <label data-draw="f-phase" data-source="events" hidden>Phase
-        <select class="dash-select" aria-label="Phase within the format"></select>
-      </label>
+  <header class="op-head" id="top">
+    <div class="op-bar">
+      <h1 class="op-title">OPTCG leaders in regional and CS tops</h1>
+      <button class="op-ftoggle" id="f-toggle" type="button" aria-expanded="false" aria-controls="filters">Filters</button>
+      <div class="op-filters" id="filters">
+        <label>Where
+          <select class="dash-select" id="f-scene">
+            <option value="all">Everywhere</option>
+            <option value="JP">Japan</option>
+            <option value="ASIA">Asia outside Japan</option>
+            <optgroup label="The West">
+              <option value="WEST">The West, all regions</option>
+              <option value="NA">North America</option>
+              <option value="EU">Europe</option>
+              <option value="LATAM">Latin America</option>
+              <option value="OCE">Oceania</option>
+            </optgroup>
+            <option value="WORLD">World Championships</option>
+          </select>
+        </label>
+        <label>Events
+          <select class="dash-select" id="f-tiers">
+            <option value="tc">Regionals, CS, finals and Treasure Cups</option>
+            <option value="main">Regionals, CS and finals</option>
+            <option value="finals">Finals and Worlds</option>
+            <option value="tconly">Treasure Cups only</option>
+          </select>
+        </label>
+        <label>Format
+          <select class="dash-select" data-draw="f-format"></select>
+        </label>
+        <label data-draw="f-phase" hidden>Phase
+          <select class="dash-select"></select>
+        </label>
+        <button class="op-reset" id="f-reset" type="button" hidden>Reset filters</button>
+      </div>
+    </div>
+    <div class="op-sub">
+      <nav class="op-nav" aria-label="Sections">
+        <a href="#colors">Colors</a>
+        <a href="#leaders">Leaders</a>
+        <a href="#jpwest">Japan and West</a>
+        <a href="#formats">Formats</a>
+        <a href="#more">More tables</a>
+        <a href="#method">Method</a>
+      </nav>
+      <p class="op-scope" data-draw="scope-head" aria-live="polite"></p>
     </div>
   </header>
 
-  <section id="colors" data-embeddable>
-    <h2 class="op-h">Top cuts by color</h2>
-    <p class="op-sub">A two-color leader counts half for each color. A color leads a format when it holds the biggest share of that format's top cuts. The cards are each color's six leaders with the most top-cut decks.</p>
-    <p class="op-sub"><a id="img-dl" href="img/top-cuts-by-color-tc.jpg" download>Download this chart as an image</a> (for the current Events filter, every format and region)</p>
-    <div class="cg" data-draw="colorboard" data-source="colorLeaders" data-row-key="key" role="list" aria-label="Share of top cuts and top leaders for each color"></div>
+  <section id="colors" aria-labelledby="headline">
+    <h2 class="op-h1" id="headline" data-draw="headline">Who reaches the top cut of One Piece TCG regionals and CS events</h2>
+    <p class="op-lede" data-draw="lede">Loading…</p>
+    <div class="fv" data-draw="formatview" hidden></div>
+    <div class="op-colors" id="colorrows">
+      <div>
+        <ol class="tr" data-draw="colorboard" aria-label="Colors ranked by share of top cuts, each with its six leaders with the most top-cut decks"></ol>
+        <p class="op-note">Share counts a two-color leader as half for each color. Its tile shows up in both rows with its full count.</p>
+      </div>
+      <aside class="op-side" aria-labelledby="top5-h">
+        <h3 id="top5-h">Biggest share of top cuts</h3>
+        <ol class="op-top5" data-draw="top5"></ol>
+        <p>Share is a leader's average slice of each cut, so a top 8 and a top 64 weigh the same. <a id="img-dl" href="img/top-cuts-by-color-tc.jpg" download>Download the colors as an image</a> (every format and region).</p>
+      </aside>
+    </div>
   </section>
 
-  <section id="leaderboard" data-embeddable>
-    <h2 class="op-h">Every leader that made a top cut</h2>
-    <p class="op-sub">Top cuts counts every deck in a reported cut. Share is a leader's average slice of each cut, over events with at least 4 known decks, so a top 8 and a top 64 weigh the same.</p>
-    <div class="op-filters">
-      <label>Sort by
-        <select class="dash-select" id="f-sort" aria-label="Sort leaderboard">
-          <option value="wins">Wins</option>
-          <option value="decks">Top cuts</option>
-          <option value="share">Share</option>
-          <option value="top4">Top 4</option>
-        </select>
+  <section id="leaders" aria-labelledby="leaders-h">
+    <div class="op-sec-top">
+      <div>
+        <h2 class="op-h" id="leaders-h">Every top-cut leader</h2>
+        <p class="op-scope" data-draw="scope" data-ignore=""></p>
+      </div>
+    </div>
+    <div class="op-tools">
+      <label>Find a leader
+        <input class="op-input" id="f-find" type="search" placeholder="Name or card ID" autocomplete="off">
       </label>
     </div>
-    <div class="op-tw">
-      <table class="op-t" data-source="board" data-row-key="leader" aria-label="Leader leaderboard">
+    <div class="op-panel op-tw" tabindex="0" role="region" aria-label="Leader table, scrolls sideways">
+      <table class="op-t" id="board-t">
         <thead><tr>
-          <th class="l">#</th>
-          <th class="l" data-field="leader_name">Leader</th>
-          <th data-field="wins">Wins</th>
-          <th data-field="top4">Top 4</th>
-          <th class="op-hide-s" data-field="top8">Top 8</th>
-          <th data-field="decks">Top cuts</th>
-          <th data-field="share">Share</th>
-          <th class="l op-hide-s" data-field="first">Played</th>
+          <th class="l op-muted" scope="col">#</th>
+          <th class="l" scope="col">Leader</th>
+          <th scope="col" data-sort="share"><button class="op-sort" type="button">Share</button></th>
+          <th scope="col" data-sort="wins"><button class="op-sort" type="button">Wins</button></th>
+          <th scope="col" data-sort="top4"><button class="op-sort" type="button">Top 4</button></th>
+          <th class="op-hide-s" scope="col" data-sort="top8"><button class="op-sort" type="button">Top 8</button></th>
+          <th scope="col" data-sort="decks"><button class="op-sort" type="button">Top cuts</button></th>
+          <th class="l op-hide-s" scope="col">Played</th>
         </tr></thead>
         <tbody data-draw="board"></tbody>
       </table>
@@ -179,87 +332,101 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 40px;color:var(--c
     <button class="op-btn" id="board-more" type="button">Show all leaders</button>
   </section>
 
-  <section id="formats" data-embeddable>
-    <h2 class="op-h">The leaders of each format</h2>
-    <p class="op-sub">Each bar is one format, named after the newest booster that was legal. The five leaders with the biggest share of its top cuts are shown, and the dashed rest is everyone else. Formats with fewer than 2 full events are left out.</p>
-    <div class="op-chart" data-draw="formatchart" data-source="formatMeta" role="img" aria-label="Stacked bars of the top five leaders' top-cut share in each format"></div>
-  </section>
-
-  <section id="jpwest" data-embeddable>
-    <h2 class="op-h">Japan and the West, format by format</h2>
-    <p class="op-sub">The leader with the biggest share of top cuts on each side, then the next two. By default only phases both sides played count, so a ban or a set that reached one side later doesn't show up as a gap. "3 of 5 events" means 2 were played on a card pool the other side never had. The "Where" filter doesn't apply here. Japan's 2022 results are thin, and Japan held few CS events between seasons, so a blank there means missing data.</p>
-    <div class="op-filters">
-      <label>Compare
-        <select class="dash-select" id="f-pool" aria-label="Which events to compare">
-          <option value="same">Same card pool only</option>
-          <option value="all">The whole format</option>
-        </select>
-      </label>
+  <section id="jpwest" aria-labelledby="jpwest-h">
+    <div class="op-sec-top">
+      <div>
+        <h2 class="op-h" id="jpwest-h">Japan and the West</h2>
+        <p class="op-scope" data-draw="scope" data-ignore="scene,format"></p>
+      </div>
+      <div class="op-tools" style="margin:0">
+        <label>Compare
+          <select class="dash-select" id="f-pool">
+            <option value="same">Phases both sides played</option>
+            <option value="all">The whole format</option>
+          </select>
+        </label>
+      </div>
     </div>
-    <div class="op-tw">
-      <table class="op-t op-jw" data-source="jpWest" data-row-key="format" aria-label="Top leaders per format in Japan and the West">
+    <p class="op-note" style="margin:0 0 14px">Phases both sides played compare the same card pool and ban list. A side with fewer than 3 events of 4 or more known decks is shown in grey. Japan's 2022 results are thin, and Japan held few CS events between seasons.</p>
+    <div class="op-panel op-tw" tabindex="0" role="region" aria-label="Japan and West table, scrolls sideways">
+      <table class="op-t op-jw">
         <thead><tr>
-          <th class="l" data-field="format">Format</th>
-          <th class="l" data-field="jp_lead">Japan</th>
-          <th class="l" data-field="west_lead">The West</th>
+          <th class="l" scope="col">Format</th>
+          <th class="l" scope="col">Japan</th>
+          <th class="l" scope="col">The West</th>
         </tr></thead>
         <tbody data-draw="jpwest"></tbody>
       </table>
+      <div data-draw="jpfold"></div>
     </div>
+  </section>
+
+  <section id="formats" aria-labelledby="formats-h">
+    <div class="op-sec-top">
+      <div>
+        <h2 class="op-h" id="formats-h">The leaders of each format</h2>
+        <p class="op-scope" data-draw="scope" data-ignore="format"></p>
+      </div>
+    </div>
+    <p class="op-note" style="margin:0 0 14px">Formats with fewer than 2 events of 4 or more known decks are left out.</p>
+    <div class="op-panel op-chart" data-draw="formatchart"></div>
   </section>
 
   <details id="more">
     <summary>More tables: single-format peaks, Japan and West gaps, every event</summary>
     <div class="op-more">
-      <section id="runs" data-embeddable>
-        <h3 class="op-h">The biggest single-format peaks</h3>
-        <p class="op-sub">Leaders with the largest share of one format's top cuts, in formats with at least 3 full events.</p>
-        <div class="op-tw">
-          <table class="op-t" data-source="runs" data-row-key="key" aria-label="Most dominant leader and format pairs">
+      <section id="runs" aria-labelledby="runs-h">
+        <h3 class="op-h" id="runs-h">The biggest single-format peaks</h3>
+        <p class="op-scope" data-draw="scope" data-ignore="format"></p>
+        <p class="op-note" style="margin:6px 0 14px">Formats with at least 3 events of 4 or more known decks.</p>
+        <div class="op-panel op-tw" tabindex="0" role="region" aria-label="Peaks table">
+          <table class="op-t">
             <thead><tr>
-              <th class="l" data-field="format">Format</th>
-              <th class="l" data-field="leader_name">Leader</th>
-              <th data-field="share">Share</th>
-              <th data-field="wins">Wins</th>
-              <th data-field="events">Events</th>
+              <th class="l" scope="col">Format</th>
+              <th class="l" scope="col">Leader</th>
+              <th scope="col">Share</th>
+              <th scope="col">Wins</th>
+              <th scope="col">Events</th>
             </tr></thead>
             <tbody data-draw="runs"></tbody>
           </table>
         </div>
       </section>
 
-      <section id="gaps" data-embeddable>
-        <h3 class="op-h">Where Japan and the West disagreed most</h3>
-        <p class="op-sub">Formats where each side has at least 3 full events. A positive gap means the leader did better in Japan.</p>
-        <div class="op-tw">
-          <table class="op-t" data-source="gaps" data-row-key="key" aria-label="Largest differences in top-cut share between Japan and the West">
+      <section id="gaps" aria-labelledby="gaps-h">
+        <h3 class="op-h" id="gaps-h">Biggest Japan and West gaps</h3>
+        <p class="op-scope" data-draw="scope" data-ignore="scene,format"></p>
+        <p class="op-note" style="margin:6px 0 14px">Formats where each side has at least 3 events of 4 or more known decks. A positive gap means the leader did better in Japan.</p>
+        <div class="op-panel op-tw" tabindex="0" role="region" aria-label="Gaps table">
+          <table class="op-t">
             <thead><tr>
-              <th class="l" data-field="format">Format</th>
-              <th class="l" data-field="leader_name">Leader</th>
-              <th data-field="jp_share">Japan</th>
-              <th data-field="west_share">West</th>
-              <th data-field="diff">Gap</th>
+              <th class="l" scope="col">Format</th>
+              <th class="l" scope="col">Leader</th>
+              <th scope="col">Japan</th>
+              <th scope="col">West</th>
+              <th scope="col">Gap</th>
             </tr></thead>
             <tbody data-draw="gaps"></tbody>
           </table>
         </div>
       </section>
 
-      <section id="events" data-embeddable>
-        <h3 class="op-h">Events</h3>
-        <p class="op-sub">Newest first. Decks is how many top-cut decks the sources name.</p>
-        <div class="op-tw">
-          <table class="op-t" data-source="events" data-row-key="event" aria-label="Events in the current view">
+      <section id="events" aria-labelledby="events-h">
+        <h3 class="op-h" id="events-h">Events</h3>
+        <p class="op-scope" data-draw="scope" data-ignore=""></p>
+        <p class="op-note" style="margin:6px 0 14px">Decks is how many top-cut decks the sources name.</p>
+        <div class="op-panel op-tw" tabindex="0" role="region" aria-label="Events table, scrolls sideways">
+          <table class="op-t">
             <thead><tr>
-              <th class="l" data-field="date">Date</th>
-              <th class="l" data-field="region">Region</th>
-              <th class="l" data-field="tier">Level</th>
-              <th class="l" data-field="format">Format</th>
-              <th class="l" data-field="name">Event</th>
-              <th data-field="players">Players</th>
-              <th data-field="decks_known">Decks</th>
-              <th class="l" data-field="winner_name">Winner</th>
-              <th class="l">Source</th>
+              <th class="l" scope="col">Date</th>
+              <th class="l" scope="col">Region</th>
+              <th class="l" scope="col">Level</th>
+              <th class="l" scope="col">Format</th>
+              <th class="l" scope="col">Event</th>
+              <th scope="col">Players</th>
+              <th scope="col">Decks</th>
+              <th class="l" scope="col">Winner</th>
+              <th class="l" scope="col">Source</th>
             </tr></thead>
             <tbody data-draw="eventlist"></tbody>
           </table>
@@ -270,22 +437,27 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 40px;color:var(--c
   </details>
 
   <details id="method">
-    <summary>Where the data comes from and what's missing</summary>
-    <p>Five sites were merged so each event counts once. When two list the same event, the one naming more decks wins, and placings it lacks are filled in from the other.</p>
+    <summary>Data sources, rules and gaps</summary>
+    <p>The page merges five sites so each event counts once. When two list the same event, the one naming more decks wins, and the other fills in the placings it lacks.</p>
     <ul>
       <li><a href="https://deckbuilder.egmanevents.com/optcg/tournaments">Egman Events</a>: Western events from February 2023, plus some Asian ones from mid-2026.</li>
       <li><a href="https://onepiece.limitlesstcg.com/tournaments">Limitless TCG</a>: Western regionals, Treasure Cups and finals from February 2023 to July 2026, and Worlds. The card images come from Limitless too.</li>
       <li><a href="https://gumgum.gg/one-piece/events">gumgum.gg</a>: Japanese CS, Asian championships and Western events from November 2024.</li>
-      <li><a href="https://tier-one-onepiece.jp/blog/category/summary/tournament-results/">Tier One</a>: the top 16 or top 8 of every Japanese area tournament (エリア大会) from 2024 Wave 1 to the 26-27 Season 2.</li>
+      <li><a href="https://tier-one-onepiece.jp/blog/category/summary/tournament-results/">Tier One</a>: the top 16 or top 8 of every Japanese area tournament (<span lang="ja">エリア大会</span>) from 2024 Wave 1 to the 26-27 Season 2.</li>
       <li>Japan 2022 to early 2024, from archived write-ups: <a href="https://web.archive.org/web/2023/https://game-baka.com/onepiece-cardgame/cs2022-matome/">game-baka</a>, <a href="https://web.archive.org/web/2023/https://second-storage.com/media/op/37447/">second-storage</a>, <a href="https://laughtale-pirates.com/askerbert/championship-winner1">LaughTale</a> and <a href="https://onepiece.saikyo-cardgame.online/deck/search/championship">saikyo-cardgame</a>.</li>
     </ul>
     <p><b>In</b>: official regionals, Japan's Championship area tournaments, national, continental and Asian finals, Card Games Fest championships, the Coliseum, and Worlds. Treasure Cups are included by default. Pick "Regionals, CS and finals" in the Events filter to leave them out.</p>
     <p><b>Out</b>: ChinoizeCup and other unofficial events, store events, Flagship Battles, win-a-box and case events, last chance qualifiers, 3on3, and Extra regulation events. Japanese fan-run CS events aren't covered.</p>
     <p><b>Gaps</b>: Japan's 2022 qualifiers list only the decks the write-ups name, and two 2023 area tournaments (Aichi and Osaka, round 1) are missing a few top 16 decks. Western coverage thins after July 2026, when Limitless stops. Miyagi on 15 Nov 2025 has two winners on record: Tier One, quoting the official account, says Imu, and gumgum says Ace. This page uses Imu.</p>
     <p><b>Formats</b> are named after the newest main booster legal in that scene. Japan ran a set ahead of the West until OP17, so each side's formats come from its own release dates, and Asia's from Japan's. A set counts from the day after its release, since a CS held on release day shows none of the new leaders. Western events in a set's first week often still played the set before, and their listed format decides.</p>
-    <p><b>Phases</b> split a format where the card pool or ban list changed: extra boosters, the starter decks whose cards made top cuts (ST10, ST11, ST13, ST14, ST30), and every ban list change, which counts from its effective date. Each phase is named after the last change, such as "After the Mihawk ban". A side's first phase is "At release", with any ban or set it had that Japan didn't at its own release, or any it was still missing. The West started OP14 with half of EB04 and without EB03, for example. Phases both sides played with the same cards and ban list are listed under Both.</p>
-    <p>Japan held only one CS during OP15, because the 26-27 season didn't start until 30 May 2026. Collected on 12 December 2026.</p>
+    <p><b>Phases</b> split a format where the card pool or ban list changed: extra boosters, the starter decks whose cards made top cuts (ST10, ST11, ST13, ST14, ST30), and every ban list change, which counts from its effective date. Each phase takes its name from the last change, such as "After the Mihawk ban". A side's first phase is "At release", with any ban or set it had that Japan didn't at its own release, or any it was still missing. The West started OP14 with half of EB04 and without EB03, for example. Phases both sides played with the same cards and ban list are listed under Both.</p>
+    <p><b>Share</b> is a leader's average slice of each cut, over events with at least 4 known decks, so a top 8 and a top 64 weigh the same. Top cuts counts every deck in a reported cut.</p>
+    <p>Japan held only one CS during OP15, because the 26-27 season didn't start until 30 May 2026. Collected on <span id="collected">12 December 2026</span>.</p>
   </details>
+
+  <dialog class="op-leader" id="leader" aria-labelledby="lv-name">
+    <div class="lv" data-draw="leaderview"></div>
+  </dialog>
 </div>
 
 <script>
@@ -394,7 +566,8 @@ dash.calc('summary', {
     const {st} = OP.tally(evs, entries);
     let decks = 0;
     for (const s of st.values()) decks += s.decks;
-    return [{events: evs.size, decks, leaders: st.size, winners: [...st.values()].filter((s) => s.wins > 0).length}];
+    const dates = [...evs.values()].map((e) => e.date).sort();
+    return [{events: evs.size, decks, leaders: st.size, winners: [...st.values()].filter((s) => s.wins > 0).length, first: dates[0] || '', last: dates[dates.length - 1] || ''}];
   },
 });
 
@@ -495,7 +668,7 @@ dash.calc('jpWest', {
         const winners = [...won.values()].filter((s) => s.wins).sort((a, b) => b.wins - a.wins);
         rest = winners.length ? 'Only winners known: ' + winners.map((s) => `${s.leader_name} (${s.colors}) ×${s.wins}`).join(', ') : '';
       }
-      return {n: evs.size, total, lead, lshare, rest, id, colors, name: ranked.length ? ranked[0].s.leader_name : ''};
+      return {n: evs.size, sn: share.size, total, lead, lshare, rest, id, colors, name: ranked.length ? ranked[0].s.leader_name : ''};
     };
     const formats = [...new Set([...all.values()].map((e) => e.format).filter(Boolean))].sort((a, b) => OP.fmtNum(a) - OP.fmtNum(b));
     return formats.map((format) => {
@@ -504,7 +677,7 @@ dash.calc('jpWest', {
       const names = new Map();
       for (const e of all.values()) if (e.format === format && both.has(e.phase) && e.region === 'JP') names.set(e.phase, e.phase_name);
       const phases = [...names.values()];
-      return {format, phases: phases.join('; '), jp_total: jp.total, west_total: we.total, jp_events: jp.n, jp_lead: jp.lead, jp_id: jp.id, jp_name: jp.name, jp_colors: jp.colors, jp_share: jp.lshare, jp_rest: jp.rest,
+      return {format, phases: phases.join('; '), jp_total: jp.total, west_total: we.total, jp_events: jp.n, jp_sn: jp.sn, west_sn: we.sn, jp_lead: jp.lead, jp_id: jp.id, jp_name: jp.name, jp_colors: jp.colors, jp_share: jp.lshare, jp_rest: jp.rest,
         west_events: we.n, west_lead: we.lead, west_id: we.id, west_name: we.name, west_colors: we.colors, west_share: we.lshare, west_rest: we.rest};
     });
   },
@@ -563,86 +736,142 @@ dash.calc('runs', {
     return rows.sort((a, b) => b.share - a.share).slice(0, 15);
   },
 });
+dash.calc('leader', {
+  inputs: ['events', 'entries'],
+  title: 'One leader across formats',
+  description: 'For the leader in the URL: totals in the current scene and event level, and per format its share of top cuts overall, in Japan and in the West, with wins and top cuts. Also its latest top cuts.',
+  fn: (events, entries) => {
+    const p = dash.params();
+    if (!p.leader) return [];
+    let info = null;
+    for (const r of entries) if (r.leader === p.leader) { info = {name: r.leader_name, colors: r.colors}; break; }
+    if (!info) return [];
+    const evs = OP.pick(events, p, {ignoreFormat: true});
+    const groups = new Map();
+    for (const e of evs.values()) {
+      if (!e.format) continue;
+      let g = groups.get(e.format);
+      if (!g) { g = {all: new Map(), jp: new Map(), west: new Map()}; groups.set(e.format, g); }
+      g.all.set(e.event, e);
+      if (e.region === 'JP') g.jp.set(e.event, e);
+      else if (OP.WEST.includes(e.region)) g.west.set(e.event, e);
+    }
+    const mine = entries.filter((r) => r.leader === p.leader && evs.has(r.event));
+    const share = (m) => {
+      const full = new Map([...m].filter(([, e]) => Number(e.decks_known) >= 4));
+      let sum = 0;
+      for (const r of mine) if (full.has(r.event)) sum += 1 / Number(r.decks_known);
+      return {n: full.size, share: full.size ? Math.round(1000 * sum / full.size) / 10 : null};
+    };
+    const played = new Set(mine.map((r) => r.format));
+    const fmts = [...groups.keys()].sort((a, b) => OP.fmtNum(a) - OP.fmtNum(b));
+    const lo = fmts.findIndex((f) => played.has(f));
+    const hi = fmts.length - 1 - [...fmts].reverse().findIndex((f) => played.has(f));
+    const rows = lo < 0 ? [] : fmts.slice(lo, hi + 1).map((format) => {
+      const g = groups.get(format);
+      const here = mine.filter((r) => r.format === format);
+      const all = share(g.all), jp = share(g.jp), we = share(g.west);
+      return {format, events: g.all.size, n: all.n, share: all.share, decks: here.length,
+        wins: here.filter((r) => r.place === '1').length, jp_n: jp.n, jp_share: jp.share, west_n: we.n, west_share: we.share};
+    });
+    const total = share(evs);
+    const byEvent = new Map();
+    for (const r of mine) {
+      const x = byEvent.get(r.event);
+      const place = r.place ? Number(r.place) : null;
+      if (!x) byEvent.set(r.event, {date: r.date, region: r.region, event: r.event, ev: evs.get(r.event), best: place, n: 1});
+      else { x.n += 1; if (place && (!x.best || place < x.best)) x.best = place; }
+    }
+    const recent = [...byEvent.values()].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 12);
+    return [{leader: p.leader, ...info, rows, recent, share: total.share, decks: mine.length,
+      wins: mine.filter((r) => r.place === '1').length, top4: mine.filter((r) => r.place && Number(r.place) <= 4).length,
+      events: new Set(mine.map((r) => r.event)).size}];
+  },
+});
 </script>
 
 <script>
 {
   const SPRITE = 'img/leaders.webp';
+  const FACES = 'img/faces.webp';
   const SPRITE_IDS = ["EB01-001","EB02-010","EB03-001","EB04-001","EB05-010","OP01-001","OP01-002","OP01-003","OP01-031","OP01-060","OP01-061","OP02-001","OP02-002","OP02-025","OP02-049","OP02-071","OP02-072","OP02-093","OP03-001","OP03-021","OP03-022","OP03-040","OP03-076","OP03-077","OP03-099","OP04-001","OP04-019","OP04-039","OP04-040","OP04-058","OP05-001","OP05-002","OP05-022","OP05-041","OP05-060","OP05-098","OP06-021","OP06-022","OP06-042","OP06-080","OP07-019","OP07-038","OP07-059","OP07-079","OP07-097","OP08-002","OP08-021","OP08-058","OP08-098","OP09-001","OP09-022","OP09-042","OP09-061","OP09-062","OP09-081","OP10-001","OP10-003","OP10-022","OP10-042","OP10-099","OP11-001","OP11-040","OP11-041","OP11-062","OP12-001","OP12-020","OP12-040","OP12-041","OP12-061","OP12-081","OP13-001","OP13-002","OP13-003","OP13-004","OP13-079","OP13-100","OP14-001","OP14-020","OP14-040","OP14-041","OP14-060","OP14-079","OP14-080","OP15-002","OP15-058","OP15-098","OP16-001","OP16-022","OP16-041","OP16-060","OP16-079","OP16-080","OP17-001","OP17-039","OP17-058","OP17-079","OP17-099","OP18-021","OP18-060","OP18-079","P-117","PRB01-001","ST01-001","ST02-001","ST03-001","ST04-001","ST07-001","ST08-001","ST09-001","ST10-001","ST10-002","ST11-001","ST12-001","ST13-001","ST13-003","ST14-001","ST21-001","ST22-001","ST29-001","ST30-001"];
-  const SPRITE_COLS = 12, SPRITE_ROWS = 10;
+  const COLS = 12, ROWS = 10;
   const spriteAt = new Map(SPRITE_IDS.map((id, i) => [id, i]));
-  const CARD = {R: '#d64545', G: '#2f9e5b', U: '#3a78d1', P: '#8a4fc4', B: '#1e1e22', Y: '#d9ad21'};
-  const DOT = {...CARD, B: '#6b6c75'};
-  const PANEL = {
-    R: {c: '#b3262f', c2: '#e0474f', t: '#fff'},
-    B: {c: '#24252b', c2: '#45464f', t: '#fff'},
-    U: {c: '#1f5fae', c2: '#3f86d6', t: '#fff'},
-    G: {c: '#1d7a4c', c2: '#36a46a', t: '#fff'},
-    P: {c: '#6a2f97', c2: '#9353c4', t: '#fff'},
-    Y: {c: '#d4a11b', c2: '#f0c94a', t: '#1b1607'},
-  };
+  const DOT = {R: '#d64545', G: '#2f9e5b', U: '#3a78d1', P: '#8a4fc4', B: '#6b6c75', Y: '#d9ad21'};
+  // Darker label fills keep small white text above 4.5:1. Yellow takes dark text instead.
+  const LABEL = {R: ['#b3262f', '#fff'], B: ['var(--label-b)', '#fff'], U: ['#1f5fae', '#fff'], G: ['#1d7a4c', '#fff'], P: ['#6a2f97', '#fff'], Y: ['#d4a11b', '#1b1607']};
+  // Chart fills reuse the darker label colors so 12px labels stay above 4.5:1. Black lightens in dark mode to stay visible on the panel.
+  const CARD = {R: '#b3262f', G: '#1d7a4c', U: '#1f5fae', P: '#6a2f97', B: 'var(--card-b)', Y: '#d4a11b'};
+  const INK = {R: '#fff', G: '#fff', U: '#fff', P: '#fff', B: '#fff', Y: '#1b1607'};
+  const COLLECTED = (document.getElementById('collected') || {}).textContent || '';
+  const TIER_TEXT = {tc: 'regionals, CS, finals and Treasure Cups', main: 'regionals, CS and finals', finals: 'finals and Worlds', tconly: 'Treasure Cups only'};
+  const LEVEL = {regional: 'Regional', cs: 'CS', finals: 'Finals', worlds: 'Worlds', tc: 'Treasure Cup'};
   let boardAll = false;
   let eventsAll = false;
-  let sortKey = 'wins';
+  let sortKey = 'share';
+  let find = '';
   const pct = (v) => (v == null || v === '' ? '' : `${Number(v).toFixed(1)}%`);
   const nf = d3.format(',');
   const year = (s) => String(s || '').slice(0, 4);
   const fmtDate = d3.utcFormat('%-d %b %Y');
+  const fmtMonth = d3.utcFormat('%B %Y');
   const date = (s) => (s ? fmtDate(new Date(s + 'T00:00:00Z')) : '');
+  const month = (s) => (s ? fmtMonth(new Date(s + 'T00:00:00Z')) : '');
   const notOk = (d) => d.status !== 'ok';
-  const statusText = (d) => (d.status === 'error' ? 'This part failed to load.' : 'Loading…');
+  const statusText = (d) => (d.status === 'error' ? 'The data failed to load. Reload the page to try again.' : 'Loading…');
+  const ordinal = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : {1: 'st', 2: 'nd', 3: 'rd'}[n % 10] || 'th');
+  const plural = (n, w) => `${nf(n)} ${w}${n === 1 ? '' : 's'}`;
+  const el = (tag, cls, text) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  };
 
-  function cardArt(el, id) {
+  function faceArt(node, id, size) {
     const i = spriteAt.get(id);
     if (i == null) return;
-    el.style.backgroundImage = `url(${SPRITE})`;
-    el.style.backgroundPosition = `${(100 * (i % SPRITE_COLS)) / (SPRITE_COLS - 1)}% ${(100 * Math.floor(i / SPRITE_COLS)) / (SPRITE_ROWS - 1)}%`;
+    node.style.backgroundImage = `url(${FACES})`;
+    node.style.backgroundSize = `${size * COLS}px ${size * ROWS}px`;
+    node.style.backgroundPosition = `${-(i % COLS) * size}px ${-Math.floor(i / COLS) * size}px`;
   }
-  function faceArt(el, id, size) {
+  function cardArt(node, id) {
     const i = spriteAt.get(id);
     if (i == null) return;
-    const w = size * 2.1, h = w * 251 / 180;
-    el.style.backgroundImage = `url(${SPRITE})`;
-    el.style.backgroundSize = `${w * SPRITE_COLS}px ${h * SPRITE_ROWS}px`;
-    el.style.backgroundPosition = `${-((i % SPRITE_COLS) * w + (w - size) / 2)}px ${-(Math.floor(i / SPRITE_COLS) * h + h * 0.1)}px`;
+    node.style.backgroundImage = `url(${SPRITE})`;
+    node.style.backgroundPosition = `${(100 * (i % COLS)) / (COLS - 1)}% ${(100 * Math.floor(i / COLS)) / (ROWS - 1)}%`;
   }
-  function dots(td, colors) {
-    for (const c of String(colors || '').split('/')) {
-      if (!DOT[c]) continue;
-      const s = document.createElement('span');
-      s.className = 'op-dot';
+  function dots(node, colors) {
+    const cs = String(colors || '').split('/').filter((c) => DOT[c]);
+    for (const c of cs) {
+      const s = el('span', 'op-dot');
       s.style.background = DOT[c];
-      td.append(s);
+      s.setAttribute('aria-hidden', 'true');
+      node.append(s);
     }
+    if (cs.length) node.append(el('span', 'op-sr', cs.map((c) => OP.COLORS[c]).join(' and ')));
   }
-  function leaderCell(tr, r, thumb) {
+  function leaderLink(id, cls) {
+    const a = el('a', cls);
+    a.href = dash.link({leader: id});
+    a.dataset.leader = id;
+    return a;
+  }
+  function leaderCell(tr, r) {
     const td = tr.insertCell();
     td.className = 'l';
-    if (thumb) {
-      const wrap = document.createElement('div');
-      wrap.className = 'op-lead';
-      const t = document.createElement('span');
-      t.className = 'op-thumb';
-      t.style.setProperty('--ring', DOT[String(r.colors).split('/')[0]] || '#888');
-      faceArt(t, r.leader, 38);
-      const txt = document.createElement('div');
-      txt.append(r.leader_name);
-      const id = document.createElement('div');
-      id.className = 'op-muted';
-      id.style.fontSize = '13px';
-      dots(id, r.colors);
-      id.append(' ' + r.leader);
-      txt.append(id);
-      wrap.append(t, txt);
-      td.append(wrap);
-      return td;
-    }
-    dots(td, r.colors);
-    td.append(' ' + r.leader_name);
-    const id = document.createElement('span');
-    id.className = 'op-id';
-    id.textContent = r.leader;
-    td.append(id);
+    const a = leaderLink(r.leader, 'op-lead');
+    const t = el('span', 'op-thumb');
+    t.style.setProperty('--ring', DOT[String(r.colors).split('/')[0]] || '#888');
+    faceArt(t, r.leader, 38);
+    const txt = el('span');
+    txt.append(el('span', 'op-ln', r.leader_name));
+    const meta = el('span', 'op-meta');
+    dots(meta, r.colors);
+    meta.append(' ' + r.leader);
+    txt.append(meta);
+    a.append(t, txt);
+    td.append(a);
     return td;
   }
   function cell(tr, text, cls) {
@@ -658,34 +887,91 @@ dash.calc('runs', {
     td.className = 'l op-muted';
     td.textContent = text;
   }
-
-  for (const [id, key] of [['f-scene', 'scene'], ['f-tiers', 'tiers'], ['f-pool', 'pool']]) {
-    document.querySelectorAll('#' + id).forEach((sel) => {
-      sel.addEventListener('change', () => dash.setParams({[key]: sel.value}));
-    });
+  function scopeText(ignore) {
+    const p = dash.params();
+    const parts = [];
+    if (ignore.includes('scene')) parts.push('Japan and the West');
+    else {
+      const o = document.querySelector(`#f-scene option[value="${p.scene || 'all'}"]`);
+      parts.push(o ? o.textContent.replace(', all regions', '') : 'Everywhere');
+    }
+    parts.push(TIER_TEXT[p.tiers] || TIER_TEXT.tc);
+    if (ignore.includes('format') || !p.format) parts.push(p.format ? `every format, for comparison with ${p.format}` : 'every format');
+    else {
+      const ph = document.querySelector('[data-draw="f-phase"] select');
+      const o = p.phase && ph ? ph.selectedOptions[0] : null;
+      parts.push(o ? `${p.format}, ${o.textContent.replace(/ \(\d+\)$/, '')}` : p.format);
+    }
+    return parts.join(' · ');
   }
-  document.querySelectorAll('#f-sort').forEach((sel) => {
-    sel.addEventListener('change', () => { sortKey = sel.value; dash.draw('board'); });
+
+  document.querySelectorAll('#f-scene, #f-tiers, #f-pool').forEach((sel) => {
+    const key = {'f-scene': 'scene', 'f-tiers': 'tiers', 'f-pool': 'pool'}[sel.id];
+    sel.addEventListener('change', () => dash.setParams({[key]: sel.value}));
   });
-  document.querySelectorAll('#board-more').forEach((b) => {
-    b.addEventListener('click', () => {
-      boardAll = !boardAll;
-      b.textContent = boardAll ? 'Show the top 20' : 'Show all leaders';
-      dash.draw('board');
-    });
+  document.getElementById('f-toggle').addEventListener('click', (ev) => {
+    const open = head.classList.toggle('is-open');
+    ev.currentTarget.setAttribute('aria-expanded', String(open));
   });
-  document.querySelectorAll('#events-more').forEach((b) => {
-    b.addEventListener('click', () => {
-      eventsAll = !eventsAll;
-      b.textContent = eventsAll ? 'Show the latest 60' : 'Show all events';
-      dash.draw('eventlist');
-    });
+  document.getElementById('f-reset').addEventListener('click', () => {
+    const d = dash.defaults();
+    dash.setParams({scene: d.scene, tiers: d.tiers, format: null, phase: null, pool: d.pool});
   });
+  document.getElementById('f-find').addEventListener('input', (ev) => {
+    find = ev.target.value.trim().toLowerCase();
+    dash.draw('board');
+  });
+  document.querySelectorAll('#board-t th[data-sort] button').forEach((b) => {
+    b.addEventListener('click', () => { sortKey = b.parentElement.dataset.sort; dash.draw('board'); });
+  });
+  document.getElementById('board-more').addEventListener('click', (ev) => {
+    boardAll = !boardAll;
+    ev.target.textContent = boardAll ? 'Show the top 20' : 'Show all leaders';
+    dash.draw('board');
+  });
+  document.getElementById('events-more').addEventListener('click', (ev) => {
+    eventsAll = !eventsAll;
+    ev.target.textContent = eventsAll ? 'Show the latest 60' : 'Show all events';
+    dash.draw('eventlist');
+  });
+  document.addEventListener('click', (ev) => {
+    const a = ev.target.closest('a[data-leader]');
+    if (!a || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button !== 0) return;
+    ev.preventDefault();
+    dash.setParams({leader: a.dataset.leader});
+  });
+
+  const dialog = document.getElementById('leader');
+  dialog.addEventListener('close', () => { if (dash.params().leader) dash.setParams({leader: null}); });
+  dialog.addEventListener('click', (ev) => { if (ev.target === dialog) dialog.close(); });
+
+  const head = document.querySelector('.op-head');
+  const setHeadH = () => document.documentElement.style.setProperty('--head-h', head.offsetHeight + 'px');
+  new ResizeObserver(setHeadH).observe(head);
+  const navLinks = [...document.querySelectorAll('.op-nav a')];
+  const seen = new Map();
+  const io = new IntersectionObserver((list) => {
+    for (const e of list) seen.set(e.target.id, e.isIntersecting);
+    const on = navLinks.find((a) => seen.get(a.hash.slice(1)));
+    navLinks.forEach((a) => a.setAttribute('aria-current', String(a === on)));
+  }, {rootMargin: '-30% 0px -60% 0px'});
+  navLinks.forEach((a) => { const t = document.getElementById(a.hash.slice(1)); if (t) io.observe(t); });
+
   dash.onData(() => {
     const p = dash.params();
-    document.querySelectorAll('#f-scene').forEach((s) => { if (document.activeElement !== s) s.value = p.scene || 'all'; });
-    document.querySelectorAll('#f-tiers').forEach((s) => { if (document.activeElement !== s) s.value = p.tiers || 'tc'; });
-    document.querySelectorAll('#f-pool').forEach((s) => { if (document.activeElement !== s) s.value = p.pool || 'same'; });
+    const d = dash.defaults();
+    const set = (id, v) => { const s = document.getElementById(id); if (document.activeElement !== s) s.value = v; };
+    set('f-scene', p.scene || 'all');
+    set('f-tiers', p.tiers || 'tc');
+    set('f-pool', p.pool || 'same');
+    const changed = !(p.scene === d.scene && p.tiers === d.tiers && !p.format && p.pool === d.pool);
+    document.getElementById('f-reset').hidden = !changed;
+    document.getElementById('f-toggle').toggleAttribute('data-on', changed);
+    document.getElementById('img-dl').href = `img/top-cuts-by-color-${p.tiers || 'tc'}.jpg`;
+    document.querySelectorAll('#board-t th[data-sort]').forEach((th) => {
+      if (th.dataset.sort === sortKey) th.setAttribute('aria-sort', 'descending');
+      else th.removeAttribute('aria-sort');
+    });
   });
 
   dash.draw('f-format', (sel) => {
@@ -696,10 +982,9 @@ dash.calc('runs', {
     sel.onchange = () => dash.setParams({format: sel.value || null, phase: null});
   });
 
-  dash.draw('f-phase', (label) => {
+  function phaseGroups() {
     const d = dash.data('events');
     const p = dash.params();
-    const sel = label.querySelector('select');
     const evs = d.status === 'ok' && p.format ? [...OP.pick(d.data, {...p, phase: ''}).values()] : [];
     const ph = new Map();
     for (const e of evs) {
@@ -715,13 +1000,21 @@ dash.calc('runs', {
       ['Japan and Asia', (x) => x.jp && !x.west, (x) => `${x.jp.name} · ${x.jp.dates}`],
       ['The West', (x) => x.west && !x.jp, (x) => `${x.west.name} · ${x.west.dates}`]];
     const keys = [...ph.keys()].sort((a, b) => ph.get(a).first.localeCompare(ph.get(b).first));
-    const used = groups.filter(([, f]) => keys.some((k) => f(ph.get(k))));
-    const opts = (f, nm) => keys.filter((k) => f(ph.get(k))).map((k) => new Option(`${nm(ph.get(k))} (${ph.get(k).n})`, k));
-    sel.replaceChildren(new Option('Whole format', ''), ...used.flatMap(([g, f, nm]) => {
-      if (used.length === 1) return opts(f, nm);
+    const used = groups.filter(([, f]) => keys.some((k) => f(ph.get(k))))
+      .map(([g, f, nm]) => [g, keys.filter((k) => f(ph.get(k))).map((k) => ({key: k, name: nm(ph.get(k)), n: ph.get(k).n}))]);
+    return {keys, used};
+  }
+
+  dash.draw('f-phase', (label) => {
+    const p = dash.params();
+    const sel = label.querySelector('select');
+    const {keys, used} = phaseGroups();
+    const opts = (list) => list.map((x) => new Option(`${x.name} (${x.n})`, x.key));
+    sel.replaceChildren(new Option('Whole format', ''), ...used.flatMap(([g, list]) => {
+      if (used.length === 1) return opts(list);
       const og = document.createElement('optgroup');
       og.label = g;
-      og.append(...opts(f, nm));
+      og.append(...opts(list));
       return [og];
     }));
     label.hidden = keys.length < 2 && !p.phase;
@@ -729,128 +1022,283 @@ dash.calc('runs', {
     sel.onchange = () => dash.setParams({phase: sel.value || null});
   });
 
-  dash.draw('headline', (el) => {
+  dash.draw('scope-head', (node) => {
+    const d = dash.data('summary');
+    node.replaceChildren();
+    if (notOk(d) || !d.data.length) { node.textContent = `Data to ${COLLECTED}`; return; }
+    const s = d.data[0];
+    node.append(el('b', null, plural(s.events, 'event')), ` · data to ${COLLECTED}`);
+  });
+  dash.draw('scope', (node) => { node.textContent = scopeText((node.dataset.ignore || '').split(',')); });
+
+  dash.draw('headline', (node) => {
+    const p = dash.params();
+    if (p.format) {
+      const b = dash.data('board');
+      if (notOk(b) || !b.data.length) return;
+      const top = [...b.data].sort((x, y) => y.share - x.share)[0];
+      if (top.share) node.textContent = `${top.leader_name} took the biggest share of ${p.format} top cuts, ${Math.round(top.share)}%`;
+      return;
+    }
     const d = dash.data('colors');
     if (notOk(d) || !d.data.length || !d.data[0].share) return;
     const [a, b] = d.data;
-    const lower = (s) => s.toLowerCase();
     if (b && a.share - b.share < 1.5) {
-      el.textContent = `${a.name} and ${lower(b.name)} leaders took the most top cuts, about ${Math.round((a.share + b.share) / 2)}% each`;
+      node.textContent = `${a.name} and ${b.name.toLowerCase()} leaders took the most top cuts, about ${Math.round((a.share + b.share) / 2)}% each`;
     } else {
-      el.textContent = `${a.name} leaders took the most top cuts, ${Math.round(a.share)}%`;
+      node.textContent = `${a.name} leaders took the most top cuts, ${Math.round(a.share)}%`;
     }
   });
 
-  const one = (id, field, f) => (el) => {
-    const d = dash.data(id);
-    if (notOk(d) || !d.data.length) { el.textContent = '…'; return; }
-    el.textContent = f(d.data[0][field], d.data);
-  };
-  dash.draw('t-events', one('summary', 'events', nf));
-  dash.draw('t-decks', one('summary', 'decks', nf));
-  dash.draw('t-leaders', one('summary', 'leaders', nf));
-  dash.draw('t-winner', one('board', 'leader_name', (v, rows) => `${v} (${rows[0].leader})`));
-  dash.draw('t-wins', one('board', 'wins', nf));
+  dash.draw('lede', (node) => {
+    const d = dash.data('summary');
+    if (notOk(d)) { node.textContent = statusText(d); return; }
+    const s = d.data[0];
+    if (!s.events) { node.textContent = 'No events match these filters. Pick another region, level or format, or reset the filters.'; return; }
+    const range = month(s.first) === month(s.last) ? `in ${month(s.first)}` : `from ${month(s.first)} to ${month(s.last)}`;
+    let t = `${plural(s.events, 'event')} ${range}, with ${nf(s.decks)} top-cut decks from ${plural(s.leaders, 'leader')}.`;
+    if (s.events < 10) t += ' With this few events, one result moves the numbers a lot.';
+    node.textContent = t;
+  });
 
-  dash.draw('colorboard', (el) => {
+  dash.draw('formatview', (box) => {
+    const p = dash.params();
+    const rows = document.getElementById('colorrows');
+    rows.hidden = !!p.format;
+    box.hidden = !p.format;
+    if (!p.format) { box.replaceChildren(); return; }
+    const b = dash.data('board');
+    const c = dash.data('colors');
+    box.replaceChildren();
+
+    const {used} = phaseGroups();
+    const flat = used.flatMap(([g, list]) => list.map((x) => ({...x, name: used.length > 1 && g !== 'Both' ? `${g === 'The West' ? 'West' : 'Japan'}: ${x.name}` : x.name})));
+    if (flat.length > 1 || p.phase) {
+      const tabs = el('div', 'fv-tabs');
+      tabs.setAttribute('role', 'group');
+      tabs.setAttribute('aria-label', 'Phase');
+      for (const t of [{key: '', name: 'Whole format', n: null}, ...flat]) {
+        const bt = el('button', 'fv-tab', t.name);
+        bt.type = 'button';
+        if (t.n != null) bt.append(' ', el('span', null, String(t.n)));
+        bt.setAttribute('aria-pressed', String((p.phase || '') === t.key));
+        bt.addEventListener('click', () => dash.setParams({phase: t.key || null}));
+        tabs.append(bt);
+      }
+      box.append(tabs);
+    }
+
+    if (notOk(b) || notOk(c)) { box.append(el('p', 'op-muted', statusText(notOk(b) ? b : c))); return; }
+    const ranked = [...b.data].filter((r) => r.share > 0).sort((x, y) => y.share - x.share);
+    if (!ranked.length) { box.append(el('p', 'op-muted', 'No event in this view names 4 or more top-cut decks, so there is no share to show. The event list below still has them.')); return; }
+
+    const cs = c.data.filter((r) => r.share > 0);
+    const strip = el('div', 'fv-strip');
+    strip.setAttribute('aria-hidden', 'true');
+    const cols = el('p', 'fv-cols');
+    for (const r of cs) {
+      const i = el('i');
+      i.style.flex = String(r.share);
+      i.style.background = CARD[r.color];
+      strip.append(i);
+      const t = el('span');
+      t.append(`${r.name} `, el('b', null, pct(r.share)));
+      cols.append(t);
+    }
+    box.append(strip, cols);
+
+    const top = ranked.slice(0, 10);
+    const restShare = Math.max(0, 100 - top.reduce((a, r) => a + r.share, 0));
+    const restN = ranked.length - top.length + b.data.filter((r) => !r.share).length;
+    const slices = [...top.map((r) => ({...r})), ...(restShare >= 0.5 ? [{leader: 'other', leader_name: 'Everyone else', colors: '', share: restShare}] : [])];
+
+    const body = el('div', 'fv-body');
+    const pie = el('div', 'fv-pie');
+    const list = el('ol', 'fv-list op-panel');
+    body.append(pie, list);
+    box.append(body);
+
+    const W = pie.clientWidth || 600;
+    // Below 560px the faces can't fit around the ring, and the list under it shows them.
+    const bare = W < 560;
+    const R = bare ? Math.min(160, W / 2 - 8) : Math.min(212, W / 2 - 76);
+    const r0 = R * 0.67;
+    const H = 2 * R + (bare ? 16 : 120);
+    const cx = W / 2, cy = H / 2;
+    const svg = d3.select(pie).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+      .attr('role', 'img').attr('aria-label', `Share of ${p.format} top cuts by leader: ` + slices.map((x) => `${x.leader_name} ${pct(x.share)}`).join(', '));
+    const g = svg.append('g').attr('transform', `translate(${cx},${cy})`);
+    const arcs = d3.pie().sort(null).value((x) => x.share).padAngle(0.012)(slices);
+    const mid = (R + r0) / 2;
+    for (const a of arcs) {
+      const colors = String(a.data.colors || '').split('/').filter((k) => CARD[k]);
+      const fill = (k) => (k ? CARD[k] : 'var(--line)');
+      // A two-color leader's slice is split into an inner and an outer half.
+      if (colors.length > 1) {
+        g.append('path').attr('d', d3.arc().innerRadius(r0).outerRadius(mid)(a)).style('fill', fill(colors[0]));
+        g.append('path').attr('d', d3.arc().innerRadius(mid).outerRadius(R)(a)).style('fill', fill(colors[1]));
+      } else {
+        g.append('path').attr('d', d3.arc().innerRadius(r0).outerRadius(R)(a)).style('fill', fill(colors[0]));
+      }
+    }
+    g.append('text').attr('text-anchor', 'middle').attr('y', -4).style('font-size', '28px').style('font-weight', 700).style('fill', 'var(--fg)')
+      .text(nf(dash.data('summary').data[0]?.events || 0));
+    g.append('text').attr('text-anchor', 'middle').attr('y', 18).style('font-size', '13px').style('fill', 'var(--muted)').text('events');
+    g.append('text').attr('text-anchor', 'middle').attr('y', 38).style('font-size', '13px').style('fill', 'var(--muted)')
+      .text(`${nf(dash.data('summary').data[0]?.decks || 0)} top-cut decks`);
+
+    // Faces sit at each slice's middle angle, pushed apart vertically on each side so small slices don't collide.
+    const labels = bare ? [] : arcs.map((a) => {
+      const ang = (a.startAngle + a.endAngle) / 2;
+      const size = a.data.leader === 'other' ? 0 : Math.round(40 + 16 * Math.min(1, a.data.share / 25));
+      return {a, ang, size, side: Math.sin(ang) >= 0 ? 1 : -1, y: -Math.cos(ang) * (R + 36)};
+    });
+    for (const side of [1, -1]) {
+      const ls = labels.filter((l) => l.side === side).sort((x, y) => x.y - y.y);
+      for (let i = 1; i < ls.length; i++) {
+        const gap = (ls[i - 1].size + ls[i].size) / 2 + 6 || 22;
+        if (ls[i].y - ls[i - 1].y < gap) ls[i].y = ls[i - 1].y + gap;
+      }
+    }
+    for (const l of labels) {
+      const rr = R + 36;
+      const x = Math.sqrt(Math.max(0, rr * rr - l.y * l.y)) * l.side || l.side * 8;
+      const ex = Math.sin(l.ang) * (R + 2), ey = -Math.cos(l.ang) * (R + 2);
+      g.append('line').attr('x1', ex).attr('y1', ey).attr('x2', x - l.side * (l.size / 2 + 2)).attr('y2', l.y).style('stroke', 'var(--chart-grid)');
+      if (l.a.data.leader === 'other') {
+        g.append('text').attr('x', x).attr('y', l.y + 4).attr('text-anchor', l.side > 0 ? 'start' : 'end').style('font-size', '13px').style('fill', 'var(--muted)')
+          .text(`Everyone else ${pct(l.a.data.share)}`);
+        continue;
+      }
+      const f = leaderLink(l.a.data.leader, 'fv-face');
+      f.style.width = f.style.height = l.size + 'px';
+      f.style.left = cx + x + 'px';
+      f.style.top = cy + l.y + 'px';
+      f.style.setProperty('--ring', DOT[String(l.a.data.colors).split('/')[0]] || '#888');
+      f.setAttribute('aria-label', `${l.a.data.leader_name} ${l.a.data.leader}, ${pct(l.a.data.share)}`);
+      faceArt(f, l.a.data.leader, l.size);
+      const t = el('span', null, pct(l.a.data.share));
+      t.style[l.side > 0 ? 'left' : 'right'] = `calc(100% + 8px)`;
+      f.append(t);
+      pie.append(f);
+    }
+
+    top.forEach((r, i) => {
+      const li = el('li');
+      const a = leaderLink(r.leader);
+      const f = el('span', 'f');
+      f.style.setProperty('--ring', DOT[String(r.colors).split('/')[0]] || '#888');
+      faceArt(f, r.leader, 40);
+      const nm = el('span', 'nm');
+      nm.append(el('span', null, r.leader_name));
+      const meta = el('span', 'op-meta');
+      meta.append(r.leader + ' ');
+      dots(meta, r.colors);
+      nm.append(meta);
+      const sw = el('span', 'fv-sw');
+      const cl = String(r.colors).split('/').filter((k) => CARD[k]);
+      sw.style.setProperty('--sw', cl.length > 1 ? `linear-gradient(${CARD[cl[0]]} 50%, ${CARD[cl[1]]} 50%)` : CARD[cl[0]] || 'var(--line)');
+      a.append(el('span', 'n', i + 1), f, nm, sw, el('span', 'v', pct(r.share)), el('span', 'w', plural(r.wins, 'win')));
+      li.append(a);
+      list.append(li);
+    });
+    if (restShare >= 0.5) {
+      const li = el('li');
+      const d = el('div', 'fv-rest');
+      const f = el('span', 'f');
+      f.style.background = 'var(--line)';
+      f.style.setProperty('--ring', 'transparent');
+      const nm = el('span', 'nm');
+      nm.append(el('span', null, 'Everyone else'), el('span', 'op-meta', plural(restN, 'more leader')));
+      const sw = el('span', 'fv-sw');
+      sw.style.setProperty('--sw', 'var(--line)');
+      d.append(el('span'), f, nm, sw, el('span', 'v', pct(restShare)), el('span'));
+      li.append(d);
+      list.append(li);
+    }
+  });
+
+  dash.draw('colorboard', (list) => {
     const c = dash.data('colors');
     const l = dash.data('colorLeaders');
-    el.replaceChildren();
-    if (notOk(c) || notOk(l)) {
-      const p = document.createElement('p');
-      p.className = 'cg-empty';
-      p.textContent = statusText(notOk(c) ? c : l);
-      el.append(p);
-      return;
-    }
-    if (!c.data.some((r) => r.share > 0)) {
-      const p = document.createElement('p');
-      p.className = 'cg-empty';
-      p.textContent = 'No events match these filters.';
-      el.append(p);
-      return;
-    }
+    list.replaceChildren();
+    if (notOk(c) || notOk(l)) { list.append(el('li', 'tr-empty', statusText(notOk(c) ? c : l))); return; }
+    if (!c.data.some((r) => r.share > 0)) { list.append(el('li', 'tr-empty', 'No events match these filters.')); return; }
+    const narrow = window.matchMedia('(max-width: 760px)').matches;
+    const all = l.data.map((s) => s.decks);
+    const lo = Math.min(...all), hi = Math.max(...all);
+    // Tiles never grow past their column, so they can't overlap at mid widths.
+    const col = (list.clientWidth - 170 - 28 - 5 * 8) / 6 - 4;
+    const big = narrow ? 96 : Math.max(56, Math.min(112, Math.floor(col)));
+    const small = narrow ? 72 : Math.round(big * 0.6);
+    const size = (n) => Math.round(hi === lo ? big : small + (big - small) * (n - lo) / (hi - lo));
     for (const r of c.data) {
-      const pal = PANEL[r.color];
-      const row = document.createElement('div');
-      row.className = 'cg-row';
-      row.setAttribute('role', 'listitem');
-      row.style.setProperty('--c', pal.c);
-      row.style.setProperty('--c2', pal.c2);
-      row.style.setProperty('--t', pal.t);
-
-      const head = document.createElement('div');
-      head.className = 'cg-head';
-      const rank = document.createElement('span');
-      rank.className = 'cg-rank';
-      rank.setAttribute('aria-hidden', 'true');
-      rank.textContent = r.rank;
-      const name = document.createElement('span');
-      name.className = 'cg-name';
-      name.textContent = r.name;
-      const big = document.createElement('span');
-      big.className = 'cg-pct';
-      big.textContent = pct(r.share);
-      const led = document.createElement('span');
-      led.className = 'cg-led';
-      led.textContent = r.formats_led === 1 ? 'Led 1 format' : `Led ${r.formats_led} formats`;
-      head.append(rank, name, big, led);
-      if (r.led) {
-        const f = document.createElement('span');
-        f.className = 'cg-fmts';
-        f.textContent = r.led;
-        head.append(f);
+      const [bg, fg] = LABEL[r.color];
+      const row = el('li', 'tr-row');
+      const lab = el('div', 'tr-lab' + (r.color === 'B' ? ' is-b' : ''));
+      lab.style.setProperty('--c', bg);
+      lab.style.setProperty('--t', fg);
+      lab.append(el('span', 'tr-name', r.name), el('span', 'tr-pct', pct(r.share)));
+      lab.append(el('span', 'tr-led', r.formats_led ? `Led ${plural(r.formats_led, 'format')}: ${r.led.split(', ').join(' ')}` : 'Led no format'));
+      const strip = el('div', 'tr-strip');
+      const mine = l.data.filter((x) => x.color === r.color);
+      for (const s of mine) {
+        const a = leaderLink(s.leader, 'tr-tile');
+        a.setAttribute('aria-label', `${s.leader_name} ${s.leader}: ${s.decks} top cuts, ${s.wins} wins`);
+        const f = el('span', 'tr-face');
+        const px = size(s.decks);
+        f.style.width = f.style.height = px + 'px';
+        faceArt(f, s.leader, px);
+        const nums = el('span', 'tr-num');
+        const cuts = el('span');
+        cuts.append(el('b', null, nf(s.decks)), ` ${s.decks === 1 ? 'cut' : 'cuts'}`);
+        nums.append(cuts, ' · ', el('span', null, plural(s.wins, 'win')));
+        a.append(f, el('span', 'tr-who', OP.short(s.leader_name)), el('span', 'tr-id', s.leader), nums);
+        strip.append(a);
       }
-
-      const cards = document.createElement('div');
-      cards.className = 'cg-cards';
-      for (const s of l.data.filter((x) => x.color === r.color)) {
-        const card = document.createElement('div');
-        card.className = 'cg-card';
-        card.dataset.key = s.key;
-        card.title = `${s.leader_name} ${s.leader}: ${s.decks} top cuts, ${s.wins} wins`;
-        const img = document.createElement('div');
-        img.className = 'cg-img';
-        img.setAttribute('role', 'img');
-        img.setAttribute('aria-label', `${s.leader_name} ${s.leader}`);
-        cardArt(img, s.leader);
-        const cut = document.createElement('div');
-        cut.className = 'cg-cut';
-        cut.textContent = `${nf(s.decks)} top cuts`;
-        const who = document.createElement('div');
-        who.className = 'cg-who';
-        const b = document.createElement('b');
-        b.textContent = OP.short(s.leader_name);
-        const id = document.createElement('span');
-        id.textContent = ' ' + s.leader;
-        who.append(b, id);
-        const won = document.createElement('div');
-        won.className = 'cg-who';
-        won.textContent = s.wins === 1 ? '1 win' : `${s.wins} wins`;
-        card.append(img, cut, who, won);
-        cards.append(card);
-      }
-      row.append(head, cards);
-      el.append(row);
+      if (!mine.length) strip.append(el('span', 'op-muted', 'No top cuts in this view.'));
+      row.append(lab, strip);
+      list.append(row);
     }
+  });
+
+  dash.draw('top5', (list) => {
+    const d = dash.data('board');
+    list.replaceChildren();
+    if (notOk(d) || !d.data.length) return;
+    [...d.data].sort((a, b) => b.share - a.share).slice(0, 5).forEach((r, i) => {
+      const li = el('li');
+      const a = leaderLink(r.leader);
+      const f = el('span', 'f');
+      f.style.setProperty('--ring', DOT[String(r.colors).split('/')[0]] || '#888');
+      faceArt(f, r.leader, 44);
+      const nm = el('span', 'nm', r.leader_name);
+      nm.append(el('span', null, r.leader));
+      a.append(el('span', 'n', i + 1), f, nm, el('span', 'v', pct(r.share)));
+      li.append(a);
+      list.append(li);
+    });
   });
 
   dash.draw('board', (tbody) => {
     const d = dash.data('board');
     if (notOk(d)) return message(tbody, 8, statusText(d));
     if (!d.data.length) return message(tbody, 8, 'No events match these filters.');
-    const rows = [...d.data].sort((a, b) => (b[sortKey] - a[sortKey]) || (b.wins - a.wins) || (b.share - a.share));
+    let rows = [...d.data].sort((a, b) => (b[sortKey] - a[sortKey]) || (b.share - a.share) || (b.wins - a.wins));
+    rows = rows.map((r, i) => ({...r, rank: i + 1}));
+    if (find) rows = rows.filter((r) => `${r.leader_name} ${r.leader}`.toLowerCase().includes(find));
+    if (!rows.length) return message(tbody, 8, `No leader matches "${find}".`);
     tbody.replaceChildren();
-    rows.slice(0, boardAll ? rows.length : 20).forEach((r, i) => {
+    document.getElementById('board-more').hidden = !!find || d.data.length <= 20;
+    rows.slice(0, boardAll || find ? rows.length : 20).forEach((r) => {
       const tr = tbody.insertRow();
-      tr.dataset.key = r.leader;
-      cell(tr, i + 1, 'l op-muted');
-      leaderCell(tr, r, true);
+      cell(tr, r.rank, 'l op-muted');
+      leaderCell(tr, r);
+      cell(tr, pct(r.share), sortKey === 'share' ? 'big' : '');
       cell(tr, r.wins, sortKey === 'wins' ? 'big' : '');
       cell(tr, r.top4, sortKey === 'top4' ? 'big' : '');
-      cell(tr, r.top8, 'op-hide-s');
+      cell(tr, r.top8, 'op-hide-s' + (sortKey === 'top8' ? ' big' : ''));
       cell(tr, nf(r.decks), sortKey === 'decks' ? 'big' : '');
-      cell(tr, pct(r.share), sortKey === 'share' ? 'big' : '');
       const a = year(r.first), b = year(r.last);
       cell(tr, a === b ? a : `${a}–${b}`, 'l op-hide-s op-muted');
     });
@@ -860,52 +1308,56 @@ dash.calc('runs', {
     const d = dash.data('jpWest');
     if (notOk(d)) return message(tbody, 3, statusText(d));
     tbody.replaceChildren();
+    const folded = d.data.filter((r) => !r.jp_events && !r.west_events && (r.jp_total || r.west_total));
     for (const r of d.data) {
+      if (folded.includes(r)) continue;
       const tr = tbody.insertRow();
-      tr.dataset.key = r.format;
-      const f = cell(tr, r.format, 'l big');
-      f.style.paddingTop = '18px';
+      const f = cell(tr, r.format, 'l fmt');
       if (r.phases) f.title = 'Shared phases: ' + r.phases;
-      for (const k of ['jp', 'west']) {
+      for (const [k, side] of [['jp', 'Japan'], ['west', 'The West']]) {
         const td = tr.insertCell();
         td.className = 'l side';
-        const n = r[k + '_events'], total = r[k + '_total'];
-        const count = n === total ? `${n} ${n === 1 ? 'event' : 'events'}` : `${n} of ${total} events`;
-        if (!total) { td.className += ' op-muted'; td.textContent = 'No events'; continue; }
-        if (!n) {
-          td.className += ' op-muted';
-          td.textContent = `${total} ${total === 1 ? 'event' : 'events'}, none with the other side's card pool and ban list`;
-          continue;
-        }
+        td.append(el('span', 'side-h', side));
+        const n = r[k + '_events'], total = r[k + '_total'], sn = r[k + '_sn'];
+        const count = n === total ? plural(n, 'event') : `${n} of ${total} events in shared phases`;
+        if (!total) { td.append(el('span', 'op-muted', 'No events')); continue; }
+        if (!n) { td.append(el('span', 'op-muted', `${plural(total, 'event')}, none in a phase the other side played`)); continue; }
+        const thin = sn < 3;
         if (r[k + '_id']) {
-          const top = document.createElement('div');
-          top.className = 'top';
-          const t = document.createElement('span');
-          t.className = 'op-thumb';
+          const top = el('div', 'top' + (thin ? ' thin' : ''));
+          const a = leaderLink(r[k + '_id'], 'op-lead');
+          const t = el('span', 'op-thumb');
           t.style.setProperty('--ring', DOT[String(r[k + '_colors']).split('/')[0]] || '#888');
           faceArt(t, r[k + '_id'], 38);
-          const nm = document.createElement('div');
-          nm.append(r[k + '_name']);
-          const sub = document.createElement('div');
-          sub.className = 'op-muted';
-          sub.style.fontSize = '13px';
+          const nm = el('span');
+          nm.append(el('span', 'op-ln', r[k + '_name']));
+          const sub = el('span', 'op-meta');
           dots(sub, r[k + '_colors']);
-          sub.append(` ${r[k + '_id']} · ${count}`);
+          sub.append(` ${r[k + '_id']} · `);
+          sub.append(thin ? el('span', 'warn', count) : count);
           nm.append(sub);
-          const pc = document.createElement('span');
-          pc.className = 'pct';
-          pc.textContent = pct(r[k + '_share']);
-          top.append(t, nm, pc);
+          a.append(t, nm);
+          top.append(a, el('span', 'pct', pct(r[k + '_share'])));
           td.append(top);
         }
-        if (r[k + '_rest']) {
-          const nx = document.createElement('div');
-          nx.className = 'next';
-          nx.textContent = (r[k + '_id'] ? 'Then ' : `${count}. `) + r[k + '_rest'];
-          td.append(nx);
-        }
+        if (r[k + '_rest']) td.append(el('div', 'next', (r[k + '_id'] ? 'Then ' : `${count}. `) + r[k + '_rest']));
       }
     }
+  });
+
+  dash.draw('jpfold', (box) => {
+    const d = dash.data('jpWest');
+    box.replaceChildren();
+    if (notOk(d)) return;
+    const folded = d.data.filter((r) => !r.jp_events && !r.west_events && (r.jp_total || r.west_total));
+    if (!folded.length) return;
+    const wrap = el('div', 'op-folded');
+    wrap.append(`${folded.map((r) => r.format).join(', ')}: no phase that both sides played.`);
+    const b = el('button', 'op-btn', 'Compare whole formats');
+    b.type = 'button';
+    b.addEventListener('click', () => dash.setParams({pool: 'all'}));
+    wrap.append(b);
+    box.append(wrap);
   });
 
   dash.draw('gaps', (tbody) => {
@@ -915,7 +1367,6 @@ dash.calc('runs', {
     tbody.replaceChildren();
     for (const r of d.data) {
       const tr = tbody.insertRow();
-      tr.dataset.key = r.key;
       cell(tr, r.format, 'l');
       leaderCell(tr, r);
       cell(tr, pct(r.jp_share)); cell(tr, pct(r.west_share));
@@ -926,11 +1377,10 @@ dash.calc('runs', {
   dash.draw('runs', (tbody) => {
     const d = dash.data('runs');
     if (notOk(d)) return message(tbody, 5, statusText(d));
-    if (!d.data.length) return message(tbody, 5, 'No format has 3 or more full events in this view.');
+    if (!d.data.length) return message(tbody, 5, 'No format has 3 or more events with 4 or more known decks in this view.');
     tbody.replaceChildren();
     for (const r of d.data) {
       const tr = tbody.insertRow();
-      tr.dataset.key = r.key;
       cell(tr, r.format, 'l');
       leaderCell(tr, r);
       cell(tr, pct(r.share)); cell(tr, r.wins); cell(tr, r.events);
@@ -943,10 +1393,8 @@ dash.calc('runs', {
     const evs = [...OP.pick(d.data, dash.params()).values()].sort((a, b) => (a.date < b.date ? 1 : -1));
     if (!evs.length) return message(tbody, 9, 'No events match these filters.');
     tbody.replaceChildren();
-    const LEVEL = {regional: 'Regional', cs: 'CS', finals: 'Finals', worlds: 'Worlds', tc: 'Treasure Cup'};
     for (const e of evs.slice(0, eventsAll ? evs.length : 60)) {
       const tr = tbody.insertRow();
-      tr.dataset.key = e.event;
       cell(tr, date(e.date), 'l');
       cell(tr, e.region, 'l');
       cell(tr, LEVEL[e.tier] || e.tier, 'l');
@@ -954,13 +1402,18 @@ dash.calc('runs', {
       cell(tr, e.name + (e.conflict === 'yes' ? ' (sources disagree on the winner)' : ''), 'l w');
       cell(tr, e.players ? nf(Number(e.players)) : '');
       cell(tr, e.decks_known);
-      cell(tr, e.winner_name, 'l');
+      const w = tr.insertCell();
+      w.className = 'l';
+      if (e.winner) {
+        const a = leaderLink(e.winner);
+        a.textContent = e.winner_name;
+        w.append(a);
+      }
       const td = tr.insertCell();
       td.className = 'l';
       if (/^https?:\/\//.test(e.link || '')) {
-        const a = document.createElement('a');
+        const a = el('a', null, (e.sources || '').split(';')[0] || 'link');
         a.href = e.link; a.target = '_blank'; a.rel = 'noopener';
-        a.textContent = (e.sources || '').split(';')[0] || 'link';
         td.append(a);
       } else {
         td.textContent = e.sources || '';
@@ -969,100 +1422,235 @@ dash.calc('runs', {
   });
 
   dash.draw('formatchart', {
-    mount(el) {
-      const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', 'Top five leaders by top-cut share in each format');
-      const tip = d3.select(el).append('div').attr('class', 'op-tip').style('display', 'none');
-      const empty = d3.select(el).append('p').attr('class', 'op-sub').style('display', 'none');
+    mount(node) {
+      const svg = d3.select(node).append('svg').attr('role', 'group').attr('aria-label', 'Top five leaders by share of top cuts in each format');
+      const tip = d3.select(node).append('div').attr('class', 'op-tip').style('display', 'none');
+      const empty = d3.select(node).append('p').attr('class', 'op-muted').style('display', 'none');
       return {svg, tip, empty};
     },
-    update(el, {svg, tip, empty}) {
+    update(node, {svg, tip, empty}) {
       const d = dash.data('formatMeta');
       if (notOk(d) || !d.data.length) {
         svg.selectAll('*').remove();
         svg.attr('height', 0);
-        empty.style('display', null).text(notOk(d) ? statusText(d) : 'No format has 2 or more full events in this view.');
+        empty.style('display', null).text(notOk(d) ? statusText(d) : 'No format has 2 or more events with 4 or more known decks in this view.');
         return;
       }
       empty.style('display', 'none');
-      const W = el.clientWidth || 600;
+      const W = node.clientWidth - 28 || 600;
+      const sel = dash.params().format;
       const formats = [...new Set(d.data.map((r) => r.format))];
-      const rowH = 34, gap = 8, top = 24, left = 78;
+      const rowH = 38, gap = 8, top = 24, left = 78;
       const H = top + formats.length * (rowH + gap);
       svg.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
       svg.selectAll('*').remove();
       const x = d3.scaleLinear().domain([0, 100]).range([left, W - 4]);
       const defs = svg.append('defs');
-      const grid = svg.append('g');
+      const grid = svg.append('g').attr('aria-hidden', 'true');
       for (const t of [0, 25, 50, 75, 100]) {
-        grid.append('line').attr('x1', x(t)).attr('x2', x(t)).attr('y1', top - 6).attr('y2', H).style('stroke', 'var(--cds-chart-grid)');
+        grid.append('line').attr('x1', x(t)).attr('x2', x(t)).attr('y1', top - 6).attr('y2', H).style('stroke', 'var(--chart-grid)');
         grid.append('text').attr('x', x(t)).attr('y', top - 10).attr('text-anchor', t === 0 ? 'start' : t === 100 ? 'end' : 'middle')
-          .style('fill', 'var(--cds-text-secondary)').style('font-size', '13px').text(t + '%');
+          .style('fill', 'var(--muted)').style('font-size', '13px').text(t + '%');
       }
       const fill = (r) => {
         const cs = String(r.colors || '').split('/').filter((c) => CARD[c]);
-        if (!cs.length) return 'var(--cds-chart-muted)';
+        if (!cs.length) return 'var(--chart-muted)';
         if (cs.length === 1) return CARD[cs[0]];
         const gid = 'opg-' + cs.join('');
         if (defs.select('#' + gid).empty()) {
           const g = defs.append('linearGradient').attr('id', gid).attr('x1', 0).attr('x2', 0).attr('y1', 0).attr('y2', 1);
           cs.forEach((c, k) => {
-            g.append('stop').attr('offset', `${(100 * k) / cs.length}%`).attr('stop-color', CARD[c]);
-            g.append('stop').attr('offset', `${(100 * (k + 1)) / cs.length}%`).attr('stop-color', CARD[c]);
+            g.append('stop').attr('offset', `${(100 * k) / cs.length}%`).style('stop-color', CARD[c]);
+            g.append('stop').attr('offset', `${(100 * (k + 1)) / cs.length}%`).style('stop-color', CARD[c]);
           });
         }
         return `url(#${gid})`;
       };
+      const show = (r, at) => {
+        tip.style('display', null);
+        const tn = tip.node();
+        tn.replaceChildren();
+        tn.append(el('b', null, r.leader === 'other' ? 'Everyone else' : `${r.leader_name} ${r.leader}`), document.createElement('br'));
+        tn.append(`${r.format} · ${pct(r.share)} of top cuts`);
+        if (r.wins != null) tn.append(document.createElement('br'), `Won ${r.wins} of ${r.events} events`);
+        const tw = tn.offsetWidth;
+        tip.style('left', Math.max(0, Math.min(at[0] + 12, node.clientWidth - tw - 4)) + 'px').style('top', (at[1] + 14) + 'px');
+      };
+      const hide = () => tip.style('display', 'none');
       formats.forEach((f, i) => {
         const y = top + i * (rowH + gap);
         const rows = d.data.filter((r) => r.format === f);
-        const g = svg.append('g');
-        g.append('text').attr('x', 0).attr('y', y + rowH / 2 - 3).attr('dominant-baseline', 'middle')
-          .style('fill', 'var(--color-fg)').style('font-size', '14px').style('font-weight', 600).text(f);
-        g.append('text').attr('x', 0).attr('y', y + rowH / 2 + 12).attr('dominant-baseline', 'middle')
-          .style('fill', 'var(--cds-text-secondary)').style('font-size', '12px').text(`${rows[0].events} events`);
+        const g = svg.append('g').attr('role', 'list').attr('aria-label', `${f}, ${rows[0].events} events`).style('opacity', sel && sel !== f ? 0.4 : 1);
+        g.append('text').attr('x', 0).attr('y', y + rowH / 2 - 3).attr('dominant-baseline', 'middle').attr('aria-hidden', 'true')
+          .style('fill', 'var(--fg)').style('font-size', '14px').style('font-weight', 700).text(f);
+        g.append('text').attr('x', 0).attr('y', y + rowH / 2 + 12).attr('dominant-baseline', 'middle').attr('aria-hidden', 'true')
+          .style('fill', 'var(--muted)').style('font-size', '12px').text(`${rows[0].events} events`);
         let acc = 0;
         for (const r of rows) {
           const x0 = x(acc), x1 = x(Math.min(100, acc + r.share));
           acc += r.share;
-          const seg = g.append('g').style('cursor', 'default');
+          const other = r.leader === 'other';
+          const seg = g.append('g').attr('class', 'seg').attr('role', 'listitem')
+            .attr('aria-label', `${other ? 'Everyone else' : r.leader_name + ' ' + r.leader}, ${pct(r.share)}`);
+          if (!other) seg.attr('tabindex', 0);
           seg.append('rect').attr('x', x0).attr('y', y).attr('width', Math.max(0, x1 - x0 - 1)).attr('height', rowH)
-            .attr('rx', 3).style('fill', r.leader === 'other' ? 'transparent' : fill(r)).style('pointer-events', 'all').style('stroke', r.leader === 'other' ? 'var(--cds-chart-grid)' : 'rgba(255,255,255,.18)').style('stroke-dasharray', r.leader === 'other' ? '4 3' : null);
-          if (r.leader !== 'other') {
-            const t = seg.append('text').attr('x', x0 + 6).attr('y', y + rowH / 2).attr('dominant-baseline', 'middle')
-              .style('fill', '#fff').style('font-size', '12px').style('font-weight', 600).style('paint-order', 'stroke').style('stroke', 'rgba(0,0,0,.45)').style('stroke-width', '2px').text(`${OP.short(r.leader_name)} ${Math.round(r.share)}%`);
+            .attr('rx', 3).style('fill', other ? 'transparent' : fill(r)).style('pointer-events', 'all')
+            .style('stroke', other ? 'var(--chart-grid)' : 'rgba(255,255,255,.18)').style('stroke-dasharray', other ? '4 3' : null);
+          if (!other) {
+            const cs = String(r.colors).split('/');
+            const ink = INK[cs[0]] || '#fff';
+            // A two-color bar is split top and bottom, so its label sits in the top half on the first color.
+            const ty = cs.length > 1 ? y + rowH / 4 + 2 : y + rowH / 2;
+            const t = seg.append('text').attr('x', x0 + 6).attr('y', ty).attr('dominant-baseline', 'middle').attr('aria-hidden', 'true')
+              .style('fill', ink).style('font-size', '12px').style('font-weight', 700).style('pointer-events', 'none')
+              .text(`${OP.short(r.leader_name)} ${Math.round(r.share)}%`);
             if (t.node().getComputedTextLength() > x1 - x0 - 10) t.text(OP.short(r.leader_name));
             if (t.node().getComputedTextLength() > x1 - x0 - 10) t.remove();
+            seg.on('click', () => dash.setParams({leader: r.leader}))
+              .on('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); dash.setParams({leader: r.leader}); } })
+              .on('focus', () => show(r, [x0, y + rowH - 10]))
+              .on('blur', hide);
           }
-          const show = (ev) => {
-            const [mx, my] = d3.pointer(ev, el);
-            tip.style('display', null);
-            const tn = tip.node();
-            tn.replaceChildren();
-            const b = document.createElement('b');
-            b.textContent = r.leader === 'other' ? 'Everyone else' : `${r.leader_name} (${r.colors})`;
-            tn.append(b, document.createElement('br'));
-            tn.append(`${r.format}${r.leader === 'other' ? '' : ' · ' + r.leader}`, document.createElement('br'));
-            tn.append(`Share of top cuts ${pct(r.share)}`);
-            if (r.wins != null) tn.append(document.createElement('br'), `Won ${r.wins} of ${r.events} events`);
-            const tw = tn.offsetWidth;
-            tip.style('left', Math.max(0, Math.min(mx + 12, W - tw - 4)) + 'px').style('top', (my + 14) + 'px');
-          };
-          seg.on('pointerenter', show).on('pointermove', show).on('pointerleave', () => tip.style('display', 'none'));
+          seg.on('pointerenter', (ev) => show(r, d3.pointer(ev, node))).on('pointermove', (ev) => show(r, d3.pointer(ev, node))).on('pointerleave', hide);
         }
       });
     },
   });
-}
-</script>
 
-<script>
-{
-  const set = () => {
-    const t = dash.params().tiers || 'tc';
-    document.querySelectorAll('#img-dl').forEach((a) => { a.href = `img/top-cuts-by-color-${t}.jpg`; });
-  };
-  dash.onData(set);
-  set();
+  dash.draw('leaderview', (box) => {
+    const p = dash.params();
+    if (!p.leader) { if (dialog.open) dialog.close(); return; }
+    const d = dash.data('leader');
+    box.replaceChildren();
+    const close = el('button', 'lv-close', 'Close');
+    close.type = 'button';
+    close.addEventListener('click', () => dialog.close());
+    if (!dialog.open) dialog.showModal();
+    if (notOk(d) || !d.data.length) {
+      const top = el('div', 'lv-top');
+      top.append(el('span'), el('p', 'op-muted', notOk(d) ? statusText(d) : `No leader ${p.leader} in the data.`), close);
+      box.append(top);
+      return;
+    }
+    const L = d.data[0];
+    const main = String(L.colors).split('/')[0];
+    const top = el('div', 'lv-top');
+    const card = el('div', 'lv-card');
+    card.setAttribute('role', 'img');
+    card.setAttribute('aria-label', `${L.name} ${L.leader} card art`);
+    cardArt(card, L.leader);
+    const id = el('div');
+    const h = el('h2', 'lv-name', L.name);
+    h.id = 'lv-name';
+    const meta = el('p', 'op-meta');
+    meta.style.margin = '6px 0 0';
+    dots(meta, L.colors);
+    meta.append(` ${L.leader} · ${String(L.colors).split('/').map((c) => OP.COLORS[c]).join(' and ')}`);
+    const figs = el('p', 'lv-figs');
+    figs.append(el('span', 'big', pct(L.share) || '–'), 'share of top cuts', document.createElement('br'),
+      el('b', null, nf(L.wins)), ` ${L.wins === 1 ? 'win' : 'wins'} · `, el('b', null, nf(L.top4)), ' top 4 · ',
+      el('b', null, nf(L.decks)), ' top cuts · ', el('b', null, nf(L.events)), ` ${L.events === 1 ? 'event' : 'events'}`);
+    const sc = el('p', 'op-scope', `${scopeText(['format'])}`.replace(/, for comparison with .*/, ''));
+    sc.style.padding = '8px 0 0';
+    id.append(h, meta, figs, sc);
+    top.append(card, id, close);
+    box.append(top);
+
+    if (!L.rows.length) { box.append(el('p', 'op-muted', 'No top cuts with these filters. Try Everywhere or all event levels.')); return; }
+    const sec = el('section');
+    sec.append(el('h3', null, 'By format'));
+    sec.append(el('p', 'op-note', 'Striped bars come from fewer than 3 events with 4 or more known decks.'));
+    const maxShare = Math.max(20, ...L.rows.flatMap((r) => [r.share, r.jp_share, r.west_share]).filter((v) => v != null));
+    const wrap = el('div', 'op-panel op-tw');
+    wrap.style.marginTop = '10px';
+    const t = el('table', 'op-t');
+    const hr = t.createTHead().insertRow();
+    for (const [txt, cls] of [['Format', 'l'], ['Share', 'l'], ['Wins', ''], ['Top cuts', ''], ['Japan', 'op-hide-s'], ['West', 'op-hide-s']]) {
+      const th = el('th', cls, txt);
+      th.scope = 'col';
+      hr.append(th);
+    }
+    const tb = t.createTBody();
+    const runs = [];
+    for (const r of L.rows) {
+      const last = runs[runs.length - 1];
+      if (!r.decks && last && last.gap) last.rows.push(r);
+      else runs.push({gap: !r.decks, rows: [r]});
+    }
+    for (const run of runs) {
+      if (run.gap) {
+        const tr = tb.insertRow();
+        tr.className = 'op-muted';
+        const a = run.rows[0].format, b = run.rows[run.rows.length - 1].format;
+        cell(tr, a === b ? a : `${a}–${b}`, 'l big');
+        const c = cell(tr, 'No top cuts', 'l');
+        c.colSpan = 5;
+        continue;
+      }
+      const r = run.rows[0];
+      const tr = tb.insertRow();
+      cell(tr, r.format, 'l big');
+      const bc = tr.insertCell();
+      bc.className = 'l';
+      {
+        const bar = el('span', 'lv-bar' + (r.n < 3 ? ' thin' : ''));
+        bar.style.setProperty('--c', DOT[main] || '#888');
+        const i = el('i');
+        i.style.width = `max(2px, calc(var(--bar-max) * ${(r.share || 0) / maxShare}))`;
+        bar.append(i, el('span', null, r.share == null ? '–' : pct(r.share)));
+        bc.append(bar);
+      }
+      cell(tr, r.decks ? r.wins : '');
+      cell(tr, r.decks || '');
+      const side = (n, v) => (n && v ? `${pct(v)}${n < 3 ? ` (${plural(n, 'event')})` : ''}` : '–');
+      cell(tr, side(r.jp_n, r.jp_share), 'op-muted op-hide-s');
+      cell(tr, side(r.west_n, r.west_share), 'op-muted op-hide-s');
+    }
+    wrap.append(t);
+    sec.append(wrap);
+    box.append(sec);
+
+    const rec = el('section');
+    rec.append(el('h3', null, 'Latest top cuts'));
+    const w2 = el('div', 'op-panel op-tw');
+    w2.style.marginTop = '10px';
+    const t2 = el('table', 'op-t');
+    const h2 = t2.createTHead().insertRow();
+    for (const [txt, cls] of [['Date', 'l'], ['Event', 'l'], ['Region', 'l op-hide-s'], ['Best place', ''], ['Decks', 'op-hide-s']]) {
+      const th = el('th', cls, txt);
+      th.scope = 'col';
+      h2.append(th);
+    }
+    const b2 = t2.createTBody();
+    for (const r of L.recent) {
+      const tr = b2.insertRow();
+      cell(tr, date(r.date), 'l');
+      const ec = tr.insertCell();
+      ec.className = 'l w';
+      if (r.ev && /^https?:\/\//.test(r.ev.link || '')) {
+        const a = el('a', null, r.ev.name);
+        a.href = r.ev.link; a.target = '_blank'; a.rel = 'noopener';
+        ec.append(a);
+      } else ec.textContent = r.ev ? r.ev.name : r.event;
+      cell(tr, r.region, 'l op-hide-s');
+      cell(tr, r.best ? ordinal(r.best) : 'Top cut', r.best === 1 ? 'big' : '');
+      cell(tr, r.n, 'op-hide-s');
+    }
+    w2.append(t2);
+    rec.append(w2);
+    box.append(rec);
+  });
+
+  let lastW = window.innerWidth, rt;
+  window.addEventListener('resize', () => {
+    clearTimeout(rt);
+    rt = setTimeout(() => {
+      if (window.innerWidth === lastW) return;
+      lastW = window.innerWidth;
+      dash.draw('colorboard');
+      dash.draw('formatview');
+    }, 150);
+  });
 }
 </script>
 </main>

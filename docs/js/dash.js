@@ -1,7 +1,7 @@
 // The dash API the page calls: filters, calcs, draw callbacks and CSV loading.
 // Filters live in the URL query, so any view can be linked.
 {
-  const DEFAULTS = {scene: 'all', tiers: 'tc', format: '', phase: '', pool: 'same'};
+  const DEFAULTS = {scene: 'all', tiers: 'tc', format: '', phase: '', pool: 'same', leader: ''};
   const SOURCES = {events: 'data/events.csv', entries: 'data/entries.csv'};
   const raw = {};
   const status = {};
@@ -11,14 +11,18 @@
   const listeners = [];
   let params = {...DEFAULTS};
 
-  const q = new URLSearchParams(location.search);
-  for (const k of Object.keys(DEFAULTS)) if (q.has(k)) params[k] = q.get(k);
+  function readUrl() {
+    const q = new URLSearchParams(location.search);
+    params = {...DEFAULTS};
+    for (const k of Object.keys(DEFAULTS)) if (q.has(k)) params[k] = q.get(k);
+  }
+  readUrl();
 
-  function syncUrl() {
+  function query(p) {
     const out = new URLSearchParams();
-    for (const [k, v] of Object.entries(params)) if (v && v !== DEFAULTS[k]) out.set(k, v);
+    for (const [k, v] of Object.entries(p)) if (v && v !== DEFAULTS[k]) out.set(k, v);
     const s = out.toString();
-    history.replaceState(null, '', s ? '?' + s : location.pathname);
+    return s ? '?' + s : location.pathname;
   }
 
   function redraw(only) {
@@ -37,10 +41,18 @@
 
   window.dash = {
     params: () => ({...params}),
+    defaults: () => ({...DEFAULTS}),
+    // Each change is a history entry, so Back undoes a filter or closes the leader view.
     setParams(p) {
       for (const [k, v] of Object.entries(p)) params[k] = v == null ? DEFAULTS[k] ?? '' : v;
-      syncUrl();
+      const url = query(params);
+      if (url !== location.pathname + location.search) history.pushState(null, '', url);
       redraw();
+    },
+    link(p) {
+      const next = {...params};
+      for (const [k, v] of Object.entries(p)) next[k] = v == null ? DEFAULTS[k] ?? '' : v;
+      return query(next);
     },
     calc(id, c) { calcs[id] = c; },
     onData(f) { listeners.push(f); },
@@ -71,6 +83,7 @@
         .catch((err) => { console.error(url, err); status[id] = 'error'; })
         .finally(() => { if (--pending === 0) redraw(); });
     }
+    window.addEventListener('popstate', () => { readUrl(); redraw(); });
     let t;
     window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => redraw('formatchart'), 150); });
   });
