@@ -88,7 +88,7 @@ h1{{font:400 44px/1.05 Georgia,serif;letter-spacing:-.01em}}
 .fm{{font-size:13px;opacity:.88;position:relative;max-width:20ch;line-height:1.35}}
 .cards{{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}}
 .card{{display:flex;flex-direction:column;gap:5px;min-width:0}}
-.img{{aspect-ratio:180/251;border-radius:7px;background-image:url(../export/leaders.webp);background-size:1200% 1000%;box-shadow:0 0 0 2px rgba(255,255,255,.16),0 4px 12px rgba(0,0,0,.5)}}
+.img{{aspect-ratio:180/251;border-radius:7px;background-image:url(../export/leaders.webp);background-size:{SP['cols'] * 100}% {SP['rows'] * 100}%;box-shadow:0 0 0 2px rgba(255,255,255,.16),0 4px 12px rgba(0,0,0,.5)}}
 .cut{{background:var(--c);color:var(--t);border-radius:6px;text-align:center;font-weight:700;font-size:15px;padding:3px 0}}
 .card:first-child .cut{{box-shadow:0 0 0 2px #fff inset}}
 .who{{font-size:13px;color:#b9bac4;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}}

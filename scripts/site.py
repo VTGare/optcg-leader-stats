@@ -45,6 +45,7 @@ shutil.copy(os.path.join(ROOT, 'site-src/dash.js'), os.path.join(OUT, 'js/dash.j
 shutil.copy(os.path.join(ROOT, 'vendor/d3.v7.9.0.min.js'), os.path.join(OUT, 'js/d3.v7.9.0.min.js'))
 shutil.copy(os.path.join(ROOT, 'export/events.csv'), os.path.join(OUT, 'data/events.csv'))
 shutil.copy(os.path.join(ROOT, 'export/entries.csv'), os.path.join(OUT, 'data/entries.csv'))
+shutil.copy(os.path.join(ROOT, 'export/field.csv'), os.path.join(OUT, 'data/field.csv'))
 shutil.copy(os.path.join(ROOT, 'export/leaders.webp'), os.path.join(OUT, 'img/leaders.webp'))
 shutil.copy(os.path.join(ROOT, 'export/faces.webp'), os.path.join(OUT, 'img/faces.webp'))
 for f in ('noto-sans-latin-var.woff2', 'OFL.txt'):

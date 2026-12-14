@@ -1,8 +1,8 @@
 // The dash API the page calls: filters, calcs, draw callbacks and CSV loading.
 // Filters live in the URL query, so any view can be linked.
 {
-  const DEFAULTS = {scene: 'all', tiers: 'tc', format: '', phase: '', pool: 'same', leader: ''};
-  const SOURCES = {events: 'data/events.csv', entries: 'data/entries.csv'};
+  const DEFAULTS = {scene: 'all', tiers: 'tc', room: 'all', format: '', phase: '', pool: 'same', leader: ''};
+  const SOURCES = {events: 'data/events.csv', entries: 'data/entries.csv', field: 'data/field.csv'};
   const raw = {};
   const status = {};
   const calcs = {};
@@ -44,10 +44,31 @@
     defaults: () => ({...DEFAULTS}),
     // Each change is a history entry, so Back undoes a filter or closes the leader view.
     setParams(p) {
+      const onlyLeader = Object.keys(p).every((k) => k === 'leader');
+      const head = !onlyLeader && window.scrollY > 40 ? document.querySelector('.op-head') : null;
+      let anchor = null, relTop = 0;
+      if (head) {
+        const headH = head.offsetHeight;
+        const secs = [...document.querySelectorAll('.op > section[id], .op > details[id]')];
+        for (const s of secs) {
+          if (s.getBoundingClientRect().top <= headH + 40) anchor = s;
+        }
+        if (anchor) relTop = anchor.getBoundingClientRect().top - headH;
+      }
       for (const [k, v] of Object.entries(p)) params[k] = v == null ? DEFAULTS[k] ?? '' : v;
       const url = query(params);
       if (url !== location.pathname + location.search) history.pushState(null, '', url);
       redraw();
+      if (anchor) {
+        const newHeadH = head.offsetHeight;
+        document.documentElement.style.setProperty('--head-h', newHeadH + 'px');
+        const anchorTop = anchor.getBoundingClientRect().top + window.scrollY;
+        const maxOff = Math.max(0, anchor.offsetHeight - (window.innerHeight - newHeadH) * 0.5);
+        const targetY = relTop < -24 && -relTop > maxOff
+          ? anchorTop - newHeadH - 16
+          : anchorTop - newHeadH - relTop;
+        window.scrollTo({top: Math.max(0, Math.round(targetY)), behavior: 'instant'});
+      }
     },
     link(p) {
       const next = {...params};

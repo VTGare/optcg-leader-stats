@@ -17,12 +17,42 @@ ID_FIX = {"T10-002": "ST10-002", "P03-040": "OP03-040", "P01-001": "OP01-001", "
 def norm_id(x):
     if not x:
         return None
+    x = str(x).strip()
     x = ID_FIX.get(x, x)
-    m = re.match(r"^([A-Z]+)(\d*)-(\d+)$", x)
+    m = re.match(r"^([A-Z]+)(\d*)-(\d+)(?:\s|$)", x)
     if not m:
         return None
     a, b, c = m.groups()
     return f"{a}{b.zfill(2) if b else ''}-{c.zfill(3)}"
+
+
+def parse_field(lb, player_count, cut_n):
+    if not lb:
+        return None
+    named = {}
+    other = 0
+    for item in lb:
+        if not isinstance(item, dict):
+            continue
+        cnt = item.get("count") or 0
+        if cnt <= 0:
+            continue
+        lid = norm_id(item.get("deck_type"))
+        if lid:
+            named[lid] = named.get(lid, 0) + cnt
+        else:
+            other += cnt
+    tot = sum(named.values()) + other
+    if len(named) < 5 or tot == 0:
+        return None
+    pc = player_count or 0
+    # Some Egman breakdowns record rounded percentages summing to 100 instead of player counts.
+    if tot in (99, 100, 101) and (pc == 0 or pc >= 200):
+        return dict(pct=True, total=tot, other=other, counts=named)
+    if tot < 120 or tot == cut_n or (pc and tot < 0.7 * pc):
+        return None
+    room = max(tot, pc) if other == 0 and pc > tot else tot
+    return dict(pct=False, total=room, other=other, counts=named)
 
 
 REGION_KW = [
@@ -130,9 +160,10 @@ for t in json.load(open(f"{SRC}/egman/tournaments.json")):
         continue
     reg = region_of(name)
     pl = [(r.get("placement"), norm_id(r.get("deck_type"))) for r in t["tournament_results"]]
+    fld = parse_field(t.get("leader_breakdown"), t.get("player_count"), len(pl))
     add(source="egman", url="https://deckbuilder.egmanevents.com/optcg/tournaments", name=name, date=t["start_date"],
         region=reg, tier=tier, players=t.get("player_count"), format=fmt_norm(t["format"]), online="online" in name.lower(),
-        places=pl)
+        places=pl, field=fld)
 
 for t in json.load(open(f"{SRC}/lt_events.json")):
     name = t["name"]
@@ -434,9 +465,12 @@ for g in groups.values():
     wins = {winner(e) for e in g if winner(e)}
     date = min(e["date"] for e in g)
     ph = meta.phase(date, region, label) or dict(format=None, phase=None, phase_name=None, phase_dates=None)
+    fld = next((e["field"] for e in g if e.get("field")), None)
+    if not players and fld and not fld["pct"]:
+        players = fld["total"]
     merged.append(dict(conflict=len(wins) > 1, name=nm, date=date, region=region, tier=tier, players=players,
                        **ph, label=label, online=base["online"],
-                       cut=cut, entries=entries, partial=base.get("partial", False),
+                       cut=cut, entries=entries, field=fld, partial=base.get("partial", False),
                        sources=sorted({(e["source"], e["url"], e["name"]) for e in g})))
 
 merged.sort(key=lambda e: e["date"])

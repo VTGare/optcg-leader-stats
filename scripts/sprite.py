@@ -1,6 +1,9 @@
 import csv, json, os, sys
 from PIL import Image
-ids = sorted({r['leader'] for r in csv.DictReader(open('export/entries.csv'))})
+ids = {r['leader'] for r in csv.DictReader(open('export/entries.csv'))}
+if os.path.exists('export/field.csv'):
+    ids |= {r['leader'] for r in csv.DictReader(open('export/field.csv'))}
+ids = sorted(ids)
 W, H, C = 180, 251, 12
 rows = (len(ids) + C - 1) // C
 sheet = Image.new('RGB', (W * C, H * rows), (20, 20, 20))

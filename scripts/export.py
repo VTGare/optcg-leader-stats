@@ -15,7 +15,7 @@ def urlpick(srcs):
                 return s[1]
     return ""
 
-ev_rows, en_rows = [], []
+ev_rows, en_rows, fld_rows = [], [], []
 for i, e in enumerate(sorted(E, key=lambda e: e["date"])):
     known = [x for x in e["entries"] if x["leader"]]
     if not known:
@@ -38,11 +38,22 @@ for i, e in enumerate(sorted(E, key=lambda e: e["date"])):
                             format=e["format"] or "", phase=e["phase"] or "", leader=lid, leader_name=info["name"],
                             colors="/".join(SHORT.get(c, c) for c in cols), place=x["place"] or "",
                             decks_known=len(known)))
-for name, rows in (("events.csv", ev_rows), ("entries.csv", en_rows)):
+    fld = e.get("field")
+    if fld and len(known) >= 8:
+        room = e["players"] if fld["pct"] and e.get("players") else ("" if fld["pct"] else fld["total"])
+        for lid, cnt in sorted(fld["counts"].items()):
+            info = L.get(lid, {"name": NAME.get(lid, lid), "color": ""})
+            cols = info["color"].split("/") if info["color"] else []
+            sh = cnt / fld["total"]
+            entrants = round(sh * e["players"]) if fld["pct"] and e.get("players") else ("" if fld["pct"] else cnt)
+            fld_rows.append(dict(event=eid, leader=lid, leader_name=info["name"],
+                                 colors="/".join(SHORT.get(c, c) for c in cols),
+                                 entrants=entrants, room=room, share=f"{sh:.6f}"))
+for name, rows in (("events.csv", ev_rows), ("entries.csv", en_rows), ("field.csv", fld_rows)):
     with open(f"{out}/{name}", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader(); w.writerows(rows)
-print(len(ev_rows), len(en_rows))
+print(len(ev_rows), len(en_rows), "field:", len(fld_rows), "in", len({r["event"] for r in fld_rows}), "events")
 print(collections.Counter(r["format"] for r in ev_rows))
 print(collections.Counter((r["scene"], r["tier"]) for r in ev_rows))
 print("blank names", {r["leader"] for r in en_rows if r["leader_name"] == r["leader"]})

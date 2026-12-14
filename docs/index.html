@@ -25,7 +25,7 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
 footer{max-width:1360px;margin:0 auto;padding:0 max(3vw,16px) 40px;color:var(--muted);font-size:13px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
-.op{color:var(--fg);display:flex;flex-direction:column;gap:56px;min-width:0;font-variant-numeric:tabular-nums}
+.op{color:var(--fg);display:flex;flex-direction:column;gap:56px;min-width:0;font-variant-numeric:tabular-nums;overflow-anchor:none}
 .op>*,.op-more>*{min-width:0;max-width:100%}
 .op a{color:inherit;text-underline-offset:3px}
 .op :focus-visible{outline:2px solid var(--fg);outline-offset:2px;border-radius:4px}
@@ -68,6 +68,38 @@ footer{max-width:1360px;margin:0 auto;padding:0 max(3vw,16px) 40px;color:var(--m
 .fv-strip i{display:block;min-width:2px}
 .fv-cols{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--muted);margin-bottom:16px}
 .fv-cols b{color:var(--fg);font-weight:600}
+.fv-stats{font-size:14px;color:var(--muted);margin:0 0 10px;line-height:1.5}
+.fv-stats b{color:var(--fg);font-weight:700}
+.fv-diff{margin-top:20px;padding:16px 18px}
+.fv-diff-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 20px;margin-bottom:14px}
+.fv-diff-top h3{font-size:16px;font-weight:700;margin:0;align-self:center}
+.fv-diff-ctl{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 12px;flex:1 1 420px;justify-content:flex-end}
+.fv-diff-ctl label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--muted);min-width:0;flex:0 1 320px}
+.fv-diff-ctl .dash-select{font-size:14px;min-height:44px;width:100%}
+.fv-diff-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}
+.fv-diff-col h4{font-size:12px;font-weight:600;color:var(--muted);margin:0 0 6px}
+.fv-diff-list{list-style:none;margin:0;padding:0}
+.fv-diff-list li{border-top:1px solid var(--line-soft)}
+.fv-diff-list li:first-child{border-top:0}
+.fv-diff-list a{display:grid;grid-template-columns:30px minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:7px 0;text-decoration:none;min-height:44px}
+.fv-diff-list a:hover .op-ln{text-decoration:underline}
+.fv-diff-list .f{width:30px;height:30px;border-radius:50%;background-repeat:no-repeat;box-shadow:0 0 0 2px var(--ring)}
+.fv-diff-list .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.fv-diff-list .nm span{display:block;font-size:12px;color:var(--muted)}
+.fv-diff-list .rng{font-size:13px;color:var(--muted)}
+.fv-diff-list .chg{font-size:14px;font-weight:700;min-width:52px;text-align:right}
+.fv-diff-list .chg.dn{color:var(--muted)}
+.op-conv-bar{display:inline-flex;align-items:center;gap:8px;justify-content:flex-end;cursor:default}
+.op-tip.is-fixed{position:fixed;z-index:20}
+.op-conv-track{position:relative;width:96px;height:10px;background:var(--panel-2);border-radius:2px;overflow:hidden}
+.op-conv-mid{position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--control-line)}
+.op-conv-fill{position:absolute;top:0;bottom:0;border-radius:2px;background:var(--c)}
+.op-conv-bar.thin .op-conv-fill{background:repeating-linear-gradient(135deg,var(--c) 0 3px,transparent 3px 6px);box-shadow:inset 0 0 0 1px var(--c)}
+.op-conv-bar.thin .op-conv-val{color:var(--muted);font-weight:500}
+.op-conv-val{min-width:44px;text-align:right;font-weight:700}
+.op-thin{color:var(--muted)}
+.op-check{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--fg);min-height:44px;cursor:pointer}
+.op-check input{width:16px;height:16px;accent-color:var(--fg);cursor:pointer}
 .fv-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
 .fv-pie{position:relative}
 .fv-pie svg{display:block;width:100%;overflow:visible}
@@ -174,7 +206,7 @@ th[aria-sort] .op-sort::after{content:"";border:4px solid transparent;border-top
 @keyframes op-in{from{transform:translateX(32px);opacity:0}}
 .lv{display:flex;flex-direction:column;gap:24px;padding:20px 24px 40px;font-variant-numeric:tabular-nums}
 .lv-top{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:16px;align-items:start}
-.lv-card{width:120px;aspect-ratio:180/251;border-radius:6px;background-size:1200% 1000%;background-color:#000;box-shadow:0 0 0 1px rgba(0,0,0,.1)}
+.lv-card{width:120px;aspect-ratio:180/251;border-radius:6px;background-color:#000;box-shadow:0 0 0 1px rgba(0,0,0,.1)}
 .lv-name{font-size:26px;font-weight:600;letter-spacing:-.015em;line-height:1.15;margin:0}
 .lv-close{font:inherit;font-size:14px;font-weight:600;color:var(--fg);background:var(--panel);border:1px solid var(--control-line);border-radius:6px;min-height:44px;padding:0 14px;cursor:pointer}
 .lv-figs{margin:10px 0 0;font-size:15px;color:var(--muted);line-height:1.5}
@@ -190,6 +222,7 @@ th[aria-sort] .op-sort::after{content:"";border:4px solid transparent;border-top
 @media(max-width:1080px){
   .op-colors{grid-template-columns:minmax(0,1fr)}
   .fv-body{grid-template-columns:minmax(0,1fr)}
+  .fv-diff-grid{grid-template-columns:minmax(0,1fr)}
   .fv-list{padding:4px 12px}
   .fv-list a,.fv-list .fv-rest{grid-template-columns:18px 36px minmax(0,1fr) 52px 50px;gap:8px}
   .fv-list .f{width:36px;height:36px}
@@ -263,6 +296,16 @@ th[aria-sort] .op-sort::after{content:"";border:4px solid transparent;border-top
             <option value="tconly">Treasure Cups only</option>
           </select>
         </label>
+        <label>Room
+          <select class="dash-select" id="f-room">
+            <option value="all">All rooms</option>
+            <option value="offline">Offline only</option>
+            <option value="online">Online only</option>
+            <option value="500">500+ players</option>
+            <option value="800">800+ players</option>
+            <option value="offline500">Offline, 500+ players</option>
+          </select>
+        </label>
         <label>Format
           <select class="dash-select" data-draw="f-format"></select>
         </label>
@@ -276,6 +319,7 @@ th[aria-sort] .op-sort::after{content:"";border:4px solid transparent;border-top
       <nav class="op-nav" aria-label="Sections">
         <a href="#colors">Colors</a>
         <a href="#leaders">Leaders</a>
+        <a href="#conversion">Conversion</a>
         <a href="#jpwest">Japan and West</a>
         <a href="#formats">Formats</a>
         <a href="#more">More tables</a>
@@ -322,6 +366,7 @@ th[aria-sort] .op-sort::after{content:"";border:4px solid transparent;border-top
           <th scope="col" data-sort="share"><button class="op-sort" type="button">Share</button></th>
           <th scope="col" data-sort="wins"><button class="op-sort" type="button">Wins</button></th>
           <th scope="col" data-sort="top4"><button class="op-sort" type="button">Top 4</button></th>
+          <th class="op-hide-s" scope="col" data-sort="closer"><button class="op-sort" type="button" title="Actual Top 4s divided by expected Top 4s from top-cut appearances, adjusted for cut size (1.00× is average)">Top 4×</button></th>
           <th class="op-hide-s" scope="col" data-sort="top8"><button class="op-sort" type="button">Top 8</button></th>
           <th scope="col" data-sort="decks"><button class="op-sort" type="button">Tops</button></th>
           <th class="l op-hide-s" scope="col">Topped</th>
@@ -329,7 +374,35 @@ th[aria-sort] .op-sort::after{content:"";border:4px solid transparent;border-top
         <tbody data-draw="board"></tbody>
       </table>
     </div>
+    <p class="op-note">Top 4× compares Top 4 finishes to what a leader's top-cut count predicts, adjusted for cut size: 1.00× is average, 1.50× is 50% above average. Figures from fewer than 10 expected Top 4s are grey; fewer than 4 are left blank.</p>
     <button class="op-btn" id="board-more" type="button">Show all leaders</button>
+  </section>
+
+  <section id="conversion" aria-labelledby="conv-h">
+    <div class="op-sec-top">
+      <div>
+        <h2 class="op-h" id="conv-h">Day-1 to top-cut conversion</h2>
+        <p class="op-scope" data-draw="conv-scope"></p>
+      </div>
+      <label class="op-check"><input type="checkbox" id="f-conv-thin"> Include small samples</label>
+    </div>
+    <p class="op-note" style="margin:0 0 14px">2.00× means a leader took twice as many top cuts as its Day-1 share predicted; 0.50× means half; 1.00× is the room average (the center line on each bar). Built from events where Egman lists the full Day-1 room breakdown. Only events where a leader is named (not grouped in Other) count. Leaders with fewer than 50 Day-1 pilots or fewer than 3 full-field events are shown in grey. Hover a rate for expected tops and raw conversion.</p>
+    <div class="op-panel op-tw" id="conv-wrap" tabindex="0" role="region" aria-label="Day-1 conversion table, scrolls sideways">
+      <table class="op-t" id="conv-t">
+        <thead><tr>
+          <th class="l op-muted" scope="col">#</th>
+          <th class="l" scope="col">Leader</th>
+          <th scope="col" data-csort="ratio"><button class="op-sort" type="button" title="Actual tops divided by expected tops from Day-1 share (1.00× is room average)">Rate</button></th>
+          <th scope="col" data-csort="fieldShare"><button class="op-sort" type="button">Room</button></th>
+          <th scope="col" data-csort="cutShare"><button class="op-sort" type="button">Top cut</button></th>
+          <th class="op-hide-s" scope="col" data-csort="entrants"><button class="op-sort" type="button">Tops / D1</button></th>
+          <th class="op-hide-s" scope="col" data-csort="events"><button class="op-sort" type="button">Events</button></th>
+        </tr></thead>
+        <tbody data-draw="conversion"></tbody>
+      </table>
+    </div>
+    <div class="op-tip is-fixed" id="conv-tip" style="display:none"></div>
+    <button class="op-btn" id="conv-more" type="button" hidden>Show all leaders</button>
   </section>
 
   <section id="jpwest" aria-labelledby="jpwest-h">
@@ -450,8 +523,10 @@ th[aria-sort] .op-sort::after{content:"";border:4px solid transparent;border-top
     <p><b>Out</b>: ChinoizeCup and other unofficial events, store events, Flagship Battles, win-a-box and case events, last chance qualifiers, 3on3, and Extra regulation events. Japanese fan-run CS events aren't covered.</p>
     <p><b>Gaps</b>: Japan's 2022 qualifiers list only the decks the write-ups name, and two 2023 area tournaments (Aichi and Osaka, round 1) are missing a few top 16 decks. Western coverage thins after July 2026, when Limitless stops. Miyagi on 15 Nov 2025 has two winners on record: Tier One, quoting the official account, says Imu, and gumgum says Ace. This page uses Imu.</p>
     <p><b>Formats</b> are named after the newest main booster legal in that scene. Japan ran a set ahead of the West until OP17, so each side's formats come from its own release dates, and Asia's from Japan's. A set counts from the day after its release, since a CS held on release day shows none of the new leaders. Western events in a set's first week often still played the set before, and their listed format decides.</p>
-    <p><b>Phases</b> split a format where the card pool or ban list changed: extra boosters, the starter decks whose cards made tops (ST10, ST11, ST13, ST14, ST30), and every ban list change, which counts from its effective date. Each phase takes its name from the last change, such as "After the Mihawk ban". A side's first phase is "At release", with any ban or set it had that Japan didn't at its own release, or any it was still missing. The West started OP14 with half of EB04 and without EB03, for example. Phases both sides played with the same cards and ban list are listed under Both.</p>
+    <p><b>Phases</b> split a format where the card pool or ban list changed: extra boosters, the starter decks whose cards moved the meta (ST10, ST13), and every ban list change, which counts from its effective date. Phases are keyed by card pool and ban list so Japan and the West match only when both sides played the same pool, and given short labels for the change or ban that defined them.</p>
     <p><b>Share</b> is a leader's average slice of each cut, over events with at least 4 known decks, so a top 8 and a top 64 weigh the same. Tops counts every deck in a reported cut.</p>
+    <p><b>Top 4×</b> compares a leader's Top 4 finishes to the number expected from its top cuts in events with at least 8 known decks and Top 4 placings recorded (each appearance adds 4 / cut size to expected Top 4s). 1.00× is average.</p>
+    <p><b>Day-1 conversion</b> uses the 73 events where Egman publishes a full Day-1 leader breakdown (69 Western and 4 Japanese events, OP02 to OP18). Each named leader's expected tops in an event is its Day-1 room share times the cut size, and Rate is actual tops divided by expected tops. Leaders grouped under "Other" in an event's breakdown aren't scored for that event.</p>
     <p>Japan held only one CS during OP15, because the 26-27 season didn't start until 30 May 2026. Collected on <span id="collected">12 December 2026</span>.</p>
   </details>
 
@@ -477,15 +552,27 @@ window.OP = (() => {
     }
     return new Set([...jp].filter((x) => we.has(x)));
   }
+  function matchRoom(e, room) {
+    if (!room || room === 'all') return true;
+    if (room === 'offline') return e.online === 'no';
+    if (room === 'online') return e.online === 'yes';
+    const pl = Number(e.players) || 0;
+    if (room === '500') return pl >= 500;
+    if (room === '800') return pl >= 800;
+    if (room === 'offline500') return e.online === 'no' && pl >= 500;
+    return true;
+  }
   function pick(events, p, opts = {}) {
     const tiers = TIERS[p.tiers] || TIERS.tc;
     const regions = opts.ignoreScene ? null : SCENES[p.scene] || null;
     const fmt = opts.ignoreFormat ? '' : (p.format || '');
     const phase = fmt ? (p.phase || '') : '';
+    const room = opts.ignoreRoom ? 'all' : (p.room || 'all');
     const m = new Map();
     for (const e of events) {
       if (!tiers.includes(e.tier)) continue;
       if (regions && !regions.includes(e.region)) continue;
+      if (!matchRoom(e, room)) continue;
       if (fmt && e.format !== fmt) continue;
       if (phase && e.phase !== phase) continue;
       m.set(e.event, e);
@@ -494,12 +581,18 @@ window.OP = (() => {
   }
   function tally(evs, entries) {
     const shareEvents = [...evs.values()].filter((e) => Number(e.decks_known) >= 4).length;
+    const top4ByEv = new Map();
+    for (const r of entries) {
+      if (!evs.has(r.event)) continue;
+      const p = r.place ? Number(r.place) : null;
+      if (p && p <= 4) top4ByEv.set(r.event, (top4ByEv.get(r.event) || 0) + 1);
+    }
     const st = new Map();
     for (const r of entries) {
       if (!evs.has(r.event)) continue;
       let s = st.get(r.leader);
       if (!s) {
-        s = {leader: r.leader, leader_name: r.leader_name, colors: r.colors || '', wins: 0, top2: 0, top4: 0, top8: 0, decks: 0, shareSum: 0, formats: new Set(), first: r.date, last: r.date};
+        s = {leader: r.leader, leader_name: r.leader_name, colors: r.colors || '', wins: 0, top2: 0, top4: 0, top8: 0, decks: 0, shareSum: 0, expTop4: 0, actTop4: 0, formats: new Set(), first: r.date, last: r.date};
         st.set(r.leader, s);
       }
       const place = r.place ? Number(r.place) : null;
@@ -510,10 +603,62 @@ window.OP = (() => {
       if (place && place <= 8) s.top8 += 1;
       const known = Number(r.decks_known);
       if (known >= 4) s.shareSum += 1 / known;
+      const t4n = top4ByEv.get(r.event) || 0;
+      if (known >= 8 && t4n >= 3) {
+        s.expTop4 += Math.min(4, t4n) / known;
+        if (place && place <= 4) s.actTop4 += 1;
+      }
       if (r.date < s.first) s.first = r.date;
       if (r.date > s.last) s.last = r.date;
     }
     return {st, shareEvents};
+  }
+  function conversion(evs, entries, field) {
+    const topsByEv = new Map();
+    for (const r of entries) {
+      if (!evs.has(r.event)) continue;
+      let m = topsByEv.get(r.event);
+      if (!m) { m = new Map(); topsByEv.set(r.event, m); }
+      m.set(r.leader, (m.get(r.leader) || 0) + 1);
+    }
+    const st = new Map();
+    const evSet = new Set();
+    for (const f of field) {
+      const e = evs.get(f.event);
+      if (!e) continue;
+      const known = Number(e.decks_known);
+      if (known < 8) continue;
+      evSet.add(f.event);
+      const sh = Number(f.share);
+      const ent = f.entrants ? Number(f.entrants) : 0;
+      const tops = (topsByEv.get(f.event) || new Map()).get(f.leader) || 0;
+      let s = st.get(f.leader);
+      if (!s) {
+        s = {leader: f.leader, leader_name: f.leader_name, colors: f.colors || '', events: 0, entrants: 0, hasEntrants: false, tops: 0, expTops: 0, fieldSum: 0, cutSum: 0};
+        st.set(f.leader, s);
+      }
+      s.events += 1;
+      if (ent) { s.entrants += ent; s.hasEntrants = true; }
+      s.tops += tops;
+      s.expTops += sh * known;
+      s.fieldSum += sh;
+      s.cutSum += tops / known;
+    }
+    const rows = [...st.values()].map((s) => {
+      const ratio = s.expTops > 0 ? s.tops / s.expTops : 0;
+      const thin = s.events < 3 || (s.hasEntrants && s.entrants < 50) || (!s.hasEntrants && s.expTops < 3);
+      return {
+        ...s,
+        ratio: Math.round(ratio * 100) / 100,
+        expTops: Math.round(s.expTops * 10) / 10,
+        rawPct: s.hasEntrants && s.entrants > 0 ? Math.round(1000 * s.tops / s.entrants) / 10 : null,
+        basePct: s.hasEntrants && s.entrants > 0 ? Math.round(1000 * s.expTops / s.entrants) / 10 : null,
+        fieldShare: Math.round(1000 * s.fieldSum / s.events) / 10,
+        cutShare: Math.round(1000 * s.cutSum / s.events) / 10,
+        thin,
+      };
+    });
+    return {rows, eventCount: evSet.size};
   }
   function colorTally(events, entries) {
     const evs = pick(events, dash.params());
@@ -554,7 +699,7 @@ window.OP = (() => {
     if (/^Saint /.test(n)) return n.replace(/^Saint /, '');
     return n.split(/[ .]/).filter(Boolean).pop();
   };
-  return {TIERS, SCENES, COLORS, WEST, fmtNum, pick, shared, tally, colorTally, short};
+  return {TIERS, SCENES, COLORS, WEST, fmtNum, pick, shared, tally, colorTally, conversion, short};
 })();
 
 dash.calc('summary', {
@@ -610,8 +755,20 @@ dash.calc('board', {
     return [...st.values()].map((s) => ({
       leader: s.leader, leader_name: s.leader_name, colors: s.colors, wins: s.wins, top2: s.top2, top4: s.top4, top8: s.top8,
       decks: s.decks, share: shareEvents ? Math.round(1000 * s.shareSum / shareEvents) / 10 : 0,
+      closer: s.expTop4 >= 4 ? Math.round(100 * s.actTop4 / s.expTop4) / 100 : null,
+      closerThin: s.expTop4 < 10, expTop4: Math.round(s.expTop4 * 10) / 10, actTop4: s.actTop4,
       formats_won: s.formats.size, first: s.first, last: s.last,
     })).sort((a, b) => b.wins - a.wins || b.share - a.share || b.decks - a.decks);
+  },
+});
+
+dash.calc('conversion', {
+  inputs: ['events', 'entries', 'field'],
+  title: 'Day-1 to top-cut conversion',
+  description: 'For leaders named in Egman full-field breakdowns, actual tops divided by expected tops from Day-1 room share.',
+  fn: (events, entries, field) => {
+    const evs = OP.pick(events, dash.params());
+    return [OP.conversion(evs, entries, field)];
   },
 });
 
@@ -632,12 +789,15 @@ dash.calc('formatMeta', {
       if (fe.size < 2) continue;
       const {st, shareEvents} = OP.tally(fe, entries);
       const ranked = [...st.values()].map((s) => ({s, share: s.shareSum / shareEvents})).sort((a, b) => b.share - a.share);
+      const top3 = Math.round(1000 * ranked.slice(0, 3).reduce((a, x) => a + x.share, 0)) / 10;
+      const hhi = ranked.reduce((a, x) => a + x.share * x.share, 0);
+      const eff = hhi ? Math.round(10 / hhi) / 10 : 0;
       let rest = 1;
       ranked.slice(0, 5).forEach(({s, share}, i) => {
         rest -= share;
-        rows.push({key: format + '|' + s.leader, format, rank: i + 1, leader: s.leader, leader_name: s.leader_name, colors: s.colors, share: Math.round(1000 * share) / 10, wins: s.wins, events: fe.size});
+        rows.push({key: format + '|' + s.leader, format, rank: i + 1, leader: s.leader, leader_name: s.leader_name, colors: s.colors, share: Math.round(1000 * share) / 10, wins: s.wins, events: fe.size, top3, eff, uniq: ranked.length});
       });
-      rows.push({key: format + '|other', format, rank: 6, leader: 'other', leader_name: 'Everyone else', colors: '', share: Math.max(0, Math.round(1000 * rest) / 10), wins: null, events: fe.size});
+      rows.push({key: format + '|other', format, rank: 6, leader: 'other', leader_name: 'Everyone else', colors: '', share: Math.max(0, Math.round(1000 * rest) / 10), wins: null, events: fe.size, top3, eff, uniq: ranked.length});
     }
     return rows.sort((a, b) => OP.fmtNum(a.format) - OP.fmtNum(b.format) || a.rank - b.rank);
   },
@@ -737,14 +897,15 @@ dash.calc('runs', {
   },
 });
 dash.calc('leader', {
-  inputs: ['events', 'entries'],
+  inputs: ['events', 'entries', 'field'],
   title: 'One leader across formats',
-  description: 'For the leader in the URL: totals in the current scene and event level, and per format its share of top cuts overall, in Japan and in the West, with wins and top cuts. Also its latest top cuts.',
-  fn: (events, entries) => {
+  description: 'For the leader in the URL: totals in the current scene and event level, and per format its share of top cuts overall, in Japan and in the West, with wins, top cuts and Day-1 conversion. Also its latest top cuts.',
+  fn: (events, entries, field) => {
     const p = dash.params();
     if (!p.leader) return [];
     let info = null;
     for (const r of entries) if (r.leader === p.leader) { info = {name: r.leader_name, colors: r.colors}; break; }
+    if (!info) for (const f of field) if (f.leader === p.leader) { info = {name: f.leader_name, colors: f.colors}; break; }
     if (!info) return [];
     const evs = OP.pick(events, p, {ignoreFormat: true});
     const groups = new Map();
@@ -757,6 +918,11 @@ dash.calc('leader', {
       else if (OP.WEST.includes(e.region)) g.west.set(e.event, e);
     }
     const mine = entries.filter((r) => r.leader === p.leader && evs.has(r.event));
+    const tallied = OP.tally(evs, entries).st.get(p.leader);
+    const closer = tallied && tallied.expTop4 >= 4 ? Math.round(100 * tallied.actTop4 / tallied.expTop4) / 100 : null;
+    const closerThin = !tallied || tallied.expTop4 < 10;
+    const myField = field.filter((f) => f.leader === p.leader);
+    const totalConv = OP.conversion(evs, entries, myField).rows[0] || null;
     const share = (m) => {
       const full = new Map([...m].filter(([, e]) => Number(e.decks_known) >= 4));
       let sum = 0;
@@ -771,8 +937,9 @@ dash.calc('leader', {
       const g = groups.get(format);
       const here = mine.filter((r) => r.format === format);
       const all = share(g.all), jp = share(g.jp), we = share(g.west);
+      const fc = OP.conversion(g.all, entries, myField).rows[0] || null;
       return {format, events: g.all.size, n: all.n, share: all.share, decks: here.length,
-        wins: here.filter((r) => r.place === '1').length, jp_n: jp.n, jp_share: jp.share, west_n: we.n, west_share: we.share};
+        wins: here.filter((r) => r.place === '1').length, jp_n: jp.n, jp_share: jp.share, west_n: we.n, west_share: we.share, conv: fc};
     });
     const total = share(evs);
     const byEvent = new Map();
@@ -785,6 +952,7 @@ dash.calc('leader', {
     const recent = [...byEvent.values()].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 12);
     return [{leader: p.leader, ...info, rows, recent, share: total.share, decks: mine.length,
       wins: mine.filter((r) => r.place === '1').length, top4: mine.filter((r) => r.place && Number(r.place) <= 4).length,
+      closer, closerThin, conv: totalConv,
       events: new Set(mine.map((r) => r.event)).size}];
   },
 });
@@ -794,8 +962,8 @@ dash.calc('leader', {
 {
   const SPRITE = 'img/leaders.webp';
   const FACES = 'img/faces.webp';
-  const SPRITE_IDS = ["EB01-001","EB02-010","EB03-001","EB04-001","EB05-010","OP01-001","OP01-002","OP01-003","OP01-031","OP01-060","OP01-061","OP02-001","OP02-002","OP02-025","OP02-049","OP02-071","OP02-072","OP02-093","OP03-001","OP03-021","OP03-022","OP03-040","OP03-076","OP03-077","OP03-099","OP04-001","OP04-019","OP04-039","OP04-040","OP04-058","OP05-001","OP05-002","OP05-022","OP05-041","OP05-060","OP05-098","OP06-021","OP06-022","OP06-042","OP06-080","OP07-019","OP07-038","OP07-059","OP07-079","OP07-097","OP08-002","OP08-021","OP08-058","OP08-098","OP09-001","OP09-022","OP09-042","OP09-061","OP09-062","OP09-081","OP10-001","OP10-003","OP10-022","OP10-042","OP10-099","OP11-001","OP11-040","OP11-041","OP11-062","OP12-001","OP12-020","OP12-040","OP12-041","OP12-061","OP12-081","OP13-001","OP13-002","OP13-003","OP13-004","OP13-079","OP13-100","OP14-001","OP14-020","OP14-040","OP14-041","OP14-060","OP14-079","OP14-080","OP15-002","OP15-058","OP15-098","OP16-001","OP16-022","OP16-041","OP16-060","OP16-079","OP16-080","OP17-001","OP17-039","OP17-058","OP17-079","OP17-099","OP18-021","OP18-060","OP18-079","P-117","PRB01-001","ST01-001","ST02-001","ST03-001","ST04-001","ST07-001","ST08-001","ST09-001","ST10-001","ST10-002","ST11-001","ST12-001","ST13-001","ST13-003","ST14-001","ST21-001","ST22-001","ST29-001","ST30-001"];
-  const COLS = 12, ROWS = 10;
+  const SPRITE_IDS = ["EB01-001","EB02-010","EB03-001","EB04-001","EB05-010","OP01-001","OP01-002","OP01-003","OP01-031","OP01-060","OP01-061","OP02-001","OP02-002","OP02-025","OP02-049","OP02-071","OP02-072","OP02-093","OP03-001","OP03-021","OP03-022","OP03-040","OP03-076","OP03-077","OP03-099","OP04-001","OP04-019","OP04-039","OP04-040","OP04-058","OP05-001","OP05-002","OP05-022","OP05-041","OP05-060","OP05-098","OP06-021","OP06-022","OP06-042","OP06-080","OP07-019","OP07-038","OP07-059","OP07-079","OP07-097","OP08-002","OP08-021","OP08-058","OP08-098","OP09-001","OP09-022","OP09-042","OP09-061","OP09-062","OP09-081","OP10-001","OP10-003","OP10-022","OP10-042","OP10-099","OP11-001","OP11-040","OP11-041","OP11-062","OP12-001","OP12-020","OP12-040","OP12-041","OP12-061","OP12-081","OP13-001","OP13-002","OP13-003","OP13-004","OP13-079","OP13-100","OP14-001","OP14-020","OP14-040","OP14-041","OP14-060","OP14-079","OP14-080","OP15-002","OP15-058","OP15-098","OP16-001","OP16-022","OP16-041","OP16-060","OP16-079","OP16-080","OP17-001","OP17-039","OP17-058","OP17-079","OP17-099","OP18-021","OP18-022","OP18-060","OP18-079","P-117","PRB01-001","ST01-001","ST02-001","ST03-001","ST04-001","ST06-001","ST07-001","ST08-001","ST09-001","ST10-001","ST10-002","ST11-001","ST12-001","ST13-001","ST13-003","ST14-001","ST21-001","ST22-001","ST29-001","ST30-001"];
+  const COLS = 12, ROWS = 11;
   const spriteAt = new Map(SPRITE_IDS.map((id, i) => [id, i]));
   const DOT = {R: '#d64545', G: '#2f9e5b', U: '#3a78d1', P: '#8a4fc4', B: '#6b6c75', Y: '#d9ad21'};
   // Darker label fills keep small white text above 4.5:1. Yellow takes dark text instead.
@@ -805,12 +973,16 @@ dash.calc('leader', {
   const INK = {R: '#fff', G: '#fff', U: '#fff', P: '#fff', B: '#fff', Y: '#1b1607'};
   const COLLECTED = (document.getElementById('collected') || {}).textContent || '';
   const TIER_TEXT = {tc: 'regionals, CS, finals and Treasure Cups', main: 'regionals, CS and finals', finals: 'finals and Worlds', tconly: 'Treasure Cups only'};
+  const ROOM_TEXT = {all: '', offline: 'offline only', online: 'online only', 500: '500+ players', 800: '800+ players', offline500: 'offline, 500+ players'};
   const LEVEL = {regional: 'Regional', cs: 'CS', finals: 'Finals', worlds: 'Worlds', tc: 'Treasure Cup'};
   let boardAll = false;
+  let convAll = false;
+  let convSort = 'ratio';
   let eventsAll = false;
   let sortKey = 'share';
-  let find = '';
+  let diffPair = null;
   const pct = (v) => (v == null || v === '' ? '' : `${Number(v).toFixed(1)}%`);
+  const ratioTxt = (v) => (v == null || v === '' ? '–' : `${Number(v).toFixed(2)}×`);
   const nf = d3.format(',');
   const year = (s) => String(s || '').slice(0, 4);
   const fmtDate = d3.utcFormat('%-d %b %Y');
@@ -839,6 +1011,7 @@ dash.calc('leader', {
     const i = spriteAt.get(id);
     if (i == null) return;
     node.style.backgroundImage = `url(${SPRITE})`;
+    node.style.backgroundSize = `${COLS * 100}% ${ROWS * 100}%`;
     node.style.backgroundPosition = `${(100 * (i % COLS)) / (COLS - 1)}% ${(100 * Math.floor(i / COLS)) / (ROWS - 1)}%`;
   }
   function dots(node, colors) {
@@ -896,6 +1069,7 @@ dash.calc('leader', {
       parts.push(o ? o.textContent.replace(', all regions', '') : 'Everywhere');
     }
     parts.push(TIER_TEXT[p.tiers] || TIER_TEXT.tc);
+    if (!ignore.includes('room') && p.room && p.room !== 'all' && ROOM_TEXT[p.room]) parts.push(ROOM_TEXT[p.room]);
     if (ignore.includes('format') || !p.format) parts.push(p.format ? `every format, for comparison with ${p.format}` : 'every format');
     else {
       const ph = document.querySelector('[data-draw="f-phase"] select');
@@ -905,8 +1079,8 @@ dash.calc('leader', {
     return parts.join(' · ');
   }
 
-  document.querySelectorAll('#f-scene, #f-tiers, #f-pool').forEach((sel) => {
-    const key = {'f-scene': 'scene', 'f-tiers': 'tiers', 'f-pool': 'pool'}[sel.id];
+  document.querySelectorAll('#f-scene, #f-tiers, #f-room, #f-pool').forEach((sel) => {
+    const key = {'f-scene': 'scene', 'f-tiers': 'tiers', 'f-room': 'room', 'f-pool': 'pool'}[sel.id];
     sel.addEventListener('change', () => dash.setParams({[key]: sel.value}));
   });
   document.getElementById('f-toggle').addEventListener('click', (ev) => {
@@ -915,19 +1089,29 @@ dash.calc('leader', {
   });
   document.getElementById('f-reset').addEventListener('click', () => {
     const d = dash.defaults();
-    dash.setParams({scene: d.scene, tiers: d.tiers, format: null, phase: null, pool: d.pool});
+    dash.setParams({scene: d.scene, tiers: d.tiers, room: d.room, format: null, phase: null, pool: d.pool});
   });
-  document.getElementById('f-find').addEventListener('input', (ev) => {
-    find = ev.target.value.trim().toLowerCase();
+  document.getElementById('f-find').addEventListener('input', () => {
     dash.draw('board');
   });
   document.querySelectorAll('#board-t th[data-sort] button').forEach((b) => {
     b.addEventListener('click', () => { sortKey = b.parentElement.dataset.sort; dash.draw('board'); });
   });
+  document.querySelectorAll('#conv-t th[data-csort] button').forEach((b) => {
+    b.addEventListener('click', () => { convSort = b.parentElement.dataset.csort; dash.draw('conversion'); });
+  });
+  document.getElementById('f-conv-thin').addEventListener('change', () => {
+    dash.draw('conversion');
+  });
   document.getElementById('board-more').addEventListener('click', (ev) => {
     boardAll = !boardAll;
     ev.target.textContent = boardAll ? 'Show the top 20' : 'Show all leaders';
     dash.draw('board');
+  });
+  document.getElementById('conv-more').addEventListener('click', (ev) => {
+    convAll = !convAll;
+    ev.target.textContent = convAll ? 'Show the top 20' : 'Show all leaders';
+    dash.draw('conversion');
   });
   document.getElementById('events-more').addEventListener('click', (ev) => {
     eventsAll = !eventsAll;
@@ -963,13 +1147,18 @@ dash.calc('leader', {
     const set = (id, v) => { const s = document.getElementById(id); if (document.activeElement !== s) s.value = v; };
     set('f-scene', p.scene || 'all');
     set('f-tiers', p.tiers || 'tc');
+    set('f-room', p.room || 'all');
     set('f-pool', p.pool || 'same');
-    const changed = !(p.scene === d.scene && p.tiers === d.tiers && !p.format && p.pool === d.pool);
+    const changed = !(p.scene === d.scene && p.tiers === d.tiers && p.room === d.room && !p.format && p.pool === d.pool);
     document.getElementById('f-reset').hidden = !changed;
     document.getElementById('f-toggle').toggleAttribute('data-on', changed);
     document.getElementById('img-dl').href = `img/top-cuts-by-color-${p.tiers || 'tc'}.jpg`;
     document.querySelectorAll('#board-t th[data-sort]').forEach((th) => {
       if (th.dataset.sort === sortKey) th.setAttribute('aria-sort', 'descending');
+      else th.removeAttribute('aria-sort');
+    });
+    document.querySelectorAll('#conv-t th[data-csort]').forEach((th) => {
+      if (th.dataset.csort === convSort) th.setAttribute('aria-sort', 'descending');
       else th.removeAttribute('aria-sort');
     });
   });
@@ -999,7 +1188,12 @@ dash.calc('leader', {
     const groups = [['Both', (x) => x.jp && x.west, (x) => x.jp.name],
       ['Japan and Asia', (x) => x.jp && !x.west, (x) => `${x.jp.name} · ${x.jp.dates}`],
       ['The West', (x) => x.west && !x.jp, (x) => `${x.west.name} · ${x.west.dates}`]];
-    const keys = [...ph.keys()].sort((a, b) => ph.get(a).first.localeCompare(ph.get(b).first));
+    // Keep base "At release" phases before later phases even when Japan had no early events.
+    const keys = [...ph.keys()].sort((a, b) => {
+      const aBase = a === p.format ? 0 : 1, bBase = b === p.format ? 0 : 1;
+      if (aBase !== bBase) return aBase - bBase;
+      return ph.get(a).first.localeCompare(ph.get(b).first);
+    });
     const used = groups.filter(([, f]) => keys.some((k) => f(ph.get(k))))
       .map(([g, f, nm]) => [g, keys.filter((k) => f(ph.get(k))).map((k) => ({key: k, name: nm(ph.get(k)), n: ph.get(k).n}))]);
     return {keys, used};
@@ -1093,6 +1287,14 @@ dash.calc('leader', {
     if (!ranked.length) { box.append(el('p', 'op-muted', 'No event in this view names 4 or more top-cut decks, so there is no share to show. The event list below still has them.')); return; }
 
     const cs = c.data.filter((r) => r.share > 0);
+    const top3Share = ranked.slice(0, 3).reduce((a, r) => a + r.share, 0);
+    const hhi = ranked.reduce((a, r) => a + (r.share / 100) * (r.share / 100), 0);
+    const effN = hhi ? (1 / hhi).toFixed(1) : '–';
+    const stats = el('p', 'fv-stats');
+    stats.append('Top 3 took ', el('b', null, pct(top3Share)), ' · ', el('b', null, effN), ' effective leaders · ',
+      el('b', null, nf(b.data.length)), ` ${b.data.length === 1 ? 'leader' : 'leaders'} topped`);
+    box.append(stats);
+
     const strip = el('div', 'fv-strip');
     strip.setAttribute('aria-hidden', 'true');
     const cols = el('p', 'fv-cols');
@@ -1216,6 +1418,112 @@ dash.calc('leader', {
       li.append(d);
       list.append(li);
     }
+
+    // Phase shift panel: compare two phases within the same format (same side when scene is All).
+    const allEvs = dash.data('events');
+    const allEn = dash.data('entries');
+    if (allEvs.status === 'ok' && allEn.status === 'ok' && flat.length >= 2) {
+      const fmtEvs = [...OP.pick(allEvs.data, {...p, phase: ''}).values()].filter((e) => Number(e.decks_known) >= 4);
+      const byPh = new Map();
+      for (const e of fmtEvs) {
+        if (!byPh.has(e.phase)) byPh.set(e.phase, {evs: new Map(), jp: 0, west: 0});
+        const x = byPh.get(e.phase);
+        x.evs.set(e.event, e);
+        if (['JP', 'ASIA'].includes(e.region)) x.jp += 1;
+        else x.west += 1;
+      }
+      const usable = flat.filter((t) => byPh.has(t.key) && byPh.get(t.key).evs.size >= 2);
+      if (usable.length >= 2) {
+        const sameSide = (a, b) => {
+          const xa = byPh.get(a.key), xb = byPh.get(b.key);
+          return (xa.west > 0 && xb.west > 0) || (xa.jp > 0 && xb.jp > 0);
+        };
+        let to = usable[usable.length - 1];
+        if (p.phase && usable.some((u) => u.key === p.phase)) to = usable.find((u) => u.key === p.phase);
+        let from = [...usable].reverse().find((u) => u.key !== to.key && sameSide(u, to)) || usable.find((u) => u.key !== to.key);
+        if (diffPair && diffPair.fmt === p.format && usable.some((u) => u.key === diffPair.from) && usable.some((u) => u.key === diffPair.to) && diffPair.from !== diffPair.to) {
+          from = usable.find((u) => u.key === diffPair.from);
+          to = usable.find((u) => u.key === diffPair.to);
+        }
+        const diffBox = el('div', 'op-panel fv-diff');
+        const topBar = el('div', 'fv-diff-top');
+        topBar.append(el('h3', null, 'Phase shift'));
+        const ctl = el('div', 'fv-diff-ctl');
+        const mkField = (cur, label) => {
+          const lb = el('label', null, label);
+          const s = el('select', 'dash-select');
+          for (const u of usable) s.append(new Option(`${u.name} (${byPh.get(u.key).evs.size})`, u.key));
+          s.value = cur.key;
+          lb.append(s);
+          return [lb, s];
+        };
+        const [fFrom, sFrom] = mkField(from, 'From');
+        const [fTo, sTo] = mkField(to, 'To');
+        const onPick = () => {
+          diffPair = {fmt: p.format, from: sFrom.value, to: sTo.value};
+          renderDiff();
+        };
+        sFrom.addEventListener('change', onPick);
+        sTo.addEventListener('change', onPick);
+        ctl.append(fFrom, fTo);
+        topBar.append(ctl);
+        diffBox.append(topBar);
+        const bodyDiff = el('div');
+        diffBox.append(bodyDiff);
+
+        const renderDiff = () => {
+          bodyDiff.replaceChildren();
+          if (sFrom.value === sTo.value) { bodyDiff.append(el('p', 'op-muted', 'Pick two different phases to compare.')); return; }
+          const a = byPh.get(sFrom.value), b2 = byPh.get(sTo.value);
+          const ta = OP.tally(a.evs, allEn.data), tb = OP.tally(b2.evs, allEn.data);
+          const ids = new Set([...ta.st.keys(), ...tb.st.keys()]);
+          const movers = [];
+          for (const lid of ids) {
+            const sa = ta.st.get(lid), sb = tb.st.get(lid);
+            const pa = sa ? 100 * sa.shareSum / ta.shareEvents : 0;
+            const pb = sb ? 100 * sb.shareSum / tb.shareEvents : 0;
+            const d2 = pb - pa;
+            if (Math.abs(d2) < 2.5) continue;
+            const info = sb || sa;
+            movers.push({leader: lid, leader_name: info.leader_name, colors: info.colors, from: pa, to: pb, delta: d2});
+          }
+          const up = movers.filter((m) => m.delta > 0).sort((x, y) => y.delta - x.delta).slice(0, 4);
+          const dn = movers.filter((m) => m.delta < 0).sort((x, y) => x.delta - y.delta).slice(0, 4);
+          if (a.evs.size < 3 || b2.evs.size < 3) {
+            bodyDiff.append(el('p', 'op-note', `Thin sample: ${plural(a.evs.size, 'event')} vs ${plural(b2.evs.size, 'event')}.`));
+          }
+          const grid = el('div', 'fv-diff-grid');
+          for (const [title, items, isDown] of [['Biggest risers', up, false], ['Biggest fallers', dn, true]]) {
+            const col = el('div', 'fv-diff-col');
+            col.append(el('h4', null, title));
+            const ul = el('ul', 'fv-diff-list');
+            if (!items.length) {
+              ul.append(el('li', 'op-muted', 'No shift of 2.5 points or more.'));
+            } else {
+              for (const m of items) {
+                const li = el('li');
+                const lk = leaderLink(m.leader);
+                const face = el('span', 'f');
+                face.style.setProperty('--ring', DOT[String(m.colors).split('/')[0]] || '#888');
+                faceArt(face, m.leader, 30);
+                const nm = el('span', 'nm');
+                nm.append(el('span', 'op-ln', m.leader_name), el('span', null, m.leader));
+                const rng = el('span', 'rng', `${m.from.toFixed(0)}% → ${m.to.toFixed(0)}%`);
+                const chg = el('span', 'chg' + (isDown ? ' dn' : ''), `${m.delta > 0 ? '+' : ''}${m.delta.toFixed(1)}`);
+                lk.append(face, nm, rng, chg);
+                li.append(lk);
+                ul.append(li);
+              }
+            }
+            col.append(ul);
+            grid.append(col);
+          }
+          bodyDiff.append(grid);
+        };
+        renderDiff();
+        box.append(diffBox);
+      }
+    }
   });
 
   dash.draw('colorboard', (list) => {
@@ -1282,12 +1590,20 @@ dash.calc('leader', {
 
   dash.draw('board', (tbody) => {
     const d = dash.data('board');
-    if (notOk(d)) return message(tbody, 8, statusText(d));
-    if (!d.data.length) return message(tbody, 8, 'No events match these filters.');
-    let rows = [...d.data].sort((a, b) => (b[sortKey] - a[sortKey]) || (b.share - a.share) || (b.wins - a.wins));
+    if (notOk(d)) return message(tbody, 9, statusText(d));
+    if (!d.data.length) return message(tbody, 9, 'No events match these filters.');
+    let rows = [...d.data].sort((a, b) => {
+      if (sortKey === 'closer') {
+        const av = a.closer == null ? -1 : (a.closerThin ? a.closer - 10 : a.closer);
+        const bv = b.closer == null ? -1 : (b.closerThin ? b.closer - 10 : b.closer);
+        return (bv - av) || (b.share - a.share);
+      }
+      return (b[sortKey] - a[sortKey]) || (b.share - a.share) || (b.wins - a.wins);
+    });
     rows = rows.map((r, i) => ({...r, rank: i + 1}));
+    const find = document.getElementById('f-find').value.trim().toLowerCase();
     if (find) rows = rows.filter((r) => `${r.leader_name} ${r.leader}`.toLowerCase().includes(find));
-    if (!rows.length) return message(tbody, 8, `No leader matches "${find}".`);
+    if (!rows.length) return message(tbody, 9, `No leader matches "${find}".`);
     tbody.replaceChildren();
     document.getElementById('board-more').hidden = !!find || d.data.length <= 20;
     rows.slice(0, boardAll || find ? rows.length : 20).forEach((r) => {
@@ -1297,10 +1613,102 @@ dash.calc('leader', {
       cell(tr, pct(r.share), sortKey === 'share' ? 'big' : '');
       cell(tr, r.wins, sortKey === 'wins' ? 'big' : '');
       cell(tr, r.top4, sortKey === 'top4' ? 'big' : '');
+      const clCls = 'op-hide-s' + (r.closer == null || r.closerThin ? ' op-thin' : (sortKey === 'closer' ? ' big' : ''));
+      const clTd = cell(tr, r.closer == null ? '–' : ratioTxt(r.closer), clCls);
+      if (r.closer != null) clTd.title = `${r.actTop4} Top 4 finishes vs ${r.expTop4} expected (adjusted for cut size)`;
       cell(tr, r.top8, 'op-hide-s' + (sortKey === 'top8' ? ' big' : ''));
       cell(tr, nf(r.decks), sortKey === 'decks' ? 'big' : '');
       const a = year(r.first), b = year(r.last);
       cell(tr, a === b ? a : `${a}–${b}`, 'l op-hide-s op-muted');
+    });
+  });
+
+  dash.draw('conv-scope', (node) => {
+    const d = dash.data('conversion');
+    const n = d.status === 'ok' && d.data.length ? d.data[0].eventCount : 0;
+    const base = scopeText([]);
+    node.textContent = n ? `${plural(n, 'full-field event')} · ${base}` : base;
+  });
+
+  dash.draw('conversion', (tbody) => {
+    const d = dash.data('conversion');
+    const more = document.getElementById('conv-more');
+    if (notOk(d)) { more.hidden = true; return message(tbody, 7, statusText(d)); }
+    const pack = d.data[0] || {rows: [], eventCount: 0};
+    if (!pack.eventCount) { more.hidden = true; return message(tbody, 7, 'No full-field events match these filters.'); }
+    const p = dash.params();
+    const convThin = document.getElementById('f-conv-thin').checked;
+    const minD1 = p.format ? 15 : 40;
+    let rows = pack.rows.filter((r) => convThin || (!r.thin && (!r.hasEntrants || r.entrants >= minD1)));
+    let fellBack = false;
+    if (!rows.length) { rows = [...pack.rows]; fellBack = true; }
+    rows.sort((a, b) => {
+      if (convSort === 'ratio' && !convThin && !fellBack) return (b.ratio - a.ratio) || (b.entrants - a.entrants);
+      if (convSort === 'ratio') {
+        if (a.thin !== b.thin) return a.thin ? 1 : -1;
+        return (b.ratio - a.ratio) || (b.entrants - a.entrants);
+      }
+      return (b[convSort] - a[convSort]) || (b.ratio - a.ratio);
+    });
+    tbody.replaceChildren();
+    more.hidden = rows.length <= 20;
+    more.textContent = convAll ? 'Show the top 20' : 'Show all leaders';
+    const tip = document.getElementById('conv-tip');
+    const hideTip = () => { tip.style.display = 'none'; };
+    const showTip = (r, ev) => {
+      tip.replaceChildren();
+      tip.append(el('b', null, `${r.leader_name} ${r.leader}`), document.createElement('br'));
+      tip.append(`${ratioTxt(r.ratio)} · ${nf(r.tops)} tops vs ${r.expTops} expected`);
+      if (r.rawPct != null) {
+        tip.append(document.createElement('br'), `${pct(r.rawPct)} topped vs ${pct(r.basePct)} room avg`);
+      }
+      tip.style.display = '';
+      const tw = tip.offsetWidth, th = tip.offsetHeight;
+      const x = Math.max(8, Math.min(ev.clientX + 12, window.innerWidth - tw - 8));
+      const y = ev.clientY + th + 20 > window.innerHeight ? Math.max(8, ev.clientY - th - 12) : ev.clientY + 14;
+      tip.style.left = x + 'px';
+      tip.style.top = y + 'px';
+    };
+    rows.slice(0, convAll ? rows.length : 20).forEach((r, i) => {
+      const tr = tbody.insertRow();
+      cell(tr, i + 1, 'l op-muted');
+      leaderCell(tr, r);
+      const td = tr.insertCell();
+      const bar = el('span', 'op-conv-bar' + (r.thin ? ' thin' : ''));
+      bar.tabIndex = 0;
+      const tipText = `${ratioTxt(r.ratio)}: ${nf(r.tops)} tops vs ${r.expTops} expected` + (r.rawPct != null ? ` (${pct(r.rawPct)} topped vs ${pct(r.basePct)} room avg)` : '');
+      bar.setAttribute('aria-label', tipText);
+      const main = String(r.colors).split('/')[0];
+      bar.style.setProperty('--c', DOT[main] || '#888');
+      const track = el('span', 'op-conv-track');
+      track.setAttribute('aria-hidden', 'true');
+      track.append(el('span', 'op-conv-mid'));
+      const fill = el('span', 'op-conv-fill');
+      // Linear clamp centered at 1.00x (0.0x -> left edge, 1.0x -> center, 2.2x+ -> right edge).
+      const delta = r.ratio >= 1 ? Math.min(1, (r.ratio - 1) / 1.2) : Math.max(-1, r.ratio - 1);
+      if (delta >= 0) {
+        fill.style.left = '50%';
+        fill.style.width = `${Math.max(2, delta * 50)}%`;
+      } else {
+        const w = Math.max(2, -delta * 50);
+        fill.style.left = `${50 - w}%`;
+        fill.style.width = `${w}%`;
+      }
+      track.append(fill);
+      bar.append(track, el('span', 'op-conv-val', ratioTxt(r.ratio)));
+      bar.addEventListener('pointerenter', (ev) => showTip(r, ev));
+      bar.addEventListener('pointermove', (ev) => showTip(r, ev));
+      bar.addEventListener('pointerleave', hideTip);
+      bar.addEventListener('focus', () => {
+        const b = bar.getBoundingClientRect();
+        showTip(r, {clientX: b.left + b.width / 2, clientY: b.bottom});
+      });
+      bar.addEventListener('blur', hideTip);
+      td.append(bar);
+      cell(tr, pct(r.fieldShare), r.thin ? 'op-thin' : (convSort === 'fieldShare' ? 'big' : ''));
+      cell(tr, pct(r.cutShare), r.thin ? 'op-thin' : (convSort === 'cutShare' ? 'big' : ''));
+      cell(tr, r.hasEntrants ? `${nf(r.tops)} / ${nf(r.entrants)}` : `${nf(r.tops)} tops`, 'op-hide-s' + (r.thin ? ' op-thin' : ''));
+      cell(tr, r.events, 'op-hide-s' + (r.thin ? ' op-thin' : ''));
     });
   });
 
@@ -1440,17 +1848,22 @@ dash.calc('leader', {
       const W = node.clientWidth - 28 || 600;
       const sel = dash.params().format;
       const formats = [...new Set(d.data.map((r) => r.format))];
-      const rowH = 38, gap = 8, top = 24, left = 78;
+      const showTop3 = W >= 620;
+      const rowH = 38, gap = 8, top = 24, left = 78, right = showTop3 ? 64 : 4;
       const H = top + formats.length * (rowH + gap);
       svg.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
       svg.selectAll('*').remove();
-      const x = d3.scaleLinear().domain([0, 100]).range([left, W - 4]);
+      const x = d3.scaleLinear().domain([0, 100]).range([left, W - right]);
       const defs = svg.append('defs');
       const grid = svg.append('g').attr('aria-hidden', 'true');
       for (const t of [0, 25, 50, 75, 100]) {
         grid.append('line').attr('x1', x(t)).attr('x2', x(t)).attr('y1', top - 6).attr('y2', H).style('stroke', 'var(--chart-grid)');
         grid.append('text').attr('x', x(t)).attr('y', top - 10).attr('text-anchor', t === 0 ? 'start' : t === 100 ? 'end' : 'middle')
           .style('fill', 'var(--muted)').style('font-size', '13px').text(t + '%');
+      }
+      if (showTop3) {
+        grid.append('text').attr('x', W - 2).attr('y', top - 10).attr('text-anchor', 'end')
+          .style('fill', 'var(--muted)').style('font-size', '12px').style('font-weight', 600).text('Top 3');
       }
       const fill = (r) => {
         const cs = String(r.colors || '').split('/').filter((c) => CARD[c]);
@@ -1473,6 +1886,7 @@ dash.calc('leader', {
         tn.append(el('b', null, r.leader === 'other' ? 'Everyone else' : `${r.leader_name} ${r.leader}`), document.createElement('br'));
         tn.append(`${r.format} · ${pct(r.share)} of top cuts`);
         if (r.wins != null) tn.append(document.createElement('br'), `Won ${r.wins} of ${r.events} events`);
+        tn.append(document.createElement('br'), `Format Top 3: ${pct(r.top3)} · ${r.eff} eff. leaders`);
         const tw = tn.offsetWidth;
         tip.style('left', Math.max(0, Math.min(at[0] + 12, node.clientWidth - tw - 4)) + 'px').style('top', (at[1] + 14) + 'px');
       };
@@ -1485,6 +1899,12 @@ dash.calc('leader', {
           .style('fill', 'var(--fg)').style('font-size', '14px').style('font-weight', 700).text(f);
         g.append('text').attr('x', 0).attr('y', y + rowH / 2 + 12).attr('dominant-baseline', 'middle').attr('aria-hidden', 'true')
           .style('fill', 'var(--muted)').style('font-size', '12px').text(`${rows[0].events} events`);
+        if (showTop3) {
+          g.append('text').attr('x', W - 2).attr('y', y + rowH / 2 - 3).attr('text-anchor', 'end').attr('dominant-baseline', 'middle').attr('aria-hidden', 'true')
+            .style('fill', 'var(--fg)').style('font-size', '13px').style('font-weight', 600).text(`${Math.round(rows[0].top3)}%`);
+          g.append('text').attr('x', W - 2).attr('y', y + rowH / 2 + 12).attr('text-anchor', 'end').attr('dominant-baseline', 'middle').attr('aria-hidden', 'true')
+            .style('fill', 'var(--muted)').style('font-size', '11px').text(`${rows[0].eff} eff.`);
+        }
         let acc = 0;
         for (const r of rows) {
           const x0 = x(acc), x1 = x(Math.min(100, acc + r.share));
@@ -1550,6 +1970,22 @@ dash.calc('leader', {
     figs.append(el('span', 'big', pct(L.share) || '–'), 'share of top cuts', document.createElement('br'),
       el('b', null, nf(L.wins)), ` ${L.wins === 1 ? 'win' : 'wins'} · `, el('b', null, nf(L.top4)), ' top 4 · ',
       el('b', null, nf(L.decks)), ' tops · ', el('b', null, nf(L.events)), ` ${L.events === 1 ? 'event' : 'events'}`);
+    if (L.closer != null || L.conv) {
+      figs.append(document.createElement('br'));
+      const bits = [];
+      if (L.closer != null) {
+        const sp = el('span', L.closerThin ? 'op-thin' : '');
+        sp.append('Top 4× ', el('b', null, ratioTxt(L.closer)));
+        bits.push(sp);
+      }
+      if (L.conv) {
+        const sp = el('span', L.conv.thin ? 'op-thin' : '');
+        const detail = L.conv.hasEntrants ? `${nf(L.conv.tops)} / ${nf(L.conv.entrants)} D1` : `${plural(L.conv.events, 'event')}`;
+        sp.append('Day-1 conv. ', el('b', null, ratioTxt(L.conv.ratio)), ` (${detail})`);
+        bits.push(sp);
+      }
+      bits.forEach((b, i) => { if (i) figs.append(' · '); figs.append(b); });
+    }
     const sc = el('p', 'op-scope', `${scopeText(['format'])}`.replace(/, for comparison with .*/, ''));
     sc.style.padding = '8px 0 0';
     id.append(h, meta, figs, sc);
@@ -1564,8 +2000,11 @@ dash.calc('leader', {
     const wrap = el('div', 'op-panel op-tw');
     wrap.style.marginTop = '10px';
     const t = el('table', 'op-t');
+    const hasConvCol = L.rows.some((r) => r.conv);
     const hr = t.createTHead().insertRow();
-    for (const [txt, cls] of [['Format', 'l'], ['Share', 'l'], ['Wins', ''], ['Tops', ''], ['Japan', 'op-hide-s'], ['West', 'op-hide-s']]) {
+    const cols = [['Format', 'l'], ['Share', 'l'], ['Wins', ''], ['Tops', ''], ['Japan', 'op-hide-s'], ['West', 'op-hide-s']];
+    if (hasConvCol) cols.push(['Conv.', 'op-hide-s']);
+    for (const [txt, cls] of cols) {
       const th = el('th', cls, txt);
       th.scope = 'col';
       hr.append(th);
@@ -1584,7 +2023,7 @@ dash.calc('leader', {
         const a = run.rows[0].format, b = run.rows[run.rows.length - 1].format;
         cell(tr, a === b ? a : `${a}–${b}`, 'l big');
         const c = cell(tr, 'No tops', 'l');
-        c.colSpan = 5;
+        c.colSpan = cols.length - 1;
         continue;
       }
       const r = run.rows[0];
@@ -1605,6 +2044,10 @@ dash.calc('leader', {
       const side = (n, v) => (n && v ? `${pct(v)}${n < 3 ? ` (${plural(n, 'event')})` : ''}` : '–');
       cell(tr, side(r.jp_n, r.jp_share), 'op-muted op-hide-s');
       cell(tr, side(r.west_n, r.west_share), 'op-muted op-hide-s');
+      if (hasConvCol) {
+        const cv = r.conv;
+        cell(tr, cv ? ratioTxt(cv.ratio) : '–', 'op-hide-s' + (!cv || cv.thin ? ' op-thin' : ''));
+      }
     }
     wrap.append(t);
     sec.append(wrap);

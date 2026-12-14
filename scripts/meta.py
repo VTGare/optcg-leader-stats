@@ -13,13 +13,38 @@ BOOSTERS = [
 
 # Only the subsets whose leaders or cards moved the meta. The West got EB04 in two halves, inside OP14 and OP15.
 SUBSETS = [
-    ("ST10", "ST10", "2023-07-29", "2023-11-10"), ("ST11", "ST11", "2023-10-07", "2024-02-02"),
+    ("ST10", "ST10", "2023-07-29", "2023-11-10"),
     ("ST13", "ST13", "2023-12-23", "2024-04-19"), ("EB01", "EB01", "2024-01-27", "2024-05-03"),
-    ("ST14", "ST14", "2024-04-27", "2024-08-16"), ("EB02", "EB02", "2025-01-25", "2025-05-09"),
+    ("EB02", "EB02", "2025-01-25", "2025-05-09"),
     ("EB03", "EB03", "2025-10-25", "2026-02-20"), ("EB04a", "EB04's first half", "2026-01-31", "2026-01-16"),
-    ("EB04b", "EB04's second half", "2026-01-31", "2026-04-03"), ("ST30", "ST30", "2026-04-11", "2026-06-12"),
+    ("EB04b", "EB04's second half", "2026-01-31", "2026-04-03"),
     ("EB05", "EB05", "2026-10-31", "2026-10-30"),
 ]
+
+# Short, player-facing labels for phases with recorded events. Unlisted keys fall back to the generated name.
+PHASE_NAMES = {
+    "OP03+EN2307": "EN red restrictions",
+    "OP04+EN2307-B2304": "EN red restrictions",
+    "OP04+EN2307+ST10+EN2311-B2304": "EN Newgate/Nami ban + ST10",
+    "OP06+ST13+EB01+B2404": "Sakazuki ban",
+    "OP07+B2404": "Pre-Law ban",
+    "OP07+B2404+B2409": "Post-Law ban",
+    "OP08": "Pre-Law ban",
+    "OP08+B2409": "Post-Law ban",
+    "OP10+B2504": "Apr 2025 ban",
+    "OP10+EB02+B2504": "Apr 2025 ban + EB02",
+    "OP11+B2504": "Post-Apr 2025 ban",
+    "OP12": "Pre-Aug 2025 ban",
+    "OP12+B2508": "Post-Aug 2025 ban",
+    "OP13+B2508": "Post-Aug 2025 ban",
+    "OP13+B2508+EB03": "After EB03",
+    "OP14+EB04a-EB03": "EB04 pt. 1, pre-EB03",
+    "OP14+EB04a": "EB04 pt. 1 + EB03",
+    "OP14+EB04a+EB04b": "Full EB04",
+    "OP15+B2604+B2605": "Post-Apr/May bans",
+    "OP17+B2610+EB05": "Mihawk ban + EB05",
+    "OP18+B2611": "Bonney pair ban",
+}
 
 # Effective dates. None means the change never applied on that side. The English-only lists of 2023 ended on 8 Dec.
 BANS = [
@@ -145,10 +170,12 @@ def _subsets(segs, fmt):
     return {x for g in segs if g["fmt"] == fmt for x in g["pool"] & SUBSET_IDS}
 
 
-# Two phases can share a name and still differ when one side never got a subset in that format. The West got ST30 only
-# at OP16, so its OP15 phases say so. EB04's first half already tells the West's EB04 apart.
+# Two phases can share a name and still differ when one side never got a subset in that format.
 for s, o in (("JP", "WEST"), ("WEST", "JP")):
     for g in SEGMENTS[s]:
+        if g["key"] in PHASE_NAMES:
+            g["name"] = PHASE_NAMES[g["key"]]
+            continue
         never = _subsets(SEGMENTS[o], g["fmt"]) - _subsets(SEGMENTS[s], g["fmt"])
         if "EB04a" in _subsets(SEGMENTS[s], g["fmt"]):
             never.discard("EB04b")
