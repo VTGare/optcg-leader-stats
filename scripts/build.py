@@ -58,7 +58,7 @@ def parse_field(lb, player_count, cut_n):
 REGION_KW = [
     ("JP", ["hokkaido", "miyagi", "osaka", "fukuoka", "hiroshima", "kyoto", "aichi", "marine day", "kumamoto",
             "tokyo", "japan", "チャンピオンシップ", "mera mera fruit", "coliseum jpn", "colisuem jpn", "jpn"]),
-    ("ASIA", ["hong kong", "malaysia", "singapore", "[sg]", "[ph]", "[id]", "[tw]", "[th]", "philippines",
+    ("ASIA", ["hong kong", "malaysia", "kuala lumpur", "singapore", "[sg]", "[ph]", "[id]", "[tw]", "[th]", "philippines",
               "phillipines", "manila", "indonesia", "thailand", "asia finals", "taiwan", "korea", "china"]),
     ("LATAM", ["mexico", "cancun", "chile", "latam", "latin america", "monterrey", "são paulo", "sao paulo",
                "sangsang", "sang sang", "the nest", "merida", "puebla", "santiago", "brazil", "coqui", "peru",
@@ -380,6 +380,10 @@ def winner(e):
     return None
 
 
+def firsts(e):
+    return {x["leader"] for x in e["entries"] if x["place"] == 1 and x["leader"]}
+
+
 def swiss_top8(e):
     return e["source"] in ("bandai", "gumgum") and [x["place"] for x in e["entries"]] == list(range(1, 9))
 
@@ -394,8 +398,8 @@ def compatible(a, b):
     oa, ob = online_tag(a), online_tag(b)
     if oa is not None and ob is not None and oa != ob:
         return False
-    wa_, wb_ = winner(a), winner(b)
-    if wa_ and wb_ and wa_ != wb_ and {a["source"], b["source"]} != {"tier-one", "gumgum"}:
+    fa, fb = firsts(a), firsts(b)
+    if fa and fb and not fa & fb and {a["source"], b["source"]} != {"tier-one", "gumgum"}:
         # Bandai TCG+ D records Swiss Top 8 on some events where Egman has the post-cut bracket.
         if not ((swiss_top8(a) or swiss_top8(b)) and cut_overlap(a, b) >= 0.75):
             return False
@@ -473,8 +477,8 @@ for i, a in enumerate(events):
         limit = 9 if a["source"] == "egman" or b["source"] == "egman" else 3
         if gap > limit:
             continue
-        wa_, wb_ = winner(a), winner(b)
-        pairs.append((bool(wa_ and wb_ and wa_ != wb_), not common, gap, -len(common), i, j))
+        fa, fb = firsts(a), firsts(b)
+        pairs.append((bool(fa and fb and not fa & fb), not common, gap, -len(common), i, j))
 
 
 def a_src_ok(gi, gj, i, j):
@@ -534,14 +538,14 @@ for g in groups.values():
         tier = "finals"
     region = next((e["region"] for e in g if e["region"]), None)
     nm = next((e["name"] for e in g if e["source"] == "limitless" or (e["source"] == "gumgum" and e["name"].lower() not in GENERIC_GG)), base["name"])
-    wins = {winner(e) for e in g if winner(e) and not (swiss_top8(e) and base is not e)}
+    wins = [firsts(e) for e in g if firsts(e) and not (swiss_top8(e) and base is not e)]
     date = min(e["date"] for e in g)
     ph = meta.phase(date, region, label) or dict(format=None, phase=None, phase_name=None, phase_dates=None)
     flds = [e["field"] for e in g if e.get("field")]
     fld = max(flds, key=lambda f: (not f["pct"], len(f["counts"]))) if flds else None
     if not players and fld and not fld["pct"]:
         players = fld["total"]
-    merged.append(dict(conflict=len(wins) > 1, name=nm, date=date, region=region, tier=tier, players=players,
+    merged.append(dict(conflict=bool(wins) and not set.intersection(*wins), name=nm, date=date, region=region, tier=tier, players=players,
                        **ph, label=label, online=base["online"],
                        cut=cut, entries=entries, field=fld, partial=base.get("partial", False),
                        sources=sorted({(e["source"], e["url"], e["name"]) for e in g})))
