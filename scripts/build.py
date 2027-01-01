@@ -127,7 +127,7 @@ def tier_of(name, hint=None):
     if re.search(r"one piece day", n):
         return "tc"
     if re.search(r"championship finals|season finals|card ?fest finals|continental|\bfinals\b|coliseum|"
-                 r"mera mera|bandai card games fest|bandai card fest|championship ?2026|nationals", n):
+                 r"mera mera|bandai card games fest|bandai card fest|championship ?2026|nationals|區域決賽", n):
         return "finals"
     if re.search(r"regional|area tournament|エリア大会|\bcs\b", n):
         return "regional"
@@ -388,6 +388,14 @@ def swiss_top8(e):
     return e["source"] in ("bandai", "gumgum") and [x["place"] for x in e["entries"]] == list(range(1, 9))
 
 
+def bracket_top8(e):
+    return e["source"] in ("bandai", "gumgum") and sorted(x["place"] for x in e["entries"] if x["place"]) == [1, 2, 3, 3, 5, 5, 5, 5]
+
+
+def ppg_swiss(e):
+    return e["source"] == "ppg" and len(e["entries"]) > 8 and [x["place"] for x in e["entries"]] == list(range(1, len(e["entries"]) + 1))
+
+
 def compatible(a, b):
     if a["region"] and b["region"] and a["region"] != b["region"]:
         return False
@@ -401,7 +409,11 @@ def compatible(a, b):
     fa, fb = firsts(a), firsts(b)
     if fa and fb and not fa & fb and {a["source"], b["source"]} != {"tier-one", "gumgum"}:
         # Bandai TCG+ D records Swiss Top 8 on some events where Egman has the post-cut bracket.
-        if not ((swiss_top8(a) or swiss_top8(b)) and cut_overlap(a, b) >= 0.75):
+        swiss_ok = (swiss_top8(a) or swiss_top8(b)) and cut_overlap(a, b) >= 0.75
+        # PPG sheets can hold pre-cut Swiss standings while Bandai or gumgum holds the bracket Top 8.
+        ppg_ok = ((ppg_swiss(a) and bracket_top8(b)) or (ppg_swiss(b) and bracket_top8(a))) \
+            and cut_overlap(a, b) >= 0.75 and len(a["names"] & b["names"]) >= 6
+        if not (swiss_ok or ppg_ok):
             return False
     da, db = tokyo_day(a), tokyo_day(b)
     if da and db and da != db:
@@ -504,7 +516,7 @@ for k in range(len(events)):
     groups[find(k)].append(events[k])
 
 PRI = {"limitless": 5, "tier-one": 4, "egman": 3, "ppg": 2, "bandai": 1, "gumgum": 1, "jp-archive": 0}
-GENERIC_GG = {"eu regional s2", "oce regional s2"}
+GENERIC_GG = {"eu regional s2", "oce regional s2", "usa regional s2"}
 merged = []
 for g in groups.values():
     def score(e):
@@ -513,17 +525,27 @@ for g in groups.values():
     g.sort(key=score, reverse=True)
     base = g[0]
     entries = [dict(x) for x in base["entries"] if x["leader"]]
-    # fill unknown places from other sources by matching leaders
-    for other in g[1:]:
-        ranked = sorted([x for x in other["entries"] if x["leader"] and x["place"]], key=lambda x: x["place"])
-        taken = {y["place"] for y in entries if y["place"] in (1, 2)}
-        for x in ranked:
-            if x["place"] in taken:
-                continue
-            for y in entries:
-                if y["leader"] == x["leader"] and y["place"] is None:
-                    y["place"] = x["place"]
-                    break
+    bracket = next((e for e in g[1:] if bracket_top8(e)), None) if ppg_swiss(base) else None
+    if bracket:
+        top = [dict(x) for x in bracket["entries"] if x["leader"]]
+        rest = list(entries)
+        for x in top:
+            idx = next((i for i, y in enumerate(rest) if y["leader"] == x["leader"]), None)
+            if idx is not None:
+                rest.pop(idx)
+        entries = top + [dict(place=None, leader=y["leader"]) for y in rest]
+    else:
+        # fill unknown places from other sources by matching leaders
+        for other in g[1:]:
+            ranked = sorted([x for x in other["entries"] if x["leader"] and x["place"]], key=lambda x: x["place"])
+            taken = {y["place"] for y in entries if y["place"] in (1, 2)}
+            for x in ranked:
+                if x["place"] in taken:
+                    continue
+                for y in entries:
+                    if y["leader"] == x["leader"] and y["place"] is None:
+                        y["place"] = x["place"]
+                        break
     cut = base.get("cut") or len(base["entries"])
     # Prefer Bandai's exact room count when Egman reports a placeholder smaller than 3x cut (e.g. NA Coliseum pods).
     bd_pl = next((e["players"] for e in g if e["source"] == "bandai" and e.get("players")), None)
@@ -538,7 +560,7 @@ for g in groups.values():
         tier = "finals"
     region = next((e["region"] for e in g if e["region"]), None)
     nm = next((e["name"] for e in g if e["source"] == "limitless" or (e["source"] == "gumgum" and e["name"].lower() not in GENERIC_GG)), base["name"])
-    wins = [firsts(e) for e in g if firsts(e) and not (swiss_top8(e) and base is not e)]
+    wins = [firsts(e) for e in g if firsts(e) and not (swiss_top8(e) and base is not e) and not (bracket and e is base)]
     date = min(e["date"] for e in g)
     ph = meta.phase(date, region, label) or dict(format=None, phase=None, phase_name=None, phase_dates=None)
     flds = [e["field"] for e in g if e.get("field")]
